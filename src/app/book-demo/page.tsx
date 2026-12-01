@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { MessageCircle } from "lucide-react";
+import Link from "next/link";
 import { Container } from "@/components/ui";
+import { WhatsAppIcon } from "@/components/app-icons";
 import { DemoForm } from "./DemoForm";
 import { site } from "@/lib/site";
 
@@ -18,9 +19,9 @@ export default function BookDemoPage() {
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] sm:text-5xl">See PayServe with your own invoices.</h1>
           <p className="mt-5 text-lg text-body">Three quick details and we will set up a demo around your business. No long forms.</p>
           <div className="mt-10 space-y-4">
-            <a href={site.whatsapp} className="flex gap-4 rounded-2xl border border-line bg-white p-5 hover:bg-navy-50">
-              <MessageCircle className="size-6 shrink-0 text-accent" />
-              <span><b className="block">Prefer to talk now?</b><span className="text-body">WhatsApp us on {site.phone}</span></span>
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="flex gap-4 rounded-2xl border border-line bg-white p-5 hover:bg-navy-50">
+              <WhatsAppIcon className="size-9 shrink-0" />
+              <span><b className="block">Prefer to talk now?</b><span className="font-semibold text-navy-800 underline underline-offset-4">WhatsApp us</span></span>
             </a>
             {/* TODO: restore the "Want to look first? Watch a 2-minute tour" card (PlayCircle icon) once the tour video exists. */}
             {/* TODO: restore the referral box once PayServe confirms the reward amount and terms (re-import Gift from lucide-react).
@@ -35,7 +36,11 @@ export default function BookDemoPage() {
           </div>
           <div className="mt-10 border-t border-line pt-6">
             <p className="text-sm text-body">Trusted by property companies billing {site.unitsBilled} units across East Africa</p>
-            <div className="mt-4 flex gap-8 font-display text-xl font-extrabold text-body"><span>Northlands</span><span>Altura</span><span>Sarit Center</span></div>
+            <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2 font-display text-xl font-extrabold text-body">
+              {[["Northlands", "northlands-heights"], ["Altura", "altura"], ["Sarit Center", "sarit-center"]].map(([name, slug]) => (
+                <Link key={slug} href={`/stories/${slug}`} className="underline-offset-4 transition-colors hover:text-navy-800 hover:underline">{name}</Link>
+              ))}
+            </div>
           </div>
         </div>
         <DemoForm />

@@ -47,10 +47,10 @@ const problems = [
 ];
 
 const steps = [
-  { n: 1, title: "Bill", text: "Create invoices in bulk or on a schedule and send them out on the same day, every time.", icon: FileText },
-  { n: 2, title: "Remind", text: "PayServe OnTime sends reminders by SMS, WhatsApp and email before and after the due date, each with a Pay now link, so nobody has to chase.", icon: Bell },
-  { n: 3, title: "Collect", tag: "optional", text: "Let PayServe collect by M-Pesa and bank, with every payment matched and receipted. Or keep your own Paybill.", icon: HandCoins },
-  { n: 4, title: "Track", text: "See what you billed against what was paid, and which accounts are overdue.", icon: BarChart3 },
+  { n: 1, title: "Bill", text: "Create invoices in bulk or on a schedule and send them out on the same day, every time.", icon: FileText, image: { src: "/images/solutions/step-bill.jpg", alt: "PayServe invoice run on a tablet: 1,248 invoices ready to send, with rent, service charge and water on a recurring schedule" } },
+  { n: 2, title: "Remind", text: "PayServe OnTime sends reminders by SMS, WhatsApp and email before and after the due date, each with a Pay now link, so nobody has to chase.", icon: Bell, image: { src: "/images/solutions/step-remind.jpg", alt: "PayServe OnTime on a tablet: one invoice's reminders by SMS, WhatsApp and email, with the WhatsApp message and its Pay now button" } },
+  { n: 3, title: "Collect", tag: "optional", text: "Let PayServe collect by M-Pesa and bank, with every payment matched and receipted. Or keep your own Paybill.", icon: HandCoins, image: { src: "/images/solutions/step-collect.jpg", alt: "PayServe collections on a tablet: M-Pesa and bank payments, each matched to its invoice with a receipt sent, and a choice of PayServe or your own Paybill" } },
+  { n: 4, title: "Track", text: "See what you billed against what was paid, and which accounts are overdue.", icon: BarChart3, image: { src: "/images/solutions/step-track.jpg", alt: "PayServe report on a tablet: KES 18.4M billed against KES 16.9M collected in December, a month-by-month chart, and the overdue accounts" } },
 ];
 
 const builtFor: { title: string; text: string; href: string; icon: typeof Building2; image?: string }[] = [
@@ -263,11 +263,16 @@ export default function Home() {
         <ol className="relative mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           <div className="absolute left-0 right-0 top-8 hidden h-0.5 bg-gradient-to-r from-navy-100 via-accent/60 to-navy-100 lg:block" aria-hidden />
           {steps.map((s) => (
-            <li key={s.n} className="relative rounded-3xl border border-line bg-white p-7 shadow-card">
+            <li key={s.n} className="relative flex flex-col rounded-3xl border border-line bg-white p-7 shadow-card">
               <span className="relative grid size-16 place-items-center rounded-2xl bg-navy-900 text-white"><s.icon className="size-7" /></span>
               <p className="mt-6 text-xs font-bold uppercase tracking-[0.14em] text-muted">Step {s.n}</p>
               <h3 className="mt-1 text-xl font-extrabold">{s.title} {s.tag && <span className="ml-1 rounded-full bg-surface px-2 py-0.5 align-middle text-[11px] font-semibold uppercase text-muted">{s.tag}</span>}</h3>
-              <p className="mt-3 leading-relaxed text-body">{s.text}</p>
+              <p className="mt-3 flex-1 leading-relaxed text-body">{s.text}</p>
+              {"image" in s && s.image && (
+                <div className="relative mt-5 h-40 shrink-0 overflow-hidden rounded-2xl">
+                  <Image src={s.image.src} alt={s.image.alt} fill sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 90vw" className="object-cover" />
+                </div>
+              )}
             </li>
           ))}
         </ol>

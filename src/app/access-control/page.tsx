@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ClipboardList, QrCode, ScanLine, UserPlus } from "lucide-react";
-import { Button, Heading, Pill, Section, TextLink } from "@/components/ui";
+import { Button, cx, Heading, Pill, Section, TextLink } from "@/components/ui";
 import { ImageSlot, QrPass } from "@/components/visuals";
 import { CtaBand, PageHero } from "@/components/sections";
 
@@ -18,9 +19,9 @@ const steps = [
 ];
 
 const roles = [
-  { who: "Residents", text: "Invite guests in seconds and know when they arrive.", shot: "Screenshot: resident inviting a guest" },
-  { who: "Guards", text: "Know who is expected and verify visitors in seconds.", shot: "Screenshot: guard's list of expected visitors" },
-  { who: "Management", text: "A full gate history for audits and incidents.", shot: "Screenshot: gate log by date" },
+  { who: "Residents", text: "Invite guests in seconds and know when they arrive.", shot: "Screenshot: resident inviting a guest", photo: { src: "/images/solutions/residents-invite.jpg", alt: "A resident invites a guest in the PayServe app: the guest's QR pass, ready to share on WhatsApp, and an alert that he has arrived", pos: "object-[center_30%]" } },
+  { who: "Guards", text: "Know who is expected and verify visitors in seconds.", shot: "Screenshot: guard's list of expected visitors", photo: { src: "/images/solutions/guards.jpg", alt: "A guard at the Northlands Heights gate scans a visitor's QR pass on her phone" } },
+  { who: "Management", text: "A full gate history for audits and incidents.", shot: "Screenshot: gate log by date", photo: { src: "/images/solutions/gate-log.jpg", alt: "PayServe gate log on the management office screens: every entry by time, gate and method, with today's incidents" } },
 ];
 
 export default function AccessControlPage() {
@@ -58,7 +59,11 @@ export default function AccessControlPage() {
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {roles.map((r, i) => (
             <div key={r.who} className="overflow-hidden rounded-3xl border border-line">
-              <ImageSlot label={r.shot} icon={i === 0 ? "phone" : "gate"} tone={i} className="h-48 rounded-none" />
+              {"photo" in r && r.photo ? (
+                <div className="relative h-48 overflow-hidden"><Image src={r.photo.src} alt={r.photo.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className={cx("object-cover", "pos" in r.photo && r.photo.pos)} /></div>
+              ) : (
+                <ImageSlot label={r.shot} icon={i === 0 ? "phone" : "gate"} tone={i} className="h-48 rounded-none" />
+              )}
               <div className="p-7">
                 <h3 className="text-xl font-extrabold">{r.who}</h3>
                 <p className="mt-2 leading-relaxed text-body">{r.text}</p>

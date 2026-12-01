@@ -71,7 +71,7 @@ export function CtaBand({ title, text, secondary, demoHref = "/book-demo" }: { t
             </div>
             <div className="flex shrink-0 flex-col items-start gap-3">
               <Button href={demoHref} variant="accent" className="min-h-14 px-8 text-base">Book a Demo</Button>
-              {secondary ?? <a href={site.whatsapp} className="text-sm text-body hover:text-navy-800">Or WhatsApp us on {site.phone}</a>}
+              {secondary ?? <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-navy-800 underline underline-offset-4 hover:text-navy-700">Or WhatsApp us</a>}
             </div>
           </div>
         </div>

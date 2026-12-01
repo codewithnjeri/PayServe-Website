@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const tour = [
-  { step: 1, title: "Send every invoice on the same day", text: "Upload or sync your customers, and PayServe issues every invoice through KRA eTIMS in one run.", visual: <InvoiceRun />, photo: { src: "/images/solutions/invoice-run.jpg", alt: "PayServe invoice run for 1,248 customers, issued through KRA eTIMS" } },
+  { step: 1, title: "Send every invoice on the same day", text: "Upload or sync your customers, and PayServe issues every invoice through KRA eTIMS in one run.", visual: <InvoiceRun />, photo: { src: "/images/solutions/invoice-run-tablet.jpg", alt: "PayServe invoice run on a tablet: 1,248 customers uploaded or synced, every invoice issued through KRA eTIMS and sent the same morning" } },
   { step: 2, title: "PayServe OnTime reminds for you", text: "Reminders go out by SMS, WhatsApp and email on your schedule.", visual: <div className="scale-[0.72]"><ReminderSchedule /></div>, photo: { contain: true, src: "/images/solutions/ontime-reminders.jpg", alt: "PayServe OnTime reminders for one invoice by SMS, WhatsApp and email, from 3 days before the due date to 7 days late" } },
   { step: 3, title: "Your customer pays in one tap", text: "The Pay now link opens an M-Pesa prompt on their phone. Bank transfers work too.", visual: <div className="origin-top scale-[0.62]"><PhoneReminder /></div> },
   { step: 4, title: "Payment matched, receipt sent", text: "PayServe matches the payment to the invoice and stops the reminders.", visual: (
