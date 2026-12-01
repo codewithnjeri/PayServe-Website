@@ -53,12 +53,12 @@ const steps = [
   { n: 4, title: "Track", text: "See what you billed against what was paid, and which accounts are overdue.", icon: BarChart3 },
 ];
 
-const builtFor = [
-  { title: "Real Estate", text: "Rent, service charge, utilities and property operations, plus smart meters", href: "/real-estate", icon: Building2 },
-  { title: "Distribution and Wholesale", text: "Every order and retailer account invoiced and followed up", href: "/invoicing/industries#distribution", icon: Warehouse },
-  { title: "Logistics and Freight", text: "Every shipment invoiced and every recharge followed up", href: "/invoicing/industries#logistics", icon: Truck },
-  { title: "Security Services", text: "Monthly contract invoices for every client site", href: "/invoicing/industries#security", icon: ShieldCheck },
-  { title: "Professional and B2B Services", text: "Retainers and project fees, billed and followed up", href: "/invoicing/industries#professional", icon: Briefcase },
+const builtFor: { title: string; text: string; href: string; icon: typeof Building2; image?: string }[] = [
+  { title: "Real Estate", text: "Rent, service charge, utilities and property operations, plus smart meters", href: "/real-estate", icon: Building2, image: "/images/solutions/built-for-real-estate.jpg" },
+  { title: "Distribution and Wholesale", text: "Every order and retailer account invoiced and followed up", href: "/invoicing/industries#distribution", icon: Warehouse, image: "/images/solutions/built-for-distribution.jpg" },
+  { title: "Logistics and Freight", text: "Every shipment invoiced and every recharge followed up", href: "/invoicing/industries#logistics", icon: Truck, image: "/images/solutions/built-for-logistics.jpg" },
+  { title: "Security Services", text: "Monthly contract invoices for every client site", href: "/invoicing/industries#security", icon: ShieldCheck, image: "/images/solutions/built-for-security.jpg" },
+  { title: "Professional and B2B Services", text: "Retainers and project fees, billed and followed up", href: "/invoicing/industries#professional", icon: Briefcase, image: "/images/solutions/built-for-professional.jpg" },
 ];
 
 const why = [
@@ -310,10 +310,16 @@ export default function Home() {
         </div>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {builtFor.map((b) => (
-            <Link key={b.title} href={b.href} className="group flex flex-col rounded-2xl border border-line bg-white p-6 transition-all hover:-translate-y-1 hover:border-navy-800 hover:shadow-lift">
-              <b.icon className="size-8 text-navy-800" aria-hidden />
+            <Link key={b.title} href={b.href} className={cx("group relative isolate flex flex-col overflow-hidden rounded-2xl border p-6 transition-all hover:-translate-y-1 hover:border-navy-800 hover:shadow-lift", b.image ? "border-transparent text-white" : "border-line bg-white")}>
+              {b.image && (
+                <>
+                  <Image src={b.image} alt="" fill sizes="(min-width: 1024px) 260px, (min-width: 640px) 50vw, 100vw" className="-z-20 object-cover object-[center_65%] transition-transform duration-500 group-hover:scale-105" />
+                  <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-950/55 via-navy-950/65 to-navy-950/85" aria-hidden />
+                </>
+              )}
+              <b.icon className={cx("size-8", b.image ? "text-white" : "text-navy-800")} aria-hidden />
               <h3 className="mt-5 font-bold">{b.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-body">{b.text}</p>
+              <p className={cx("mt-2 flex-1 text-sm leading-relaxed", b.image ? "text-white/85" : "text-body")}>{b.text}</p>
               <ArrowRight className="mt-4 size-5 text-accent transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
           ))}

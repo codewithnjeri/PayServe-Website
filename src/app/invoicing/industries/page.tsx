@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { BarChart3, Bell, FileText, HandCoins, RefreshCcw, ToggleRight } from "lucide-react";
 import { Button, cx, Heading, Section, TextLink } from "@/components/ui";
 import { ImageSlot, InvoiceRun } from "@/components/visuals";
@@ -18,11 +19,11 @@ const fits = [
 ];
 
 const sectors = [
-  { id: "real-estate", title: "Real Estate", head: "Rent, service charge and utilities, paid on time", text: "Lease and levy billing, smart water and power meters, and visitor access for every kind of property.", href: "/real-estate", photo: "Photo: apartment block", icon: "building" as const },
-  { id: "distribution", title: "Distribution and Wholesale", head: "Get paid for what you deliver", text: "Invoice every order and retailer account, with automatic reminders on credit terms.", photo: "Photo: warehouse", icon: "building" as const },
-  { id: "logistics", title: "Logistics and Freight", head: "Every shipment invoiced, every recharge recovered", text: "Invoice each shipment and recharge costs to importers, with automatic reminders and payments matched to the right job.", photo: "Photo: container yard or truck fleet", icon: "camera" as const },
-  { id: "security", title: "Security Services", head: "Monthly contracts, billed on time", text: "Bill every client site each month, remind clients automatically and match each payment to the right contract.", photo: "Photo: guard at a client site", icon: "gate" as const },
-  { id: "professional", title: "Professional and B2B Services", head: "Retainers and project fees, followed up", text: "Recurring invoices for retainers, milestone billing for projects and reminders that keep clients current.", photo: "Photo: office team", icon: "camera" as const },
+  { id: "real-estate", title: "Real Estate", head: "Rent, service charge and utilities, paid on time", text: "Lease and levy billing, smart water and power meters, and visitor access for every kind of property.", href: "/real-estate", photo: "Photo: apartment block", icon: "building" as const, image: "/images/solutions/built-for-real-estate.jpg", imageAlt: "Model house beside rising stacks of coins and a rent notebook" },
+  { id: "distribution", title: "Distribution and Wholesale", head: "Get paid for what you deliver", text: "Invoice every order and retailer account, with automatic reminders on credit terms.", photo: "Photo: warehouse", icon: "building" as const, image: "/images/solutions/built-for-distribution.jpg", imageAlt: "Parcel with a delivery route beside a loaded delivery truck" },
+  { id: "logistics", title: "Logistics and Freight", head: "Every shipment invoiced, every recharge recovered", text: "Invoice each shipment and recharge costs to importers, with automatic reminders and payments matched to the right job.", photo: "Photo: container yard or truck fleet", icon: "camera" as const, image: "/images/solutions/built-for-logistics.jpg", imageAlt: "Toy delivery truck following a red route to a map pin" },
+  { id: "security", title: "Security Services", head: "Monthly contracts, billed on time", text: "Bill every client site each month, remind clients automatically and match each payment to the right contract.", photo: "Photo: guard at a client site", icon: "gate" as const, image: "/images/solutions/built-for-security.jpg", imageAlt: "Signed contract with a wax seal and stamp on an office desk" },
+  { id: "professional", title: "Professional and B2B Services", head: "Retainers and project fees, followed up", text: "Recurring invoices for retainers, milestone billing for projects and reminders that keep clients current.", photo: "Photo: office team", icon: "camera" as const, image: "/images/solutions/built-for-professional.jpg", imageAlt: "Business people on stacked crates under a rising growth arrow" },
 ];
 
 const platform = [
@@ -62,7 +63,13 @@ export default function IndustriesPage() {
         <div className="mt-12 space-y-6">
           {sectors.map((s, i) => (
             <article id={s.id} key={s.id} className={cx("grid scroll-mt-32 items-stretch overflow-hidden rounded-3xl border border-line bg-white md:grid-cols-2", i % 2 === 1 && "md:[&>*:first-child]:order-2")}>
-              <ImageSlot label={s.photo} icon={s.icon} tone={i} className="min-h-64 rounded-none" />
+              {"image" in s && s.image ? (
+                <div className="relative min-h-64">
+                  <Image src={s.image} alt={"imageAlt" in s ? s.imageAlt : ""} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[center_65%]" />
+                </div>
+              ) : (
+                <ImageSlot label={s.photo} icon={s.icon} tone={i} className="min-h-64 rounded-none" />
+              )}
               <div className="flex flex-col justify-center p-9 sm:p-12">
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-navy-700">{s.title}</p>
                 <h3 className="mt-3 text-2xl font-extrabold sm:text-3xl">{s.head}</h3>
