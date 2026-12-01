@@ -18,9 +18,9 @@ import { posts } from "@/content/posts";
 const realEstateSolutions = [
   { group: "Metering and billing", title: "Smart Water Meters", head: "Bill every drop.", text: "Prepaid or postpaid water meters, read remotely and billed automatically. Common areas and irrigation are metered separately, and bulk supply is checked against metered use, so losses show up.", proof: "1,074 meters at Northlands Heights Apartments", href: "/smart-meters#water", cta: "Smart water meters", icon: "water" as const },
   { group: "Metering and billing", title: "Smart Power Meters", head: "Bill every watt.", text: "Smart power meters with remote readings and a controlled meter-to-account register. Residents pay by phone and get clear bills.", proof: "500 meters at Altura, Upper Hill", href: "/smart-meters#power", cta: "Smart power meters", icon: "power" as const },
-  { group: "Metering and billing", title: "Rent Collection", head: "Bill every tenant.", text: "Bill rent and service charge from each tenant's start date, remind tenants automatically with PayServe OnTime, and match every M-Pesa and bank payment to the right unit.", proof: "Service charge billed from each owner's handover date at Northlands Heights", href: "/real-estate#billing", cta: "Rent and service charge billing", icon: "building" as const },
-  { group: "Security", title: "Access Control", head: "Secure every gate.", text: "Residents pre-register guests from their phone, guests enter with a QR code or one-time PIN, passes expire after the visit, and every entry is logged.", proof: "QR visitor access at Northlands Heights", href: "/access-control", cta: "Access control", icon: "gate" as const },
-  { group: "Property operations", title: "Maintenance", head: "Track every repair.", text: "Residents log requests from the resident portal. Your team assigns, tracks and closes each one, with every incident on record.", proof: "Every incident on record", href: "/real-estate#operations", cta: "Maintenance", icon: "repair" as const },
+  { group: "Metering and billing", title: "Rent Collection", head: "Bill every tenant.", text: "Bill rent and service charge from each tenant's start date, remind tenants automatically with PayServe OnTime, and match every M-Pesa and bank payment to the right unit.", proof: "Service charge billed from each owner's handover date at Northlands Heights", href: "/real-estate#billing", cta: "Rent and service charge billing", icon: "building" as const, image: "/images/solutions/rent-collection.jpg", fit: "cover" as const, focus: "object-[center_45%]" },
+  { group: "Security", title: "Access Control", head: "Secure every gate.", text: "Residents pre-register guests from their phone, guests enter with a QR code or one-time PIN, passes expire after the visit, and every entry is logged.", proof: "QR visitor access at Northlands Heights", href: "/access-control", cta: "Access control", icon: "gate" as const, image: "/images/solutions/access-control.jpg", fit: "cover" as const },
+  { group: "Property operations", title: "Maintenance", head: "Track every repair.", text: "Residents log requests from the resident portal. Your team assigns, tracks and closes each one, with every incident on record.", proof: "Every incident on record", href: "/real-estate#operations", cta: "Maintenance", icon: "repair" as const, image: "/images/solutions/maintenance.jpg" },
 ];
 
 const stats = [
@@ -153,12 +153,24 @@ export default function Home() {
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
           {realEstateSolutions.map((s, i) => (
             <article key={s.title} className={cx("group flex flex-col overflow-hidden rounded-3xl border border-line bg-white transition-all hover:-translate-y-1 hover:shadow-lift", i < 2 ? "lg:col-span-3" : "lg:col-span-2")}>
-              <div className="relative">
-                <ImageSlot label={`Photo: ${s.title}`} icon={s.icon} tone={i} className={cx("rounded-none", i < 2 ? "h-64" : "h-52")} />
-                <div className={cx("absolute inset-0 flex items-center justify-center p-6 [&>*]:transition-transform", i < 2 ? "[&>*]:scale-[0.85] group-hover:[&>*]:scale-90" : "[&>*]:scale-[0.62] group-hover:[&>*]:scale-[0.66]")}>
-                  <SolutionVisual i={i} />
+              {"image" in s && s.image ? (
+                "fit" in s && s.fit === "cover" ? (
+                  <div className={cx("relative overflow-hidden", i < 2 ? "h-64" : "h-52")}>
+                    <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 420px, 100vw" className={cx("object-cover transition-transform duration-500 group-hover:scale-105", "focus" in s && s.focus)} />
+                  </div>
+                ) : (
+                  <div className={cx("border-b border-line bg-white p-4", i < 2 ? "h-64" : "h-52")}>
+                    <Image src={s.image} alt={`${s.title} illustration`} width={600} height={600} className="size-full object-contain transition-transform duration-300 group-hover:scale-105" />
+                  </div>
+                )
+              ) : (
+                <div className="relative">
+                  <ImageSlot label={`Photo: ${s.title}`} icon={s.icon} tone={i} className={cx("rounded-none", i < 2 ? "h-64" : "h-52")} />
+                  <div className={cx("absolute inset-0 flex items-center justify-center p-6 [&>*]:transition-transform", i < 2 ? "[&>*]:scale-[0.85] group-hover:[&>*]:scale-90" : "[&>*]:scale-[0.62] group-hover:[&>*]:scale-[0.66]")}>
+                    <SolutionVisual i={i} />
+                  </div>
                 </div>
-              </div>
+              )}
               <div className="flex flex-1 flex-col p-7">
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">{s.group} · {s.title}</p>
                 <h3 className="mt-2 text-2xl font-extrabold">{s.head}</h3>
