@@ -169,10 +169,10 @@ export function BrandMark({ brand, large }: { brand: Brand; large?: boolean }) {
           height={height}
           unoptimized
           loading={large ? "eager" : undefined}
-          className={cx("w-auto rounded-md", large ? (wordmark ? "h-11" : "h-10") : wordmark ? "h-8" : "h-7")}
+          className={cx("w-auto rounded-md", large ? (wordmark ? "h-24" : "h-20") : wordmark ? "h-8" : "h-7")}
         />
       ) : (
-        <Fallback className={cx("text-navy-700", large ? "size-9" : "size-6")} aria-hidden />
+        <Fallback className={cx("text-navy-700", large ? "size-16" : "size-6")} aria-hidden />
       )}
       {!wordmark && name}
     </>
@@ -181,7 +181,7 @@ export function BrandMark({ brand, large }: { brand: Brand; large?: boolean }) {
 
 function BrandChip({ brand, large }: { brand: Brand; large?: boolean }) {
   return (
-    <span className={cx("inline-flex items-center whitespace-nowrap rounded-xl border border-line bg-white font-display font-bold text-navy-900", large ? "h-20 gap-3 px-7 text-lg" : "h-14 gap-2.5 px-5 text-[15px]")}>
+    <span className={cx("inline-flex items-center whitespace-nowrap font-display font-bold text-navy-900", large ? "h-32 gap-5 px-4 text-4xl" : "h-14 gap-2.5 rounded-xl border border-line bg-white px-5 text-[15px]")}>
       <BrandMark brand={brand} large={large} />
     </span>
   );
@@ -190,9 +190,9 @@ function BrandChip({ brand, large }: { brand: Brand; large?: boolean }) {
 function Marquee({ items, reverse, label, large }: { items: Brand[]; reverse?: boolean; label: string; large?: boolean }) {
   return (
     <div className="marquee marquee-mask overflow-hidden" aria-label={label}>
-      <div className="marquee-track flex w-max animate-marquee gap-3" style={reverse ? { animationDirection: "reverse" } : undefined}>
+      <div className={cx("marquee-track flex w-max animate-marquee", large ? "gap-20" : "gap-3")} style={reverse ? { animationDirection: "reverse" } : undefined}>
         {[0, 1].map((k) => (
-          <div key={k} className="flex gap-3" aria-hidden={k === 1 ? true : undefined}>
+          <div key={k} className={cx("flex", large ? "gap-20" : "gap-3")} aria-hidden={k === 1 ? true : undefined}>
             {items.map((b) => <BrandChip key={b.name} brand={b} large={large} />)}
           </div>
         ))}

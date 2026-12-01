@@ -16,8 +16,8 @@ import { faqs, insightBullets, ontimeBullets, site } from "@/lib/site";
 import { posts } from "@/content/posts";
 
 const realEstateSolutions = [
-  { group: "Metering and billing", title: "Smart Water Meters", head: "Bill every drop.", text: "Prepaid or postpaid water meters, read remotely and billed automatically. Common areas and irrigation are metered separately, and bulk supply is checked against metered use, so losses show up.", proof: "1,074 meters at Northlands Heights Apartments", href: "/smart-meters#water", cta: "Smart water meters", icon: "water" as const },
-  { group: "Metering and billing", title: "Smart Power Meters", head: "Bill every watt.", text: "Smart power meters with remote readings and a controlled meter-to-account register. Residents pay by phone and get clear bills.", proof: "500 meters at Altura, Upper Hill", href: "/smart-meters#power", cta: "Smart power meters", icon: "power" as const },
+  { group: "Metering and billing", title: "Smart Water Meters", head: "Bill every drop.", text: "Prepaid or postpaid water meters, read remotely and billed automatically. Common areas and irrigation are metered separately, and bulk supply is checked against metered use, so losses show up.", proof: "1,074 meters at Northlands Heights Apartments", href: "/smart-meters#water", cta: "Smart water meters", icon: "water" as const, backdrop: "/images/meters/lora-water-meter.jpg" },
+  { group: "Metering and billing", title: "Smart Power Meters", head: "Bill every watt.", text: "Smart power meters with remote readings and a controlled meter-to-account register. Residents pay by phone and get clear bills.", proof: "500 meters at Altura, Upper Hill", href: "/smart-meters#power", cta: "Smart power meters", icon: "power" as const, backdrop: "/images/meters/single-phase-power-meter.jpg" },
   { group: "Metering and billing", title: "Rent Collection", head: "Bill every tenant.", text: "Bill rent and service charge from each tenant's start date, remind tenants automatically with PayServe OnTime, and match every M-Pesa and bank payment to the right unit.", proof: "Service charge billed from each owner's handover date at Northlands Heights", href: "/real-estate#billing", cta: "Rent and service charge billing", icon: "building" as const, image: "/images/solutions/rent-collection.jpg", fit: "cover" as const, focus: "object-[center_45%]" },
   { group: "Security", title: "Access Control", head: "Secure every gate.", text: "Residents pre-register guests from their phone, guests enter with a QR code or one-time PIN, passes expire after the visit, and every entry is logged.", proof: "QR visitor access at Northlands Heights", href: "/access-control", cta: "Access control", icon: "gate" as const, image: "/images/solutions/access-control.jpg", fit: "cover" as const },
   { group: "Property operations", title: "Maintenance", head: "Track every repair.", text: "Residents log requests from the resident portal. Your team assigns, tracks and closes each one, with every incident on record.", proof: "Every incident on record", href: "/real-estate#operations", cta: "Maintenance", icon: "repair" as const, image: "/images/solutions/maintenance.jpg" },
@@ -164,12 +164,21 @@ export default function Home() {
                   </div>
                 )
               ) : (
-                <div className="relative">
-                  <ImageSlot label={`Photo: ${s.title}`} icon={s.icon} tone={i} className={cx("rounded-none", i < 2 ? "h-64" : "h-52")} />
-                  <div className={cx("absolute inset-0 flex items-center justify-center p-6 [&>*]:transition-transform", i < 2 ? "[&>*]:scale-[0.85] group-hover:[&>*]:scale-90" : "[&>*]:scale-[0.62] group-hover:[&>*]:scale-[0.66]")}>
-                    <SolutionVisual i={i} />
+                "backdrop" in s && s.backdrop ? (
+                  <div className="relative h-64 overflow-hidden border-b border-line bg-white">
+                    <Image src={s.backdrop} alt={`PayServe ${s.title.toLowerCase().replace(/s$/, "")}`} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-contain object-right py-3 pr-6 transition-transform duration-500 group-hover:scale-105" />
+                    <div className="absolute inset-y-0 left-0 flex items-center pl-6 [&>*]:origin-left [&>*]:scale-[0.85] [&>*]:shadow-lift [&>*]:transition-transform group-hover:[&>*]:scale-90">
+                      <SolutionVisual i={i} />
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="relative">
+                    <ImageSlot label={`Photo: ${s.title}`} icon={s.icon} tone={i} className={cx("rounded-none", i < 2 ? "h-64" : "h-52")} />
+                    <div className={cx("absolute inset-0 flex items-center justify-center p-6 [&>*]:transition-transform", i < 2 ? "[&>*]:scale-[0.85] group-hover:[&>*]:scale-90" : "[&>*]:scale-[0.62] group-hover:[&>*]:scale-[0.66]")}>
+                      <SolutionVisual i={i} />
+                    </div>
+                  </div>
+                )
               )}
               <div className="flex flex-1 flex-col p-7">
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">{s.group} · {s.title}</p>
@@ -280,7 +289,11 @@ export default function Home() {
       {/* 07 · Late-payer insights */}
       <Section>
         <div className="grid items-center gap-14 lg:grid-cols-2">
-          <div className="order-2 flex justify-center rounded-[2rem] bg-surface p-8 sm:p-12 lg:order-1"><AgingDashboard /></div>
+          <div className="relative order-2 flex justify-center overflow-hidden rounded-[2rem] bg-surface p-8 sm:justify-start sm:p-12 lg:order-1">
+            <Image src="/images/solutions/late-payers.jpg" alt="" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-navy-950/25" aria-hidden />
+            <div className="relative"><AgingDashboard /></div>
+          </div>
           <div className="order-1 lg:order-2">
             <Heading eyebrow="Late-payer insights" title="Spot late payers before month-end." intro="Manual reconciliation tells you who didn't pay after the chance to act has passed. PayServe shows you as payments arrive." />
             <CheckList items={insightBullets} className="mt-8" />
