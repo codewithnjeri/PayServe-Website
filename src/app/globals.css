@@ -2,6 +2,9 @@
 @import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource-variable/inter";
 
+/* dark: variant follows the theme toggle (data-theme on <html>), not the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans Variable", "Inter Variable", system-ui, sans-serif;
@@ -96,3 +99,55 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
   .marquee-track { flex-wrap: wrap; width: auto !important; }
   .marquee-track [aria-hidden="true"] { display: none; }
 }
+
+/* ---------------------------------------------------------------------------
+   Dark theme. The header toggle sets data-theme="dark" on <html>.
+   Most colours come from the tokens above, so remapping them does most of the
+   work; the rules after it cover bg-white cards and navy text, which would
+   otherwise stay light or disappear on a dark page.
+   Wrap anything that must stay light (product shots on white, phone mockups)
+   in .light-island and it keeps the light palette.
+   --------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #e8edf7;
+  --color-body: #b7c0d3;
+  --color-muted: #8d97ad;
+  --color-line: #22304f;
+  --color-surface: #0a1226;
+  --color-navy-50: #13203f;
+  --color-navy-100: #1b2a52;
+  --color-accent-50: #2b1f0c;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 24px 48px -16px rgb(0 0 0 / 0.6);
+}
+[data-theme="dark"] body { background: #070d1f; }
+[data-theme="dark"] .light-island {
+  color-scheme: light;
+  --color-ink: #0f1729;
+  --color-body: #3b4458;
+  --color-muted: #667085;
+  --color-line: #e3e7ef;
+  --color-surface: #f5f7fb;
+  --color-navy-50: #f2f5fd;
+  --color-navy-100: #e6ecfa;
+  --color-accent-50: #fff6e8;
+}
+
+[data-theme="dark"] :is(.bg-white, .focus\:bg-white:focus):not(.light-island, .light-island *) { background-color: #0e1730; }
+[data-theme="dark"] :is(.text-navy-900, .text-navy-800, .hover\:text-navy-900:hover):not(.light-island, .light-island *) { color: #a9bdf5; }
+[data-theme="dark"] :is(.text-navy-700, .hover\:text-navy-700:hover):not(.light-island, .light-island *) { color: #c3d1fa; }
+[data-theme="dark"] :is(.border-navy-900, .border-navy-800, .hover\:border-navy-800:hover):not(.light-island, .light-island *) { border-color: #a9bdf5; }
+[data-theme="dark"] :is(.hover\:bg-navy-900:hover, .bg-navy-900).text-navy-900 { color: #fff; }
+
+/* Status and form colours that were written as fixed light-theme hex values */
+[data-theme="dark"] .text-\[\#8a4f00\]:not(.light-island *) { color: #f5b961; }
+[data-theme="dark"] .text-\[\#14672f\]:not(.light-island *) { color: #6fdc95; }
+[data-theme="dark"] .text-\[\#b42318\]:not(.light-island *) { color: #ff8a80; }
+[data-theme="dark"] .text-\[\#075985\]:not(.light-island *) { color: #7cd0ff; }
+[data-theme="dark"] .border-\[\#c9cfdb\]:not(.light-island *) { border-color: #33416a; }
+[data-theme="dark"] .bg-\[\#fde8e8\]:not(.light-island *) { background-color: rgb(180 35 24 / 0.22); }
+
+[data-theme="dark"] .prose-ps { color: #d0d6e4; }
+[data-theme="dark"] .prose-ps mark { color: #0f1729; }
+[data-theme="dark"] .prose-ps ul.checklist li::before { border-color: #a9bdf5; }

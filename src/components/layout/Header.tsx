@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Building2, ChevronDown, Home, LogIn, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ArrowRight, Building2, ChevronDown, Home, LogIn, Menu, Moon, Sun, X } from "lucide-react";
 import { contactMenu, loginLinks, productsMenu, realEstateMenu, resourcesMenu, type NavLink } from "@/lib/site";
 import { cx } from "../ui";
 import { Logo } from "./Logo";
@@ -81,6 +81,33 @@ function MenuPanel({ menu, onNavigate }: { menu: Menu; onNavigate: () => void })
   );
 }
 
+/* Light/dark switch. The inline script in the root layout applies the saved choice on load. */
+const watchTheme = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+};
+
+function ThemeToggle() {
+  const dark = useSyncExternalStore(watchTheme, () => document.documentElement.dataset.theme === "dark", () => false);
+  const toggle = () => {
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch {}
+  };
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      title={dark ? "Light mode" : "Dark mode"}
+      className="grid size-11 shrink-0 place-items-center rounded-full text-ink/80 transition-colors hover:bg-navy-50 hover:text-ink"
+    >
+      {dark ? <Sun className="size-5" aria-hidden /> : <Moon className="size-5" aria-hidden />}
+    </button>
+  );
+}
+
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState<string | null>(null);
@@ -103,7 +130,7 @@ export function Header() {
 
   return (
     <>
-      <header className={cx("sticky top-0 z-40 border-b bg-white/95 backdrop-blur transition-shadow", scrolled ? "border-line shadow-card" : "border-transparent")}>
+      <header className={cx("sticky top-0 z-40 border-b bg-white/95 backdrop-blur transition-shadow dark:bg-[#070d1f]/90", scrolled ? "border-line shadow-card" : "border-transparent")}>
         <div className="relative mx-auto flex h-[72px] max-w-7xl items-center gap-5 px-5 sm:px-8">
           <Link href="/" aria-label="PayServe home" onClick={close}><Logo eager /></Link>
 
@@ -139,6 +166,7 @@ export function Header() {
           </nav>
 
           <div className="ml-auto flex items-center gap-3">
+            <ThemeToggle />
             <Link href="/book-demo" className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-accent px-4 text-sm font-bold text-navy-950 transition-colors hover:bg-accent-600 sm:inline-flex">
               Book a Demo
             </Link>

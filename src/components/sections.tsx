@@ -4,7 +4,7 @@ import { ArrowRight, ChevronDown, Code2, Landmark, Quote } from "lucide-react";
 import type { ReactNode } from "react";
 import { banks, integrations, projects, reminderSchedule, site, type Brand } from "@/lib/site";
 import type { PostCard } from "@/content/types";
-import { Button, Container, cx, Heading, Section } from "./ui";
+import { Button, Container, cx, Heading, Section, TextLink } from "./ui";
 import { ImageSlot } from "./visuals";
 import { Carousel } from "./interactive";
 
@@ -83,8 +83,12 @@ export function CtaBand({ title, text, secondary, demoHref = "/book-demo" }: { t
 export function PostCardView({ post, size = "md" }: { post: PostCard; size?: "md" | "lg" }) {
   const inner = (
     <>
-      {post.cover ? (
-        <div className={cx("border-b border-line bg-white p-4", size === "lg" ? "h-56" : "h-44")}>
+      {post.cover?.photo ? (
+        <div className={cx("relative overflow-hidden border-b border-line", size === "lg" ? "h-56" : "h-44")}>
+          <Image src={post.cover.src} alt={post.cover.alt} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+        </div>
+      ) : post.cover ? (
+        <div className={cx("light-island border-b border-line bg-white p-4", size === "lg" ? "h-56" : "h-44")}>
           <Image src={post.cover.src} alt={post.cover.alt} width={900} height={900} className="size-full object-contain transition-transform duration-300 group-hover:scale-105" />
         </div>
       ) : (
@@ -181,7 +185,7 @@ export function BrandMark({ brand, large }: { brand: Brand; large?: boolean }) {
 
 function BrandChip({ brand, large }: { brand: Brand; large?: boolean }) {
   return (
-    <span className={cx("inline-flex items-center whitespace-nowrap font-display font-bold text-navy-900", large ? "h-32 gap-5 px-4 text-4xl" : "h-14 gap-2.5 rounded-xl border border-line bg-white px-5 text-[15px]")}>
+    <span className={cx("light-island inline-flex items-center whitespace-nowrap font-display font-bold text-navy-900", large ? "h-32 gap-5 px-4 text-4xl dark:rounded-2xl dark:bg-white dark:px-6" : "h-14 gap-2.5 rounded-xl border border-line bg-white px-5 text-[15px]")}>
       <BrandMark brand={brand} large={large} />
     </span>
   );
@@ -205,11 +209,21 @@ export function BankMarquee({ large }: { large?: boolean }) {
   return <Marquee items={banks} label="M-Pesa and Kenya's major banks" large={large} />;
 }
 
-export function IntegrationsMarquee() {
+/* Integration logos with one caption above and the "see all" link below.
+   withBanks adds the M-Pesa and bank row first (home page payments section). */
+export function IntegrationsMarquee({ withBanks }: { withBanks?: boolean }) {
   return (
     <div>
-      <p className="mb-4 text-sm text-muted">Works with your finance system and CRM · anything else connects through our open API or CSV</p>
-      <Marquee items={integrations} reverse label="Finance and CRM integrations" />
+      <p className="mb-6 text-sm text-muted">
+        {withBanks
+          ? "Works with M-Pesa, Kenya's major banks, and the accounting and CRM tools you already use. Using something else? We can connect it through our API or a simple spreadsheet upload."
+          : "Works with the accounting and CRM tools you already use. Using something else? We can connect it through our API or a simple spreadsheet upload."}
+      </p>
+      <div className="space-y-4">
+        {withBanks && <Marquee items={banks} large label="M-Pesa and Kenya's major banks" />}
+        <Marquee items={integrations} reverse large label="Finance and CRM integrations" />
+      </div>
+      <TextLink href="/integrations" className="mt-6">See all integrations</TextLink>
     </div>
   );
 }

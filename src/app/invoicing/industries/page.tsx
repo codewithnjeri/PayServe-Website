@@ -27,7 +27,7 @@ const sectors = [
 ];
 
 const platform = [
-  { icon: FileText, title: "Invoicing", text: "Bulk, recurring and one-off invoices with your branding" },
+  { icon: FileText, title: "Invoicing", text: "Bulk, recurring and single invoices with your branding" },
   { icon: Bell, title: "PayServe OnTime", text: "Automatic reminders and revenue assurance" },
   { icon: HandCoins, title: "Collections (optional)", text: "M-Pesa and bank collection, matched and receipted" },
   { icon: BarChart3, title: "Reporting", text: "Overdue accounts, collections and billed versus collected" },

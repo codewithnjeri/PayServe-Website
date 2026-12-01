@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import {
   Building, Building2, CalendarCheck, Check, ClipboardList, Home, KeyRound, Minus, Receipt, ShoppingBag, Smartphone,
   Sparkles, Store, UserRound, Users, Wrench, Zap, Factory, Layers,
 } from "lucide-react";
-import { Button, Heading, Section, TextLink } from "@/components/ui";
+import { Button, cx, Heading, Section, TextLink } from "@/components/ui";
 import { ImageSlot, MeterTile, PhoneReminder, QrPass, RentRoll } from "@/components/visuals";
 import { BlogStrip, CtaBand, Faq, PageHero } from "@/components/sections";
 import { ProjectsWithFilter } from "@/components/projects-filter";
@@ -33,24 +34,24 @@ const audiences = [
   { icon: UserRound, who: "Residents and tenants", title: "Pay in seconds, see every charge", text: "Pay by M-Pesa or bank, get instant receipts and view your bills and usage in the resident portal." },
 ];
 
-const operations = [
-  { icon: Receipt, title: "Lease and Levy Management", text: "Rent and service charge from the right start date" },
-  { icon: Wrench, title: "Maintenance and Incidents", text: "Log, assign and track every request to closure" },
-  { icon: CalendarCheck, title: "Booking Management", text: "Shared amenities booked and billed" },
-  { icon: ClipboardList, title: "Expenses and Procurement", text: "Property spending and approvals under control" },
-  { icon: Layers, title: "Landlord and Resident Portal", text: "Bills, payments and requests in one app" },
-  { icon: KeyRound, title: "Hand-Over Management", text: "Unit-by-unit handover tracking" },
-  { icon: Sparkles, title: "Commercial Services (VAS)", text: "Resident add-on services such as housekeeping, booked and managed" },
-  { icon: Smartphone, title: "Mobile Access", text: "Residents check bills, payments and requests from their phone" },
+const operations: { icon: typeof Receipt; title: string; text: string; image?: string; imagePos?: string }[] = [
+  { icon: Receipt, title: "Lease and Levy Management", text: "Rent and service charge from the right start date", image: "/images/solutions/lease-levy.jpg" },
+  { icon: Wrench, title: "Maintenance and Incidents", text: "Log, assign and track every request to closure", image: "/images/solutions/maintenance-incidents.jpg" },
+  { icon: CalendarCheck, title: "Booking Management", text: "Shared amenities booked and billed", image: "/images/solutions/booking.jpg" },
+  { icon: ClipboardList, title: "Expenses and Procurement", text: "Property spending and approvals under control", image: "/images/solutions/expenses.jpg" },
+  { icon: Layers, title: "Landlord and Resident Portal", text: "Bills, payments and requests in one app", image: "/images/solutions/resident-portal.jpg" },
+  { icon: KeyRound, title: "Handover Management", text: "Track the handover of every unit", image: "/images/solutions/handover.jpg" },
+  { icon: Sparkles, title: "Commercial Services (VAS)", text: "Extra services for residents, such as housekeeping, booked and managed", image: "/images/solutions/housekeeping.jpg" },
+  { icon: Smartphone, title: "Mobile Access", text: "Residents check bills, payments and requests from their phone", image: "/images/solutions/mobile-access.jpg", imagePos: "object-[center_35%]" },
 ];
 
 const types = [
-  { icon: Building, title: "Residential buildings", text: "Rent, service charge and utilities in one bill." },
-  { icon: Home, title: "Gated communities", text: "Billing, prepaid water and QR visitor access for the whole estate." },
-  { icon: Building2, title: "Commercial buildings", text: "Timely bills, reminders and meter controls that keep tenants paying." },
-  { icon: Store, title: "Retail centres", text: "Rent, service charge and utilities for every shop, in one view." },
-  { icon: ShoppingBag, title: "Mixed-use developments", text: "Residential and commercial billing on one platform." },
-  { icon: Factory, title: "Utility service providers", text: "Accurate water and power billing from smart meter readings." },
+  { icon: Building, title: "Residential buildings", text: "Rent, service charge and utilities in one bill.", photo: "/images/projects/altura.jpg", photoAlt: "Altura, Upper Hill" },
+  { icon: Home, title: "Gated communities", text: "Billing, prepaid water and QR visitor access for the whole estate.", photo: "/images/solutions/gated-communities.jpg", photoAlt: "Northlands Heights gate with a QR visitor pass on a phone", photoPos: "object-[80%_center]" },
+  { icon: Building2, title: "Commercial buildings", text: "Timely bills, reminders and meter controls that keep tenants paying.", photo: "/images/projects/sarit-centre.jpg", photoAlt: "Sarit Center, Westlands", photoPos: "object-[70%_center]" },
+  { icon: Store, title: "Retail centres", text: "Rent, service charge and utilities for every shop, in one view.", photo: "/images/solutions/retail-centres.jpg", photoAlt: "Shop interior with stocked shelves, fridges and a till counter", photoPos: "object-center" },
+  { icon: ShoppingBag, title: "Mixed-use developments", text: "Residential and commercial billing on one platform.", photo: "/images/solutions/mixed-use.jpg", photoAlt: "Model house and growth chart with city towers and homes behind", photoPos: "object-[center_40%]" },
+  { icon: Factory, title: "Utility service providers", text: "Accurate water and power billing from smart meter readings.", photo: "/images/solutions/utility-providers.jpg", photoAlt: "Water running from a tap into a basin", photoPos: "object-[center_45%]" },
 ];
 
 function Cell({ v }: { v: string }) {
@@ -104,7 +105,12 @@ export default function RealEstatePage() {
 
       {/* Who it is for */}
       <Section tone="surface">
-        <Heading eyebrow="Who it is for" title="One platform for everyone in the building" />
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <Heading eyebrow="Who it is for" title="One platform for everyone in the building" />
+          <div className="relative h-64 overflow-hidden rounded-3xl shadow-card sm:h-80">
+            <Image src="/images/solutions/who-it-is-for.jpg" alt="Model house and keys beside a signed agreement, with new apartment blocks behind" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
+          </div>
+        </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {audiences.map((a) => (
             <div key={a.who} className="rounded-3xl bg-white p-7 shadow-card">
@@ -149,13 +155,19 @@ export default function RealEstatePage() {
 
       {/* Operations */}
       <Section id="operations">
-        <Heading eyebrow="Property operations" title="The day-to-day running of your property" />
+        <Heading eyebrow="Property operations" title="The daily running of your property" />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {operations.map((o) => (
-            <div key={o.title} className="rounded-2xl border border-line p-6 transition-all hover:-translate-y-1 hover:border-navy-800 hover:shadow-card">
-              <span className="grid size-11 place-items-center rounded-xl bg-navy-50 text-navy-800"><o.icon className="size-5" /></span>
+            <div key={o.title} className={cx("group relative isolate overflow-hidden rounded-2xl border p-6 transition-all hover:-translate-y-1 hover:border-navy-800 hover:shadow-card", o.image ? "border-transparent text-white" : "border-line")}>
+              {o.image && (
+                <>
+                  <Image src={o.image} alt="" fill sizes="(min-width: 1024px) 300px, 50vw" className={cx("-z-20 object-cover transition-transform duration-500 group-hover:scale-105", o.imagePos)} />
+                  <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-950/50 via-navy-950/65 to-navy-950/85" aria-hidden />
+                </>
+              )}
+              <span className={cx("grid size-11 place-items-center rounded-xl", o.image ? "bg-white/15 text-white backdrop-blur" : "bg-navy-50 text-navy-800")}><o.icon className="size-5" /></span>
               <h3 className="mt-4 font-bold">{o.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-body">{o.text}</p>
+              <p className={cx("mt-1.5 text-sm leading-relaxed", o.image ? "text-white/85" : "text-body")}>{o.text}</p>
             </div>
           ))}
         </div>
@@ -167,7 +179,7 @@ export default function RealEstatePage() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {types.map((t, i) => (
             <div key={t.title} className="group overflow-hidden rounded-3xl bg-white shadow-card">
-              <ImageSlot label={`Photo: ${t.title}`} icon="building" tone={i} className="h-40 rounded-none" />
+              <ImageSlot label={("photoAlt" in t && t.photoAlt) || `Photo: ${t.title}`} src={"photo" in t ? t.photo : undefined} icon="building" tone={i} className={cx("h-72 rounded-none", ("photoPos" in t && t.photoPos) || "object-[center_25%]")} />
               <div className="flex gap-4 p-6">
                 <t.icon className="size-7 shrink-0 text-accent" aria-hidden />
                 <div><h3 className="font-bold">{t.title}</h3><p className="mt-1 text-body">{t.text}</p></div>

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { icon: UserPlus, title: "Invite", text: "A resident pre-registers a guest in the app." },
+  { icon: UserPlus, title: "Invite", text: "A resident adds a guest in the app." },
   { icon: QrCode, title: "Share", text: "The guest receives a QR code or one-time PIN." },
   { icon: ScanLine, title: "Verify", text: "The guard scans or enters it at the gate, and the resident is notified on arrival." },
   { icon: ClipboardList, title: "Log", text: "The pass expires after the visit, and every entry is recorded." },
@@ -19,8 +19,8 @@ const steps = [
 
 const roles = [
   { who: "Residents", text: "Invite guests in seconds and know when they arrive.", shot: "Screenshot: resident inviting a guest" },
-  { who: "Guards", text: "Know who is expected and verify visitors in seconds.", shot: "Screenshot: guard's expected-visitor list" },
-  { who: "Management", text: "A full gate history for audits and incident follow-up.", shot: "Screenshot: gate log by date" },
+  { who: "Guards", text: "Know who is expected and verify visitors in seconds.", shot: "Screenshot: guard's list of expected visitors" },
+  { who: "Management", text: "A full gate history for audits and incidents.", shot: "Screenshot: gate log by date" },
 ];
 
 export default function AccessControlPage() {

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const meterModels = [
-  { kind: "Water", name: "LoRa smart water meter", photo: "/images/meters/lora-water-meter.jpg", text: "PayServe-branded meter that sends readings over LoRa radio, so nobody has to walk the building to read it." },
+  { kind: "Water", name: "LoRa smart water meter", photo: "/images/meters/lora-water-meter.jpg", text: "A PayServe meter that sends readings over LoRa radio, so nobody has to walk the building to read it." },
   { kind: "Water", name: "Ultrasonic water meter", photo: "/images/meters/ultrasonic-water-meter.jpg", text: "Measures flow with ultrasound and shows usage on a digital display, with LoRa connectivity built in." },
   { kind: "Power", name: "Single-phase prepaid power meter", photo: "/images/meters/single-phase-power-meter.jpg", text: "For apartments and individual units. Residents buy credit by M-Pesa and it loads to the meter." },
   { kind: "Power", name: "Three-phase prepaid power meter", photo: "/images/meters/three-phase-power-meter.jpg", text: "For shops, offices and other larger loads, with the same prepaid billing as single-phase units." },
@@ -38,10 +38,10 @@ export default function SmartMetersPage() {
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {[
             { id: "water", title: "Smart Water Meters", head: "Bill every drop", items: ["Prepaid or postpaid", "Common areas and irrigation metered separately", "Bulk supply compared against metered use", "Unbilled consumption shown as a list"], photo: "/images/meters/lora-water-meter.jpg", alt: "PayServe LoRa smart water meter", guide: "/blog/smart-water-meters-apartments-kenya" },
-            { id: "power", title: "Smart Power Meters", head: "Bill every watt", items: ["Remote readings", "Controlled meter-to-account register", "Residents pay by phone", "Clear billing periods and tariffs"], photo: "/images/meters/single-phase-power-meter.jpg", alt: "Single-phase prepaid power meter", guide: "/book-demo" },
+            { id: "power", title: "Smart Power Meters", head: "Bill every watt", items: ["Remote readings", "Each meter tied to the right account", "Residents pay by phone", "Clear billing periods and tariffs"], photo: "/images/meters/single-phase-power-meter.jpg", alt: "Single-phase prepaid power meter", guide: "/book-demo" },
           ].map((m) => (
             <article id={m.id} key={m.id} className="scroll-mt-32 overflow-hidden rounded-3xl border border-line bg-white">
-              <div className="h-72 border-b border-line bg-white p-6">
+              <div className="light-island h-72 border-b border-line bg-white p-6">
                 <Image src={m.photo} alt={m.alt} width={900} height={900} className="size-full object-contain" />
               </div>
               <div className="p-8">
@@ -60,7 +60,7 @@ export default function SmartMetersPage() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {meterModels.map((m) => (
             <article key={m.name} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
-              <div className="h-56 border-b border-line p-5">
+              <div className="light-island h-56 border-b border-line bg-white p-5">
                 <Image src={m.photo} alt={m.name} width={900} height={900} className="size-full object-contain" />
               </div>
               <div className="flex flex-1 flex-col p-6">
@@ -78,7 +78,7 @@ export default function SmartMetersPage() {
           <div className="flex justify-center"><QrPass /></div>
           <div>
             <Heading eyebrow="Security · Access Control" title="Secure every gate." intro="Smart access control keeps your property secure and makes visits easy for residents and guests." />
-            <CheckList items={["Residents pre-register guests", "Entry by QR code or one-time PIN", "Passes expire after the visit", "Every entry logged for audits"]} className="mt-8" />
+            <CheckList items={["Residents register guests ahead of time", "Entry by QR code or one-time PIN", "Passes expire after the visit", "Every entry logged for audits"]} className="mt-8" />
             <Button href="/access-control" variant="accent" className="mt-9">Access control <ArrowRight className="size-4" /></Button>
           </div>
         </div>

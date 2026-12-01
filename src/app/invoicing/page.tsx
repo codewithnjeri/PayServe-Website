@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowRight, BarChart3, Bell, Check, FileText, HandCoins } from "lucide-react";
 import { Button, CheckList, cx, Heading, Section, TextLink } from "@/components/ui";
 import { AgingDashboard, InvoiceRun, PhoneReminder } from "@/components/visuals";
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 const tour = [
-  { step: 1, title: "Send every invoice on the same day", text: "Upload or sync your customers, and PayServe issues every invoice through KRA eTIMS in one run.", visual: <InvoiceRun /> },
-  { step: 2, title: "PayServe OnTime reminds for you", text: "Reminders go out by SMS, WhatsApp and email on your schedule.", visual: <div className="scale-[0.72]"><ReminderSchedule /></div> },
+  { step: 1, title: "Send every invoice on the same day", text: "Upload or sync your customers, and PayServe issues every invoice through KRA eTIMS in one run.", visual: <InvoiceRun />, photo: { src: "/images/solutions/invoice-run.jpg", alt: "PayServe invoice run for 1,248 customers, issued through KRA eTIMS" } },
+  { step: 2, title: "PayServe OnTime reminds for you", text: "Reminders go out by SMS, WhatsApp and email on your schedule.", visual: <div className="scale-[0.72]"><ReminderSchedule /></div>, photo: { contain: true, src: "/images/solutions/ontime-reminders.jpg", alt: "PayServe OnTime reminders for one invoice by SMS, WhatsApp and email, from 3 days before the due date to 7 days late" } },
   { step: 3, title: "Your customer pays in one tap", text: "The Pay now link opens an M-Pesa prompt on their phone. Bank transfers work too.", visual: <div className="origin-top scale-[0.62]"><PhoneReminder /></div> },
   { step: 4, title: "Payment matched, receipt sent", text: "PayServe matches the payment to the invoice and stops the reminders.", visual: (
     <div className="w-72 rounded-2xl border border-line bg-white p-5 shadow-lift">
@@ -28,7 +29,7 @@ const tour = [
 ];
 
 const parts = [
-  { id: "invoicing", icon: FileText, tag: "Invoicing and Billing", title: "Send the right invoice, on time, every time", text: "Hundreds or thousands of recurring, scheduled or one-off invoices in one run, issued through KRA eTIMS." },
+  { id: "invoicing", icon: FileText, tag: "Invoicing and Billing", title: "Send the right invoice, on time, every time", text: "Hundreds or thousands of recurring, scheduled or single invoices in one run, issued through KRA eTIMS." },
   { id: "ontime-part", icon: Bell, tag: "PayServe OnTime", title: "Every invoice, followed through", text: "Reminders by SMS, WhatsApp and email run on their own, each with a Pay now link, and every shilling billed is tracked until it is paid." },
   { id: "collections", icon: HandCoins, tag: "Payments and Collections · optional", title: "Every shilling, matched", text: "PayServe collects by M-Pesa and bank, matches each payment to its invoice and sends the receipt." },
   { id: "sync", icon: BarChart3, tag: "Reporting and Accounting Sync", title: "Your books, always current", text: "Invoices and payments post to your accounting system, with reports your finance team will use." },
@@ -55,7 +56,21 @@ export default function InvoicingPage() {
         <Carousel label="Product tour" className="mt-2">
           {tour.map((t) => (
             <article key={t.step} className="w-[86%] shrink-0 snap-start overflow-hidden rounded-3xl border border-line bg-white sm:w-[48%] lg:w-[36%]">
-              <div className="flex h-72 items-start justify-center overflow-hidden bg-surface px-6 pt-8">{t.visual}</div>
+              {"photo" in t && t.photo ? (
+                <div className="relative h-72 overflow-hidden">
+                  {"contain" in t.photo && t.photo.contain ? (
+                    <>
+                      {/* tall photo: shown whole, on a blurred copy of itself so the sides are not empty */}
+                      <Image src={t.photo.src} alt="" aria-hidden fill sizes="480px" className="scale-110 object-cover blur-xl" />
+                      <Image src={t.photo.src} alt={t.photo.alt} fill sizes="(min-width: 1024px) 480px, 90vw" className="object-contain" />
+                    </>
+                  ) : (
+                    <Image src={t.photo.src} alt={t.photo.alt} fill sizes="(min-width: 1024px) 480px, 90vw" className="object-cover object-[center_45%]" />
+                  )}
+                </div>
+              ) : (
+                <div className="flex h-72 items-start justify-center overflow-hidden bg-surface px-6 pt-8">{t.visual}</div>
+              )}
               <div className="p-7">
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-600">Step {t.step}</p>
                 <h3 className="mt-2 text-xl font-extrabold">{t.title}</h3>
@@ -116,7 +131,7 @@ export default function InvoicingPage() {
       <Section id="reporting">
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div>
-            <Heading eyebrow="Late-payer insights" title="Spot late payers before month-end." intro="Manual reconciliation tells you who didn't pay after the chance to act has passed. PayServe shows you as payments arrive." />
+            <Heading eyebrow="Late payers" title="Spot late payers before month-end." intro="Manual reconciliation tells you who didn't pay after the chance to act has passed. PayServe shows you as payments arrive." />
             <CheckList items={insightBullets} className="mt-8" />
           </div>
           <div className="flex justify-center rounded-[2rem] bg-surface p-8 sm:p-12"><AgingDashboard /></div>
@@ -127,7 +142,7 @@ export default function InvoicingPage() {
       <Section tone="surface">
         <div className="grid items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <Heading eyebrow="Built for volume" title="Made for businesses that send a lot of invoices" intro={`If you send hundreds or thousands of invoices a month, manual invoicing and follow-up cost you time and cash. PayServe already bills ${site.unitsBilled} units across East Africa. Your invoice run is in safe hands.`} />
+            <Heading eyebrow="Built for volume" title="Made for businesses that send a lot of invoices" intro={`If you send hundreds or thousands of invoices a month, manual invoicing and chasing cost you time and cash. PayServe already bills ${site.unitsBilled} units across East Africa. Your invoice run is in safe hands.`} />
             <TextLink href="/invoicing/industries" className="mt-6">Every business we work with</TextLink>
           </div>
           <div className="flex justify-center"><InvoiceRun /></div>

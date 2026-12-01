@@ -17,9 +17,9 @@ import { posts } from "@/content/posts";
 
 const realEstateSolutions = [
   { group: "Metering and billing", title: "Smart Water Meters", head: "Bill every drop.", text: "Prepaid or postpaid water meters, read remotely and billed automatically. Common areas and irrigation are metered separately, and bulk supply is checked against metered use, so losses show up.", proof: "1,074 meters at Northlands Heights Apartments", href: "/smart-meters#water", cta: "Smart water meters", icon: "water" as const, backdrop: "/images/meters/lora-water-meter.jpg" },
-  { group: "Metering and billing", title: "Smart Power Meters", head: "Bill every watt.", text: "Smart power meters with remote readings and a controlled meter-to-account register. Residents pay by phone and get clear bills.", proof: "500 meters at Altura, Upper Hill", href: "/smart-meters#power", cta: "Smart power meters", icon: "power" as const, backdrop: "/images/meters/single-phase-power-meter.jpg" },
+  { group: "Metering and billing", title: "Smart Power Meters", head: "Bill every watt.", text: "Smart power meters with remote readings, each one tied to the right account. Residents pay by phone and get clear bills.", proof: "500 meters at Altura, Upper Hill", href: "/smart-meters#power", cta: "Smart power meters", icon: "power" as const, backdrop: "/images/meters/single-phase-power-meter.jpg" },
   { group: "Metering and billing", title: "Rent Collection", head: "Bill every tenant.", text: "Bill rent and service charge from each tenant's start date, remind tenants automatically with PayServe OnTime, and match every M-Pesa and bank payment to the right unit.", proof: "Service charge billed from each owner's handover date at Northlands Heights", href: "/real-estate#billing", cta: "Rent and service charge billing", icon: "building" as const, image: "/images/solutions/rent-collection.jpg", fit: "cover" as const, focus: "object-[center_45%]" },
-  { group: "Security", title: "Access Control", head: "Secure every gate.", text: "Residents pre-register guests from their phone, guests enter with a QR code or one-time PIN, passes expire after the visit, and every entry is logged.", proof: "QR visitor access at Northlands Heights", href: "/access-control", cta: "Access control", icon: "gate" as const, image: "/images/solutions/access-control.jpg", fit: "cover" as const },
+  { group: "Security", title: "Access Control", head: "Secure every gate.", text: "Residents register guests from their phone, guests enter with a QR code or one-time PIN, passes expire after the visit, and every entry is logged.", proof: "QR visitor access at Northlands Heights", href: "/access-control", cta: "Access control", icon: "gate" as const, image: "/images/solutions/access-control.jpg", fit: "cover" as const },
   { group: "Property operations", title: "Maintenance", head: "Track every repair.", text: "Residents log requests from the resident portal. Your team assigns, tracks and closes each one, with every incident on record.", proof: "Every incident on record", href: "/real-estate#operations", cta: "Maintenance", icon: "repair" as const, image: "/images/solutions/maintenance.jpg" },
 ];
 
@@ -86,7 +86,7 @@ export default function Home() {
         {/* Northlands Heights photo behind the hero; a white fade keeps the text readable. */}
         <div className="absolute inset-0" aria-hidden>
           <Image src="/images/projects/northlands-heights.jpg" alt="" fill sizes="100vw" loading="eager" className="object-cover" />
-          <div className="absolute inset-0 bg-white/70 lg:bg-transparent lg:bg-gradient-to-r lg:from-white/90 lg:from-25% lg:via-white/55 lg:via-55% lg:to-white/5" />
+          <div className="absolute inset-0 bg-white/70 lg:bg-transparent lg:bg-gradient-to-r lg:from-white/90 lg:from-25% lg:via-white/55 lg:via-55% lg:to-white/5 dark:bg-[#070d1f]/75 dark:lg:bg-transparent dark:lg:from-[#070d1f]/90 dark:lg:via-[#070d1f]/60 dark:lg:to-[#070d1f]/10" />
         </div>
         <Container className="relative grid items-center gap-14 pb-20 pt-16 lg:grid-cols-[1.1fr_1fr] lg:pb-28 lg:pt-20">
           <div className="animate-rise">
@@ -159,13 +159,13 @@ export default function Home() {
                     <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 420px, 100vw" className={cx("object-cover transition-transform duration-500 group-hover:scale-105", "focus" in s && s.focus)} />
                   </div>
                 ) : (
-                  <div className={cx("border-b border-line bg-white p-4", i < 2 ? "h-64" : "h-52")}>
+                  <div className={cx("light-island border-b border-line bg-white p-4", i < 2 ? "h-64" : "h-52")}>
                     <Image src={s.image} alt={`${s.title} illustration`} width={600} height={600} className="size-full object-contain transition-transform duration-300 group-hover:scale-105" />
                   </div>
                 )
               ) : (
                 "backdrop" in s && s.backdrop ? (
-                  <div className="relative h-64 overflow-hidden border-b border-line bg-white">
+                  <div className="light-island relative h-64 overflow-hidden border-b border-line bg-white">
                     <Image src={s.backdrop} alt={`PayServe ${s.title.toLowerCase().replace(/s$/, "")}`} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-contain object-right py-3 pr-6 transition-transform duration-500 group-hover:scale-105" />
                     <div className="absolute inset-y-0 left-0 flex items-center pl-6 [&>*]:origin-left [&>*]:scale-[0.85] [&>*]:shadow-lift [&>*]:transition-transform group-hover:[&>*]:scale-90">
                       <SolutionVisual i={i} />
@@ -295,7 +295,7 @@ export default function Home() {
             <div className="relative"><AgingDashboard /></div>
           </div>
           <div className="order-1 lg:order-2">
-            <Heading eyebrow="Late-payer insights" title="Spot late payers before month-end." intro="Manual reconciliation tells you who didn't pay after the chance to act has passed. PayServe shows you as payments arrive." />
+            <Heading eyebrow="Late payers" title="Spot late payers before month-end." intro="Manual reconciliation tells you who didn't pay after the chance to act has passed. PayServe shows you as payments arrive." />
             <CheckList items={insightBullets} className="mt-8" />
             <TextLink href="/invoicing#reporting" className="mt-8">See reporting</TextLink>
           </div>
@@ -305,7 +305,7 @@ export default function Home() {
       {/* 08 · Built for */}
       <Section tone="surface">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <Heading eyebrow="Built for" title="Built for high-volume billing." />
+          <Heading eyebrow="Built for" title="Built for businesses that send a lot of invoices." />
           <TextLink href="/invoicing/industries">Every business we work with</TextLink>
         </div>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
@@ -329,9 +329,8 @@ export default function Home() {
       {/* 09 · Payments */}
       <Section>
         <Heading eyebrow="Payments" title="Every shilling, matched." intro="Choose Invoicing and Collections, and PayServe connects to M-Pesa and Kenya's major banks. Payments are matched to the right account, receipts go out automatically, and your finance team reviews instead of retyping." />
-        <div className="mt-12 space-y-8">
-          <BankMarquee />
-          <IntegrationsMarquee />
+        <div className="mt-12">
+          <IntegrationsMarquee withBanks />
         </div>
         <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-navy-100 bg-navy-50 p-6 sm:flex-row sm:items-center">
           <ShieldCheck className="size-10 shrink-0 text-navy-800" aria-hidden />

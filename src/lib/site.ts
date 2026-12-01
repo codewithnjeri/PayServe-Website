@@ -36,7 +36,7 @@ export const productsMenu = {
     {
       title: "What you get",
       links: [
-        { label: "Invoicing and Billing", href: "/invoicing#invoicing", description: "Bulk, recurring and one-off invoices" },
+        { label: "Invoicing and Billing", href: "/invoicing#invoicing", description: "Bulk, recurring and single invoices" },
         { label: "PayServe OnTime", href: "/invoicing#ontime", description: "Automatic reminders" },
         { label: "Payments and Collections", href: "/invoicing#collections", description: "M-Pesa and bank, matched and receipted", badge: "optional" },
         { label: "Reporting and Accounting Sync", href: "/invoicing#reporting", description: "Your books, always current" },
@@ -88,7 +88,7 @@ export const realEstateMenu = {
         { label: "Booking Management", href: "/real-estate#operations" },
         { label: "Expenses and Procurement", href: "/real-estate#operations" },
         { label: "Commercial Services (VAS)", href: "/real-estate#operations" },
-        { label: "Hand-Over Management", href: "/real-estate#operations" },
+        { label: "Handover Management", href: "/real-estate#operations" },
         { label: "Resident Portal and Mobile Access", href: "/real-estate#operations" },
       ],
     },
@@ -274,7 +274,7 @@ export const projectCategories = [
 ];
 
 export const reminderSchedule = [
-  { when: "3 days before", channel: "SMS + email", tone: "Friendly heads-up" },
+  { when: "3 days before", channel: "SMS + email", tone: "Friendly reminder" },
   { when: "Due date", channel: "WhatsApp + Pay now link", tone: "Clear and polite" },
   { when: "3 days late", channel: "SMS + WhatsApp", tone: "Firmer" },
   { when: "7 days late", channel: "Email + call task for your team", tone: "Final notice" },
@@ -291,7 +291,7 @@ export const ontimeBullets = [
 export const insightBullets = [
   "Who owes what, and for how long, per customer or unit",
   "Repeat late payers highlighted, so you can call before it becomes a habit",
-  "Collection rate and days-to-pay, month by month",
+  "Collection rate and how long customers take to pay, month by month",
   "Reports ready for your finance team, no spreadsheet needed",
 ];
 

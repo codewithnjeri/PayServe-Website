@@ -45,7 +45,7 @@ function Card({ className, children }: { className?: string; children: React.Rea
 /* WhatsApp reminder with Pay now button, and the M-Pesa prompt it opens */
 export function PhoneReminder({ className }: { className?: string }) {
   return (
-    <div className={cx("relative mx-auto w-[290px] text-ink", className)} aria-label="A PayServe OnTime reminder on WhatsApp with a Pay now button" role="img">
+    <div className={cx("light-island relative mx-auto w-[290px] text-ink", className)} aria-label="A PayServe OnTime reminder on WhatsApp with a Pay now button" role="img">
       <div className="rounded-[2.6rem] border-[10px] border-navy-950 bg-[#efeae2] shadow-lift">
         <div className="flex items-center gap-3 rounded-t-[1.9rem] bg-[#075e54] px-4 pb-3 pt-5 text-white">
           <div className="grid size-9 place-items-center rounded-full bg-white/20 text-xs font-bold">PS</div>
@@ -83,7 +83,7 @@ export function PhoneReminder({ className }: { className?: string }) {
 /* Small phone for the Products menu: the same reminder as PhoneReminder, at menu size. */
 export function MiniPhoneReminder({ className }: { className?: string }) {
   return (
-    <div className={cx("w-[176px] text-ink", className)} aria-label="A PayServe OnTime reminder on WhatsApp with a Pay now button" role="img">
+    <div className={cx("light-island w-[176px] text-ink", className)} aria-label="A PayServe OnTime reminder on WhatsApp with a Pay now button" role="img">
       <div className="overflow-hidden rounded-[1.6rem] border-[6px] border-navy-950 bg-[#efeae2] shadow-lift">
         <div className="flex items-center gap-2 bg-[#075e54] px-3 pb-2 pt-3 text-white">
           <div className="grid size-6 place-items-center rounded-full bg-white/20 text-[9px] font-bold">PS</div>
@@ -254,7 +254,7 @@ export function QrPass({ className }: { className?: string }) {
   const bits = qrBits();
   const finder = (r: number, c: number) => (r < 7 && c < 7) || (r < 7 && c > 13) || (r > 13 && c < 7);
   return (
-    <Card className={cx("w-60 text-center", className)}>
+    <Card className={cx("light-island w-60 text-center", className)}>
       <p className="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted"><KeyRound className="size-3.5" /> Guest pass</p>
       <svg viewBox="0 0 21 21" className="mx-auto mt-3 size-36" aria-hidden shapeRendering="crispEdges">
         {bits.map((b, i) => {

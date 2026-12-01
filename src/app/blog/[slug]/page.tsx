@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronDown, Link2, Share2, MessageCircle } from "lucide-react";
@@ -25,6 +26,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
   const { slug } = await params;
   const a = articles.find((x) => x.slug === slug);
   if (!a) notFound();
+  const cover = Object.values(posts).find((p) => p.slug === slug)?.cover;
   const related = Object.values(posts).filter((p) => p.slug !== slug);
   const url = `https://payserve.co.ke/blog/${a.slug}/`;
 
@@ -57,7 +59,13 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
 
       <Container className="grid gap-12 py-14 lg:grid-cols-[1fr_280px]">
         <article className="min-w-0 max-w-3xl">
-          <ImageSlot label="Cover image" icon={a.category.includes("paid") ? "building" : "water"} className="aspect-[16/8]" />
+          {cover ? (
+            <div className={cover.photo ? "relative aspect-[16/8] overflow-hidden rounded-3xl" : "light-island relative aspect-[16/8] overflow-hidden rounded-3xl border border-line bg-white"}>
+              <Image src={cover.src} alt={cover.alt} fill preload sizes="(min-width: 1024px) 768px, 100vw" className={cover.photo ? "object-cover" : "object-contain p-8"} />
+            </div>
+          ) : (
+            <ImageSlot label="Cover image" icon={a.category.includes("paid") ? "building" : "water"} className="aspect-[16/8]" />
+          )}
           <div className="prose-ps mt-10" dangerouslySetInnerHTML={{ __html: a.bodyHtml }} />
 
           <div className="border border-line bg-white mt-12 rounded-3xl p-9">

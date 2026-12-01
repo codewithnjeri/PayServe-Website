@@ -32,7 +32,7 @@ const noSubscribe = () => () => {};
 /* App icons from each app's own site, in public/logos/apps. */
 function AppIcon({ src }: { src: string }) {
   // eslint-disable-next-line @next/next/no-img-element -- tiny static icons, no optimisation needed
-  return <img src={src} alt="" width={32} height={32} className="size-8 shrink-0 rounded-lg border border-line bg-white object-contain" />;
+  return <img src={src} alt="" width={32} height={32} className="light-island size-8 shrink-0 rounded-lg border border-line bg-white object-contain" />;
 }
 
 // Bolt has no public link that pre-fills a destination, so we copy the address and open Bolt.

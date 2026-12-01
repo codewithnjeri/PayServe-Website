@@ -8,8 +8,9 @@ export const posts: Record<string, PostCard> = {
     slug: "get-paid-on-time-kenya",
     category: "Getting paid on time",
     title: "How to get paid on time in Kenya: 7 habits of businesses that send hundreds of invoices",
-    excerpt: "eTIMS-ready invoices, reminders on WhatsApp and SMS, and M-Pesa payments matched as they arrive.",
+    excerpt: "eTIMS invoices, reminders on WhatsApp and SMS, and M-Pesa payments matched as they arrive.",
     meta: "PayServe team · 9 min read",
+    cover: { src: "/images/blog/get-paid-on-time.jpg", alt: "Paying a KES 12,500 invoice from a phone", photo: true },
   },
   meters: {
     slug: "smart-water-meters-apartments-kenya",
