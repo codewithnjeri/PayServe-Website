@@ -4,7 +4,8 @@ import { MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui";
 import { site } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/app-icons";
-import { PortalSignIn } from "../PortalSignIn";
+import { RaiseTicket } from "./RaiseTicket";
+import { loginLinks } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Raise a support ticket" };
 
@@ -24,11 +25,11 @@ export default function NewTicketPage() {
             Support <span className="mx-1.5">/</span> <Link href="/support-resources/tickets" className="hover:text-navy-800">Tickets</Link> <span className="mx-1.5">/</span> <span className="text-navy-700">New ticket</span>
           </nav>
           <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl">Raise a support ticket</h1>
-          <p className="mt-3 max-w-2xl text-body">Sign in to your PayServe account to tell us what is wrong. You can follow every ticket you raise from your account.</p>
+          <p className="mt-3 max-w-2xl text-body">Tell us what is wrong in your own words and it goes straight to the PayServe support team. Urgent problems go to the on-call team.</p>
         </Container>
       </section>
       <Container className="grid gap-8 py-12 lg:grid-cols-[1.6fr_1fr]">
-        <PortalSignIn action="raise" />
+        <RaiseTicket />
         <aside className="space-y-6">
           <div className="rounded-3xl bg-navy-900 p-7 text-white">
             <p className="font-display text-lg font-bold">Need help right now?</p>
@@ -48,9 +49,9 @@ export default function NewTicketPage() {
             {/* TODO: add business hours here once PayServe confirms them. */}
           </div>
           <div className="rounded-3xl border border-line bg-surface p-7">
-            <p className="font-bold">Already raised a ticket?</p>
-            <p className="mt-1 text-sm text-body">Sign in to see the tickets you have raised.</p>
-            <Link href="/support-resources/tickets" className="mt-3 inline-block font-semibold text-navy-800">My tickets →</Link>
+            <p className="font-bold">Homeowner or tenant?</p>
+            <p className="mt-1 text-sm text-body">Raise and follow your tickets in your PayServe app.</p>
+            <a href={loginLinks[0].href} className="mt-3 inline-block font-semibold text-navy-800">Open the Resident portal →</a>
           </div>
         </aside>
       </Container>

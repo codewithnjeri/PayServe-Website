@@ -86,7 +86,7 @@ export default function Home() {
         {/* Northlands Heights photo behind the hero; a white fade keeps the text readable. */}
         <div className="absolute inset-0" aria-hidden>
           <Image src="/images/projects/northlands-heights.jpg" alt="" fill sizes="100vw" loading="eager" className="object-cover" />
-          <div className="absolute inset-0 bg-white/70 lg:bg-transparent lg:bg-gradient-to-r lg:from-white/90 lg:from-25% lg:via-white/55 lg:via-55% lg:to-white/5 dark:bg-[#070d1f]/75 dark:lg:bg-transparent dark:lg:from-[#070d1f]/90 dark:lg:via-[#070d1f]/60 dark:lg:to-[#070d1f]/10" />
+          <div className="absolute inset-0 bg-white/70 lg:bg-transparent lg:bg-gradient-to-r lg:from-white/90 lg:from-25% lg:via-white/55 lg:via-55% lg:to-white/5 dark:bg-[color-mix(in_srgb,var(--page-bg)_75%,transparent)] dark:lg:bg-transparent dark:lg:from-[color-mix(in_srgb,var(--page-bg)_90%,transparent)] dark:lg:via-[color-mix(in_srgb,var(--page-bg)_60%,transparent)] dark:lg:to-[color-mix(in_srgb,var(--page-bg)_10%,transparent)]" />
         </div>
         <Container className="relative grid items-center gap-14 pb-20 pt-16 lg:grid-cols-[1.1fr_1fr] lg:pb-28 lg:pt-20">
           <div className="animate-rise">
@@ -132,10 +132,10 @@ export default function Home() {
           </div>
         </Container>
 
-        <div className="relative border-t border-line bg-white">
-          <Container className="py-8">
-            <p className="text-center font-display text-lg font-bold text-ink">Trusted by leading African companies</p>
-            <div className="mt-6"><BankMarquee large /></div>
+        <div className="relative bg-navy-900 dark:bg-(--chrome-bg)">
+          <Container className="py-10">
+            <p className="text-center font-display text-lg font-bold text-white">Trusted by leading African companies</p>
+            <div className="mt-7"><BankMarquee onDark /></div>
           </Container>
         </div>
       </section>

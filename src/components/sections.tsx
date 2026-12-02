@@ -130,7 +130,7 @@ export function ProjectsCarousel({ filter = "All" }: { filter?: string }) {
           <ImageSlot label={p.image ? p.name : `Photo: ${p.name}`} src={p.image} icon="building" tone={i} className="aspect-[4/3]" />
           <h3 className="mt-4 text-lg font-bold">{p.name}</h3>
           <p className="mt-1 text-sm text-muted">{p.tags.join(" · ")}</p>
-          <Link href="/real-estate#projects" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-navy-800">View project <ArrowRight className="size-4" /></Link>
+          {p.story && <Link href={`/stories/${p.story}`} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-navy-800">Read the story <ArrowRight className="size-4" /></Link>}
         </article>
       ))}
     </Carousel>
@@ -183,21 +183,25 @@ export function BrandMark({ brand, large }: { brand: Brand; large?: boolean }) {
   );
 }
 
-function BrandChip({ brand, large }: { brand: Brand; large?: boolean }) {
+// onDark: logos sit on white pills so dark logos stay visible on a navy background.
+function BrandChip({ brand, large, onDark }: { brand: Brand; large?: boolean; onDark?: boolean }) {
   return (
-    <span className={cx("light-island inline-flex items-center whitespace-nowrap font-display font-bold text-navy-900", large ? "h-32 gap-5 px-4 text-4xl dark:rounded-2xl dark:bg-white dark:px-6" : "h-14 gap-2.5 rounded-xl border border-line bg-white px-5 text-[15px]")}>
+    <span className={cx("light-island inline-flex items-center whitespace-nowrap font-display font-bold text-navy-900",
+      onDark ? "h-28 gap-5 rounded-2xl bg-[#fff] px-8 text-4xl"
+        : large ? "h-32 gap-5 px-4 text-4xl dark:rounded-2xl dark:bg-white dark:px-6"
+        : "h-14 gap-2.5 rounded-xl border border-line bg-white px-5 text-[15px]")}>
       <BrandMark brand={brand} large={large} />
     </span>
   );
 }
 
-function Marquee({ items, reverse, label, large }: { items: Brand[]; reverse?: boolean; label: string; large?: boolean }) {
+function Marquee({ items, reverse, label, large, onDark }: { items: Brand[]; reverse?: boolean; label: string; large?: boolean; onDark?: boolean }) {
   return (
     <div className="marquee marquee-mask overflow-hidden" aria-label={label}>
-      <div className={cx("marquee-track flex w-max animate-marquee", large ? "gap-20" : "gap-3")} style={reverse ? { animationDirection: "reverse" } : undefined}>
+      <div className={cx("marquee-track flex w-max animate-marquee", onDark ? "gap-8" : large ? "gap-20" : "gap-3")} style={reverse ? { animationDirection: "reverse" } : undefined}>
         {[0, 1].map((k) => (
-          <div key={k} className={cx("flex", large ? "gap-20" : "gap-3")} aria-hidden={k === 1 ? true : undefined}>
-            {items.map((b) => <BrandChip key={b.name} brand={b} large={large} />)}
+          <div key={k} className={cx("flex", onDark ? "gap-8" : large ? "gap-20" : "gap-3")} aria-hidden={k === 1 ? true : undefined}>
+            {items.map((b) => <BrandChip key={b.name} brand={b} large={large} onDark={onDark} />)}
           </div>
         ))}
       </div>
@@ -205,8 +209,8 @@ function Marquee({ items, reverse, label, large }: { items: Brand[]; reverse?: b
   );
 }
 
-export function BankMarquee({ large }: { large?: boolean }) {
-  return <Marquee items={banks} label="M-Pesa and Kenya's major banks" large={large} />;
+export function BankMarquee({ large, onDark }: { large?: boolean; onDark?: boolean }) {
+  return <Marquee items={banks} label="M-Pesa and Kenya's major banks" large={large || onDark} onDark={onDark} />;
 }
 
 /* Integration logos with one caption above and the "see all" link below.

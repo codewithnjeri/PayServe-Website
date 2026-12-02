@@ -1,24 +1,37 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { cx } from "@/components/ui";
 import { OfferDaysLeft } from "@/components/interactive";
-import { offer } from "@/lib/site";
+import { offer, site } from "@/lib/site";
+import { WhatsAppIcon } from "@/components/app-icons";
 
 const needs = [
   { value: "invoicing", title: "Invoicing for my business", sub: "PayServe OnTime" },
   { value: "real-estate", title: "Billing, meters or gate for a property", sub: "PayServe for Real Estate" },
 ];
-const slots = ["Tue 10:00", "Tue 14:30", "Wed 09:00", "Wed 11:30", "Thu 15:00", "Fri 10:00"];
 
 const initialNeed = "invoicing";
 const input = "min-h-12 w-full rounded-xl border border-[#c9cfdb] bg-white px-4 text-base font-normal text-ink outline-none transition focus:border-navy-800 focus:ring-4 focus:ring-navy-100";
 
+const needLabel: Record<string, string> = { invoicing: "Invoicing for my business", "real-estate": "Billing, meters or gate for a property" };
+
+// Opens WhatsApp to PayServe's number with the demo request already typed, so the visitor only has to press send.
+function whatsappLink(d: Record<string, string>) {
+  const lines = [
+    "Hi PayServe, I just booked a demo on your website.",
+    `Name: ${d.name ?? ""}`,
+    `Phone: ${d.phone ?? ""}`,
+    `Email: ${d.email ?? ""}`,
+    `Interested in: ${needLabel[d.need] ?? d.need ?? ""}`,
+  ];
+  return `${site.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
 export function DemoForm() {
   const [need, setNeed] = useState(initialNeed);
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [slot, setSlot] = useState<string | null>(null);
+  const [sent, setSent] = useState<Record<string, string> | null>(null);
 
   // Pre-select from ?for=real-estate, or from the page the visitor came from.
   useEffect(() => {
@@ -27,33 +40,31 @@ export function DemoForm() {
     if (fromProperty) queueMicrotask(() => setNeed("real-estate"));
   }, []);
 
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
+  // The request goes to PayServe on WhatsApp: open the chat with the details typed in.
+  // Opened straight from the click so browsers do not block it as a pop-up.
+  function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setState("sending");
-    const data = Object.fromEntries(new FormData(e.currentTarget));
-    try {
-      const res = await fetch("/api/demo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
-      setState(res.ok ? "sent" : "error");
-    } catch {
-      setState("error");
-    }
+    const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    window.open(whatsappLink(data), "_blank", "noopener,noreferrer");
+    setSent(data);
+    // Also keep a copy in the server log; the visitor does not wait for it.
+    fetch("/api/demo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) }).catch(() => {});
   }
 
-  if (state === "sent") {
+  if (sent) {
     return (
       <div className="rounded-3xl border border-line bg-white p-8 shadow-lift sm:p-10" aria-live="polite">
         <CheckCircle2 className="size-12 text-success" />
-        <h2 className="mt-4 text-2xl font-extrabold">Thanks. Want to pick a time now?</h2>
-        <p className="mt-2 text-body">We will call or WhatsApp you within one working day. Or choose a slot below.</p>
-        <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {slots.map((s) => (
-            <button key={s} type="button" onClick={() => setSlot(s)} aria-pressed={slot === s}
-              className={cx("min-h-12 rounded-xl border text-sm font-semibold transition-colors", slot === s ? "border-navy-900 bg-navy-900 text-white" : "border-line hover:border-navy-800")}>
-              {s}
-            </button>
-          ))}
-        </div>
-        <p className="mt-5 text-sm text-muted">{slot ? <>Booked for <b className="text-ink">{slot}</b>. A calendar invite is on its way.</> : "Or skip, and we will call you."}</p>
+        <h2 className="mt-4 text-2xl font-extrabold">Almost done. Press send in WhatsApp.</h2>
+        <p className="mt-2 text-body">We opened WhatsApp with your demo request to PayServe. Press send there, and suggest a time if you like. We reply within one working day.</p>
+        <a
+          href={whatsappLink(sent)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#25D366] px-6 font-bold text-white transition-colors hover:bg-[#1ebe5b]"
+        >
+          <WhatsAppIcon className="size-7 bg-white/20" /> WhatsApp did not open? Send it here
+        </a>
       </div>
     );
   }
@@ -82,11 +93,10 @@ export function DemoForm() {
           <span className="font-normal"><OfferDaysLeft endsAt={offer.endsAt} /></span>
         </p>
       )}
-      <button type="submit" disabled={state === "sending"} className="mt-6 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-accent text-lg font-bold text-navy-950 transition-colors hover:bg-accent-600 disabled:opacity-70">
-        {state === "sending" && <Loader2 className="size-5 animate-spin" />} Book my demo
+      <button type="submit" className="mt-6 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-accent text-lg font-bold text-navy-950 transition-colors hover:bg-accent-600">
+        Book my demo
       </button>
-      {state === "error" && <p className="mt-3 text-sm font-semibold text-[#b42318]" role="alert">Something went wrong. Please try again or WhatsApp us.</p>}
-      <p className="mt-4 text-sm leading-relaxed text-muted">Takes 30 seconds. We call or WhatsApp you within one working day. Invoice volumes, payment methods and the rest, we cover on the call.</p>
+      <p className="mt-4 text-sm leading-relaxed text-muted">Opens WhatsApp with your details ready to send to PayServe. We reply within one working day. Invoice volumes, payment methods and the rest, we cover on the call.</p>
     </form>
   );
 }

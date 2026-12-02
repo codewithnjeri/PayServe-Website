@@ -251,22 +251,23 @@ export const integrations: Brand[] = [
 ];
 
 /** Photos live in public/images/projects. Projects without a photo show a placeholder. */
-export const projects: { name: string; tags: string[]; image?: string }[] = [
+// story: slug of the client story at /stories/<slug>, for projects that have one.
+export const projects: { name: string; tags: string[]; image?: string; story?: string }[] = [
   { name: "Mwalimu Kisaju", tags: ["Gated Communities", "Residential Buildings", "Utility Service Providers"], image: "/images/projects/mwalimu-kisaju.jpg" },
-  { name: "Altura", tags: ["Mixed-use Developments", "Utility Service Providers"], image: "/images/projects/altura.jpg" },
-  { name: "Northlands Heights", tags: ["Gated Communities", "Residential Buildings", "Utility Service Providers"], image: "/images/projects/northlands-heights.jpg" },
+  { name: "Altura", tags: ["Mixed-use Developments", "Utility Service Providers"], image: "/images/projects/altura.jpg", story: "altura" },
+  { name: "Northlands Heights", tags: ["Gated Communities", "Residential Buildings", "Utility Service Providers"], image: "/images/projects/northlands-heights.jpg", story: "northlands-heights" },
   { name: "Yaya Center", tags: ["Commercial Buildings"], image: "/images/projects/yaya-center.jpg" },
   { name: "Nauras Towers", tags: ["Residential Buildings", "Utility Service Providers"], image: "/images/projects/nauras-towers.jpg" },
   { name: "Enkaang Apartments", tags: ["Residential Buildings"], image: "/images/projects/enkaang-apartments.jpg" },
   { name: "Amani Luxury Apartments", tags: ["Residential Buildings"], image: "/images/projects/amani-luxury-apartments.jpg" },
   { name: "Volaire", tags: ["Residential Buildings"], image: "/images/projects/volaire.jpg" },
-  { name: "Sarit Center", tags: ["Commercial Buildings"], image: "/images/projects/sarit-centre.jpg" },
+  { name: "Sarit Center", tags: ["Commercial Buildings"], image: "/images/projects/sarit-centre.jpg", story: "sarit-center" },
   { name: "Knights Bridge Apartments", tags: ["Residential Buildings", "Utility Service Providers"], image: "/images/projects/knights-bridge-apartments.jpg" },
   { name: "Amani Beach Front Apartments", tags: ["Residential Buildings"], image: "/images/projects/amani-beach-front-apartments.jpg" },
   { name: "Kitengela Plains", tags: ["Gated Communities", "Residential Buildings"], image: "/images/projects/kitengela-plains.jpg" },
   { name: "Escada Apartments", tags: ["Residential Buildings"], image: "/images/projects/escada-apartments.jpg" },
   { name: "JJ Tower Nairobi", tags: ["Mixed-use Developments", "Utility Service Providers"], image: "/images/projects/jj-tower.jpg" },
-  { name: "Mumwe Gardens Runda Estate", tags: ["Gated Communities", "Residential Buildings", "Utility Service Providers"], image: "/images/projects/mumwe-gardens.jpg" },
+  { name: "Mumwe Gardens Runda Estate", tags: ["Gated Communities", "Residential Buildings", "Utility Service Providers"], image: "/images/projects/mumwe-gardens.jpg", story: "mumwe-gardens" },
 ];
 
 export const projectCategories = [

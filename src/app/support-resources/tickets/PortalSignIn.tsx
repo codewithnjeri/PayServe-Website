@@ -10,12 +10,12 @@ export function PortalSignIn({ action }: { action: "raise" | "view" }) {
     <div className="rounded-3xl border border-line bg-white p-7 shadow-lift sm:p-10">
       <span className="grid size-12 place-items-center rounded-2xl bg-navy-50 text-navy-800"><Lock className="size-6" aria-hidden /></span>
       <h2 className="mt-5 text-2xl font-extrabold">
-        {action === "raise" ? "Sign in to raise a ticket" : "Sign in to see your tickets"}
+        {action === "raise" ? "Sign in to raise a ticket" : "Already use the PayServe app?"}
       </h2>
       <p className="mt-2 leading-relaxed text-body">
         {action === "raise"
           ? "Support tickets are raised from your PayServe account, so our team knows who you are and which property or business it is about."
-          : "For your privacy, you only see the tickets you have raised, and only after you sign in to your PayServe account."}
+          : "Homeowners, tenants and property managers raise and follow their tickets in the app. Sign in to see yours."}
       </p>
 
       <ul className="mt-7 grid gap-4 sm:grid-cols-2">

@@ -10,7 +10,7 @@ export const posts: Record<string, PostCard> = {
     title: "How to get paid on time in Kenya: 7 habits of businesses that send hundreds of invoices",
     excerpt: "eTIMS invoices, reminders on WhatsApp and SMS, and M-Pesa payments matched as they arrive.",
     meta: "PayServe team · 9 min read",
-    cover: { src: "/images/blog/get-paid-on-time.jpg", alt: "Paying a KES 12,500 invoice from a phone", photo: true },
+    cover: { src: "/images/blog/get-paid-on-time-payserve.jpg", alt: "Paying a KES 12,500 eTIMS invoice with M-Pesa in the PayServe app", photo: true },
   },
   meters: {
     slug: "smart-water-meters-apartments-kenya",
@@ -27,7 +27,7 @@ export const posts: Record<string, PostCard> = {
     excerpt:
       "Phnom Penh cut losses from 72% to 6% and Casablanca saved water for 100,000 people. The same playbook works in your building.",
     meta: "PayServe team · 9 min read",
-    cover: { src: "/images/meters/three-phase-power-meter.jpg", alt: "Three-phase prepaid power meter" },
+    cover: { src: "/images/meters/ultrasonic-water-meter.jpg", alt: "Ultrasonic smart water meter" },
   },
 };
 
@@ -36,6 +36,7 @@ export const plannedPosts: PostCard[] = [
     category: "Getting paid on time",
     title: "PayServe or M-Pesa Bill Manager: which fits your business?",
     excerpt: "What each does, and when you need more than M-Pesa bills.",
+    cover: { src: "/images/solutions/step-collect.jpg", alt: "PayServe collections on a tablet: M-Pesa and bank payments matched to invoices, with PayServe or your own Paybill", photo: true },
     meta: "Coming soon",
     planned: true,
   },
@@ -43,6 +44,7 @@ export const plannedPosts: PostCard[] = [
     category: "eTIMS and tax",
     title: "eTIMS and invoicing explained for businesses",
     excerpt: "Who must issue eTIMS invoices, and why it affects when you get paid.",
+    cover: { src: "/images/solutions/invoice-run-tablet.jpg", alt: "PayServe invoice run on a tablet: every invoice issued through KRA eTIMS", photo: true },
     meta: "Coming soon",
     planned: true,
   },
@@ -50,6 +52,7 @@ export const plannedPosts: PostCard[] = [
     category: "Real estate",
     title: "How to collect rent with M-Pesa",
     excerpt: "Paybill references, reminders and matching rent to the right unit.",
+    cover: { src: "/images/solutions/built-for-real-estate.jpg", alt: "Model house beside rising stacks of coins and a rent notebook", photo: true },
     meta: "Coming soon",
     planned: true,
   },
@@ -57,6 +60,7 @@ export const plannedPosts: PostCard[] = [
     category: "Customer stories",
     title: "How Altura gets paid on time, every month",
     excerpt: "From manual invoicing to payment status per unit as payments arrive.",
+    cover: { src: "/images/projects/altura.jpg", alt: "Altura tower, Upper Hill, at dusk", photo: true },
     meta: "Coming soon",
     planned: true,
   },

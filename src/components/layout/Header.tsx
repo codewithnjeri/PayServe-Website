@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowRight, Building2, ChevronDown, Home, LogIn, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowRight, Building2, ChevronDown, Eclipse, Home, LogIn, Menu, Moon, MoonStar, Sun, X } from "lucide-react";
 import { contactMenu, loginLinks, productsMenu, realEstateMenu, resourcesMenu, type NavLink } from "@/lib/site";
 import { cx } from "../ui";
 import { Logo } from "./Logo";
@@ -81,29 +81,42 @@ function MenuPanel({ menu, onNavigate }: { menu: Menu; onNavigate: () => void })
   );
 }
 
-/* Light/dark switch. The inline script in the root layout applies the saved choice on load. */
+/* Theme button: each tap moves to the next theme, Light, Navy, Dark (near-black), Black, then back to Light. The inline script in the root layout applies the saved choice on load. */
+const themes = [
+  { key: "light", label: "Light", icon: Sun },
+  { key: "navy", label: "Navy", icon: Moon },
+  { key: "dark", label: "Dark", icon: MoonStar },
+  { key: "black", label: "Black", icon: Eclipse },
+] as const;
+type ThemeKey = (typeof themes)[number]["key"];
+
 const watchTheme = (onChange: () => void) => {
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   return () => observer.disconnect();
 };
+const applyTheme = (key: ThemeKey) => {
+  document.documentElement.setAttribute("data-theme", key);
+  try { localStorage.setItem("theme", key); } catch {}
+};
+const readTheme = (): ThemeKey => {
+  const t = document.documentElement.dataset.theme;
+  return t === "navy" || t === "dark" || t === "black" ? t : "light";
+};
 
-function ThemeToggle() {
-  const dark = useSyncExternalStore(watchTheme, () => document.documentElement.dataset.theme === "dark", () => false);
-  const toggle = () => {
-    const next = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch {}
-  };
+function ThemePicker() {
+  const current = useSyncExternalStore(watchTheme, readTheme, () => "light" as ThemeKey);
+  const i = themes.findIndex((t) => t.key === current);
+  const now = themes[i], next = themes[(i + 1) % themes.length];
   return (
     <button
       type="button"
-      onClick={toggle}
-      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      title={dark ? "Light mode" : "Dark mode"}
-      className="grid size-11 shrink-0 place-items-center rounded-full text-ink/80 transition-colors hover:bg-navy-50 hover:text-ink"
+      onClick={() => applyTheme(next.key)}
+      aria-label={`Theme: ${now.label}. Switch to ${next.label}`}
+      title={`${now.label} theme. Tap for ${next.label}`}
+      className="grid size-11 shrink-0 place-items-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white"
     >
-      {dark ? <Sun className="size-5" aria-hidden /> : <Moon className="size-5" aria-hidden />}
+      <now.icon className="size-5" aria-hidden />
     </button>
   );
 }
@@ -130,9 +143,9 @@ export function Header() {
 
   return (
     <>
-      <header className={cx("sticky top-0 z-40 border-b bg-white/95 backdrop-blur transition-shadow dark:bg-[#070d1f]/90", scrolled ? "border-line shadow-card" : "border-transparent")}>
+      <header className={cx("sticky top-0 z-40 border-b bg-navy-900 transition-shadow dark:bg-(--chrome-bg)", scrolled ? "border-white/10 shadow-card" : "border-transparent")}>
         <div className="relative mx-auto flex h-[72px] max-w-7xl items-center gap-5 px-5 sm:px-8">
-          <Link href="/" aria-label="PayServe home" onClick={close}><Logo eager /></Link>
+          <Link href="/" aria-label="PayServe home" onClick={close}><Logo eager light /></Link>
 
           <nav aria-label="Main" className="hidden flex-1 items-center xl:flex">
             {menus.map((m) => {
@@ -146,7 +159,7 @@ export function Header() {
                     onClick={() => setOpen(open === m.key ? null : m.key)}
                     className={cx(
                       "relative inline-flex h-[72px] items-center gap-1 whitespace-nowrap px-2 text-sm font-semibold transition-colors",
-                      open === m.key || active ? "text-navy-900" : "text-ink/80 hover:text-navy-900",
+                      open === m.key || active ? "text-white" : "text-white/80 hover:text-white",
                     )}
                   >
                     {m.label}
@@ -161,12 +174,12 @@ export function Header() {
                 </div>
               );
             })}
-            <Link href="/#how" className="whitespace-nowrap px-2 text-sm font-semibold text-ink/80 hover:text-navy-900">How It Works</Link>
-            <Link href="/#stories" className="whitespace-nowrap px-2 text-sm font-semibold text-ink/80 hover:text-navy-900">Success Stories</Link>
+            <Link href="/#how" className="whitespace-nowrap px-2 text-sm font-semibold text-white/80 hover:text-white">How It Works</Link>
+            <Link href="/#stories" className="whitespace-nowrap px-2 text-sm font-semibold text-white/80 hover:text-white">Success Stories</Link>
           </nav>
 
           <div className="ml-auto flex items-center gap-3">
-            <ThemeToggle />
+            <ThemePicker />
             <Link href="/book-demo" className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-accent px-4 text-sm font-bold text-navy-950 transition-colors hover:bg-accent-600 sm:inline-flex">
               Book a Demo
             </Link>
@@ -177,8 +190,8 @@ export function Header() {
                 aria-haspopup="true"
                 onClick={() => setOpen(open === "login" ? null : "login")}
                 className={cx(
-                  "inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-navy-900 px-4 text-sm font-bold transition-colors",
-                  open === "login" ? "bg-navy-900 text-white" : "text-navy-900 hover:bg-navy-900 hover:text-white",
+                  "inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-white px-4 text-sm font-bold transition-colors",
+                  open === "login" ? "bg-[#fff] text-[#001858]" : "text-white hover:bg-[#fff] hover:text-[#001858]", // fixed colours: stay white and navy in dark mode too
                 )}
               >
                 <LogIn className="size-4" aria-hidden /> Login
@@ -205,7 +218,7 @@ export function Header() {
                 </div>
               )}
             </div>
-            <button type="button" className="grid size-11 place-items-center rounded-full text-navy-900 hover:bg-navy-50 xl:hidden" aria-label={mobile ? "Close menu" : "Open menu"} aria-expanded={mobile} onClick={() => setMobile(!mobile)}>
+            <button type="button" className="grid size-11 place-items-center rounded-full text-white hover:bg-white/10 xl:hidden" aria-label={mobile ? "Close menu" : "Open menu"} aria-expanded={mobile} onClick={() => setMobile(!mobile)}>
               {mobile ? <X /> : <Menu />}
             </button>
           </div>
