@@ -95,15 +95,15 @@ export function PostCardView({ post, size = "md" }: { post: PostCard; size?: "md
         <ImageSlot label="Cover image" tone={post.category.length} icon={post.category.includes("meter") || post.category.includes("Water") ? "water" : "building"} className={cx("rounded-none", size === "lg" ? "h-56" : "h-44")} />
       )}
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs font-bold uppercase tracking-[0.12em] text-navy-700">{post.category}</p>
-        <h3 className={cx("mt-2 font-bold leading-snug text-ink", size === "lg" ? "text-xl" : "text-lg")}>{post.title}</h3>
-        <p className="mt-3 flex-1 text-[15px] leading-relaxed text-body">{post.excerpt}</p>
-        <p className="mt-5 text-[13px] text-muted">{post.meta}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.12em] text-accent">{post.category}</p>
+        <h3 className={cx("mt-2 font-bold leading-snug text-white", size === "lg" ? "text-xl" : "text-lg")}>{post.title}</h3>
+        <p className="mt-3 flex-1 text-[15px] leading-relaxed text-white/80">{post.excerpt}</p>
+        <p className="mt-5 text-[13px] text-white/60">{post.meta}</p>
       </div>
     </>
   );
-  const cls = "group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all";
-  if (post.planned || !post.slug) return <div className={cx(cls, "border-dashed opacity-80")}>{inner}</div>;
+  const cls = "group flex flex-col overflow-hidden rounded-2xl bg-navy-900 shadow-card transition-all";
+  if (post.planned || !post.slug) return <div className={cls}>{inner}</div>; // "Coming soon" in the meta line marks it
   return <Link href={`/blog/${post.slug}`} className={cx(cls, "hover:-translate-y-1 hover:shadow-lift")}>{inner}</Link>;
 }
 
@@ -183,25 +183,22 @@ export function BrandMark({ brand, large }: { brand: Brand; large?: boolean }) {
   );
 }
 
-// onDark: logos sit on white pills so dark logos stay visible on a navy background.
-function BrandChip({ brand, large, onDark }: { brand: Brand; large?: boolean; onDark?: boolean }) {
+function BrandChip({ brand, large }: { brand: Brand; large?: boolean }) {
   return (
     <span className={cx("light-island inline-flex items-center whitespace-nowrap font-display font-bold text-navy-900",
-      onDark ? "h-28 gap-5 rounded-2xl bg-[#fff] px-8 text-4xl"
-        : large ? "h-32 gap-5 px-4 text-4xl dark:rounded-2xl dark:bg-white dark:px-6"
-        : "h-14 gap-2.5 rounded-xl border border-line bg-white px-5 text-[15px]")}>
+      large ? "h-32 gap-5 px-4 text-4xl dark:rounded-2xl dark:bg-white dark:px-6" : "h-14 gap-2.5 rounded-xl border border-line bg-white px-5 text-[15px]")}>
       <BrandMark brand={brand} large={large} />
     </span>
   );
 }
 
-function Marquee({ items, reverse, label, large, onDark }: { items: Brand[]; reverse?: boolean; label: string; large?: boolean; onDark?: boolean }) {
+function Marquee({ items, reverse, label, large }: { items: Brand[]; reverse?: boolean; label: string; large?: boolean }) {
   return (
     <div className="marquee marquee-mask overflow-hidden" aria-label={label}>
-      <div className={cx("marquee-track flex w-max animate-marquee", onDark ? "gap-8" : large ? "gap-20" : "gap-3")} style={reverse ? { animationDirection: "reverse" } : undefined}>
+      <div className={cx("marquee-track flex w-max animate-marquee", large ? "gap-20" : "gap-3")} style={reverse ? { animationDirection: "reverse" } : undefined}>
         {[0, 1].map((k) => (
-          <div key={k} className={cx("flex", onDark ? "gap-8" : large ? "gap-20" : "gap-3")} aria-hidden={k === 1 ? true : undefined}>
-            {items.map((b) => <BrandChip key={b.name} brand={b} large={large} onDark={onDark} />)}
+          <div key={k} className={cx("flex", large ? "gap-20" : "gap-3")} aria-hidden={k === 1 ? true : undefined}>
+            {items.map((b) => <BrandChip key={b.name} brand={b} large={large} />)}
           </div>
         ))}
       </div>
@@ -209,8 +206,8 @@ function Marquee({ items, reverse, label, large, onDark }: { items: Brand[]; rev
   );
 }
 
-export function BankMarquee({ large, onDark }: { large?: boolean; onDark?: boolean }) {
-  return <Marquee items={banks} label="M-Pesa and Kenya's major banks" large={large || onDark} onDark={onDark} />;
+export function BankMarquee({ large }: { large?: boolean }) {
+  return <Marquee items={banks} label="M-Pesa and Kenya's major banks" large={large} />;
 }
 
 /* Integration logos with one caption above and the "see all" link below.
@@ -245,11 +242,11 @@ export function Testimonial({ quote, who, link }: { quote: string; who: ReactNod
 
 export function FeatureCard({ icon, title, text, href, linkLabel = "Learn more" }: { icon?: ReactNode; title: string; text: ReactNode; href?: string; linkLabel?: string }) {
   return (
-    <div className="flex flex-col rounded-2xl border border-line bg-white p-7 transition-all hover:-translate-y-1 hover:shadow-lift">
-      {icon && <span className="grid size-12 place-items-center rounded-xl bg-navy-50 text-navy-800">{icon}</span>}
-      <h3 className="mt-5 text-lg font-bold">{title}</h3>
-      <p className="mt-2 flex-1 leading-relaxed text-body">{text}</p>
-      {href && <Link href={href} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800">{linkLabel} <ArrowRight className="size-4" /></Link>}
+    <div className="flex flex-col rounded-2xl bg-navy-900 p-7 text-white shadow-card transition-all hover:-translate-y-1 hover:shadow-lift">
+      {icon && <span className="grid size-12 place-items-center rounded-xl bg-accent text-navy-950">{icon}</span>}
+      <h3 className="mt-5 text-lg font-bold text-white">{title}</h3>
+      <p className="mt-2 flex-1 leading-relaxed text-white/80">{text}</p>
+      {href && <Link href={href} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-accent">{linkLabel} <ArrowRight className="size-4" /></Link>}
     </div>
   );
 }

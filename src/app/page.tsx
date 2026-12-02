@@ -3,8 +3,7 @@ import Link from "next/link";
 import { StoryCard } from "@/components/story-card";
 import { stories } from "@/content/stories";
 import {
-  ArrowRight, BarChart3, Bell, Building2, CheckCircle2, FileText, HandCoins, Headphones, Layers, MessageSquare,
-  Receipt, ShieldCheck, Sparkles, Truck, Wallet, Warehouse, Briefcase,
+  ArrowRight, BarChart3, Bell, Building2, CheckCircle2, FileText, HandCoins, Headphones, Layers, MessageSquare, Receipt, ShieldCheck, Truck, Wallet, Warehouse, Briefcase,
 } from "lucide-react";
 import { Button, CheckList, Container, cx, Heading, Section, TextLink } from "@/components/ui";
 import { AgingDashboard, ImageSlot, MeterTile, PhoneReminder, QrPass, RentRoll } from "@/components/visuals";
@@ -90,8 +89,8 @@ export default function Home() {
         </div>
         <Container className="relative grid items-center gap-14 pb-20 pt-16 lg:grid-cols-[1.1fr_1fr] lg:pb-28 lg:pt-20">
           <div className="animate-rise">
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 text-sm font-semibold text-body">
-              <Sparkles className="size-4 text-accent" /> Stop chasing. Start getting paid.
+            <p className="mb-5 inline-flex items-center gap-4 font-display text-lg font-bold tracking-wide text-navy-900 sm:text-xl">
+              <span className="h-0.5 w-12 rounded bg-accent" aria-hidden /> PayServe Limited
             </p>
             <h1 className="text-[2.6rem] font-extrabold leading-[1.03] sm:text-[4.1rem]">
               Invoicing that gets you <span className="text-accent-600">paid on time.</span>
@@ -132,10 +131,10 @@ export default function Home() {
           </div>
         </Container>
 
-        <div className="relative bg-navy-900 dark:bg-(--chrome-bg)">
-          <Container className="py-10">
-            <p className="text-center font-display text-lg font-bold text-white">Trusted by leading African companies</p>
-            <div className="mt-7"><BankMarquee onDark /></div>
+        <div className="relative border-t border-line bg-white">
+          <Container className="py-8">
+            <p className="text-center font-display text-lg font-bold text-ink">Trusted by leading African companies</p>
+            <div className="mt-6"><BankMarquee large /></div>
           </Container>
         </div>
       </section>
@@ -263,11 +262,11 @@ export default function Home() {
         <ol className="relative mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           <div className="absolute left-0 right-0 top-8 hidden h-0.5 bg-gradient-to-r from-navy-100 via-accent/60 to-navy-100 lg:block" aria-hidden />
           {steps.map((s) => (
-            <li key={s.n} className="relative flex flex-col rounded-3xl border border-line bg-white p-7 shadow-card">
-              <span className="relative grid size-16 place-items-center rounded-2xl bg-navy-900 text-white"><s.icon className="size-7" /></span>
-              <p className="mt-6 text-xs font-bold uppercase tracking-[0.14em] text-muted">Step {s.n}</p>
-              <h3 className="mt-1 text-xl font-extrabold">{s.title} {s.tag && <span className="ml-1 rounded-full bg-surface px-2 py-0.5 align-middle text-[11px] font-semibold uppercase text-muted">{s.tag}</span>}</h3>
-              <p className="mt-3 flex-1 leading-relaxed text-body">{s.text}</p>
+            <li key={s.n} className="relative flex flex-col rounded-3xl bg-navy-900 p-7 text-white shadow-card">
+              <span className="relative grid size-16 place-items-center rounded-2xl bg-accent text-navy-950"><s.icon className="size-7" /></span>
+              <p className="mt-6 text-xs font-bold uppercase tracking-[0.14em] text-white/60">Step {s.n}</p>
+              <h3 className="mt-1 text-xl font-extrabold text-white">{s.title} {s.tag && <span className="ml-1 rounded-full bg-white/15 px-2 py-0.5 align-middle text-[11px] font-semibold uppercase text-white/80">{s.tag}</span>}</h3>
+              <p className="mt-3 flex-1 leading-relaxed text-white/80">{s.text}</p>
               {"image" in s && s.image && (
                 <div className="relative mt-5 h-40 shrink-0 overflow-hidden rounded-2xl">
                   <Image src={s.image.src} alt={s.image.alt} fill sizes="(min-width: 1024px) 280px, (min-width: 768px) 45vw, 90vw" className="object-cover" />
@@ -348,9 +347,9 @@ export default function Home() {
         <Heading center eyebrow="Why PayServe" title="Why businesses switch to PayServe" />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {why.map((w) => (
-            <div key={w.title} className="flex gap-4 rounded-2xl bg-white p-6 shadow-card">
-              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-accent-50 text-accent-600"><w.icon className="size-6" /></span>
-              <div><h3 className="font-bold">{w.title}</h3><p className="mt-1 text-body">{w.text}</p></div>
+            <div key={w.title} className="flex gap-4 rounded-2xl bg-navy-900 p-6 text-white shadow-card">
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-accent text-navy-950"><w.icon className="size-6" /></span>
+              <div><h3 className="font-bold text-white">{w.title}</h3><p className="mt-1 text-white/80">{w.text}</p></div>
             </div>
           ))}
         </div>

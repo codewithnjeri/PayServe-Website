@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { icon: UserPlus, title: "Invite", text: "A resident adds a guest in the app." },
-  { icon: QrCode, title: "Share", text: "The guest receives a QR code or one-time PIN." },
-  { icon: ScanLine, title: "Verify", text: "The guard scans or enters it at the gate, and the resident is notified on arrival." },
-  { icon: ClipboardList, title: "Log", text: "The pass expires after the visit, and every entry is recorded." },
+  { icon: UserPlus, title: "Invite", text: "A resident adds a guest in the app.", photo: { src: "/images/solutions/residents-invite.jpg", alt: "Inviting a guest in the PayServe app", pos: "object-[center_30%]" } },
+  { icon: QrCode, title: "Share", text: "The guest receives a QR code or one-time PIN.", photo: { src: "/images/solutions/gated-communities.jpg", alt: "A guest's phone showing a QR pass at the Northlands Heights gate", pos: "object-[85%_center]" } },
+  { icon: ScanLine, title: "Verify", text: "The guard scans or enters it at the gate, and the resident is notified on arrival.", photo: { src: "/images/solutions/access-control.jpg", alt: "A car at the barrier gate of a residential car park", pos: "object-center" } },
+  { icon: ClipboardList, title: "Log", text: "The pass expires after the visit, and every entry is recorded.", photo: { src: "/images/solutions/gate-log-screen.jpg", alt: "PayServe gate log listing every entry by time, gate and method", pos: "object-center" } },
 ];
 
 const roles = [
@@ -42,13 +42,16 @@ export default function AccessControlPage() {
         <Heading center eyebrow="How it works" title="Four steps at the gate" />
         <ol className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
-            <li key={s.title} className="rounded-3xl bg-white p-7 shadow-card">
+            <li key={s.title} className="flex flex-col rounded-3xl bg-navy-900 p-7 text-white shadow-card">
               <div className="flex items-center justify-between">
-                <span className="grid size-14 place-items-center rounded-2xl bg-navy-900 text-white"><s.icon className="size-6" /></span>
-                <span className="font-display text-4xl font-extrabold text-navy-100">{i + 1}</span>
+                <span className="grid size-14 place-items-center rounded-2xl bg-accent text-navy-950"><s.icon className="size-6" /></span>
+                <span className="font-display text-4xl font-extrabold text-white/20">{i + 1}</span>
               </div>
-              <h2 className="mt-6 text-xl font-extrabold">{s.title}</h2>
-              <p className="mt-2 leading-relaxed text-body">{s.text}</p>
+              <h2 className="mt-6 text-xl font-extrabold text-white">{s.title}</h2>
+              <p className="mt-2 flex-1 leading-relaxed text-white/80">{s.text}</p>
+              <div className="relative mt-5 h-40 shrink-0 overflow-hidden rounded-2xl">
+                <Image src={s.photo.src} alt={s.photo.alt} fill sizes="(min-width: 1024px) 260px, (min-width: 768px) 45vw, 90vw" className={cx("object-cover", s.photo.pos)} />
+              </div>
             </li>
           ))}
         </ol>

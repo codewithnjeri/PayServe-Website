@@ -93,11 +93,11 @@ export default function SmartMetersPage() {
               { icon: Zap, t: "Tokens load", d: "Credit reaches the meter automatically" },
               { icon: Gauge, t: "Use and track", d: "Usage is debited and low balance warned" },
             ].map((s, i) => (
-              <li key={s.t} className="rounded-2xl bg-white p-6 text-center shadow-card">
-                <span className="mx-auto grid size-12 place-items-center rounded-full bg-accent-50 text-accent-600"><s.icon className="size-6" /></span>
-                <p className="mt-4 text-xs font-bold text-muted">STEP {i + 1}</p>
-                <p className="mt-1 font-bold">{s.t}</p>
-                <p className="mt-1 text-sm text-body">{s.d}</p>
+              <li key={s.t} className="rounded-2xl bg-navy-900 p-6 text-center text-white shadow-card">
+                <span className="mx-auto grid size-12 place-items-center rounded-full bg-accent text-navy-950"><s.icon className="size-6" /></span>
+                <p className="mt-4 text-xs font-bold text-white/60">STEP {i + 1}</p>
+                <p className="mt-1 font-bold text-white">{s.t}</p>
+                <p className="mt-1 text-sm text-white/80">{s.d}</p>
               </li>
             ))}
           </ol>

@@ -55,7 +55,7 @@ export default function InvoicingPage() {
         <Heading eyebrow="Product tour" title="From invoice to paid, in five steps." />
         <Carousel label="Product tour" className="mt-2">
           {tour.map((t) => (
-            <article key={t.step} className="w-[86%] shrink-0 snap-start overflow-hidden rounded-3xl border border-line bg-white sm:w-[48%] lg:w-[36%]">
+            <article key={t.step} className="w-[86%] shrink-0 snap-start overflow-hidden rounded-3xl bg-navy-900 text-white shadow-card sm:w-[48%] lg:w-[36%]">
               {"photo" in t && t.photo ? (
                 <div className="relative h-72 overflow-hidden">
                   {"contain" in t.photo && t.photo.contain ? (
@@ -72,9 +72,9 @@ export default function InvoicingPage() {
                 <div className="flex h-72 items-start justify-center overflow-hidden bg-surface px-6 pt-8">{t.visual}</div>
               )}
               <div className="p-7">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-600">Step {t.step}</p>
-                <h3 className="mt-2 text-xl font-extrabold">{t.title}</h3>
-                <p className="mt-2 leading-relaxed text-body">{t.text}</p>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">Step {t.step}</p>
+                <h3 className="mt-2 text-xl font-extrabold text-white">{t.title}</h3>
+                <p className="mt-2 leading-relaxed text-white/80">{t.text}</p>
               </div>
             </article>
           ))}
@@ -105,12 +105,12 @@ export default function InvoicingPage() {
         <Heading eyebrow="The four parts" title="Everything from invoice to cash" />
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {parts.map((p) => (
-            <div id={p.id} key={p.id} className="flex scroll-mt-32 flex-col rounded-3xl border border-line bg-white p-7 transition-all hover:-translate-y-1 hover:shadow-lift">
-              <span className="grid size-14 place-items-center rounded-2xl bg-navy-900 text-white"><p.icon className="size-6" /></span>
-              <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">{p.tag}</p>
-              <h3 className="mt-2 text-xl font-extrabold">{p.title}</h3>
-              <p className="mt-3 flex-1 leading-relaxed text-body">{p.text}</p>
-              <TextLink href="/book-demo" className="mt-6 text-sm">Learn more</TextLink>
+            <div id={p.id} key={p.id} className="flex scroll-mt-32 flex-col rounded-3xl bg-navy-900 p-7 text-white shadow-card transition-all hover:-translate-y-1 hover:shadow-lift">
+              <span className="grid size-14 place-items-center rounded-2xl bg-accent text-navy-950"><p.icon className="size-6" /></span>
+              <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-white/60">{p.tag}</p>
+              <h3 className="mt-2 text-xl font-extrabold text-white">{p.title}</h3>
+              <p className="mt-3 flex-1 leading-relaxed text-white/80">{p.text}</p>
+              <TextLink href="/book-demo" light className="mt-6 text-sm">Learn more</TextLink>
             </div>
           ))}
         </div>
@@ -134,7 +134,7 @@ export default function InvoicingPage() {
             <Heading eyebrow="Late payers" title="Spot late payers before month-end." intro="Manual reconciliation tells you who didn't pay after the chance to act has passed. PayServe shows you as payments arrive." />
             <CheckList items={insightBullets} className="mt-8" />
           </div>
-          <div className="flex justify-center rounded-[2rem] bg-surface p-8 sm:p-12"><AgingDashboard /></div>
+          <div className="flex justify-center rounded-[2rem] bg-navy-900 p-8 sm:p-12"><AgingDashboard /></div>
         </div>
       </Section>
 

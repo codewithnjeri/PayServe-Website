@@ -113,11 +113,11 @@ export default function RealEstatePage() {
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {audiences.map((a) => (
-            <div key={a.who} className="rounded-3xl bg-white p-7 shadow-card">
-              <a.icon className="size-9 text-accent" aria-hidden />
-              <p className="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-navy-700">{a.who}</p>
-              <h3 className="mt-2 text-lg font-extrabold">{a.title}</h3>
-              <p className="mt-2 leading-relaxed text-body">{a.text}</p>
+            <div key={a.who} className="rounded-3xl bg-navy-900 p-7 text-white shadow-card">
+              <span className="grid size-14 place-items-center rounded-2xl bg-accent text-navy-950"><a.icon className="size-7" aria-hidden /></span>
+              <p className="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-white/60">{a.who}</p>
+              <h3 className="mt-2 text-lg font-extrabold text-white">{a.title}</h3>
+              <p className="mt-2 leading-relaxed text-white/80">{a.text}</p>
             </div>
           ))}
         </div>
@@ -178,11 +178,11 @@ export default function RealEstatePage() {
         <Heading eyebrow="By property type" title="Built for every kind of property" />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {types.map((t, i) => (
-            <div key={t.title} className="group overflow-hidden rounded-3xl bg-white shadow-card">
+            <div key={t.title} className="group overflow-hidden rounded-3xl bg-navy-900 text-white shadow-card">
               <ImageSlot label={("photoAlt" in t && t.photoAlt) || `Photo: ${t.title}`} src={"photo" in t ? t.photo : undefined} icon="building" tone={i} className={cx("h-72 rounded-none", ("photoPos" in t && t.photoPos) || "object-[center_25%]")} />
               <div className="flex gap-4 p-6">
                 <t.icon className="size-7 shrink-0 text-accent" aria-hidden />
-                <div><h3 className="font-bold">{t.title}</h3><p className="mt-1 text-body">{t.text}</p></div>
+                <div><h3 className="font-bold text-white">{t.title}</h3><p className="mt-1 text-white/80">{t.text}</p></div>
               </div>
             </div>
           ))}

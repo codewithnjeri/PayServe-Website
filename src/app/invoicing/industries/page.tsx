@@ -85,9 +85,9 @@ export default function IndustriesPage() {
         <Heading center eyebrow="The platform" title="One platform from invoice to cash" />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {platform.map((p) => (
-            <div key={p.title} className="flex gap-4 rounded-2xl bg-white p-6 shadow-card">
-              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-navy-50 text-navy-800"><p.icon className="size-6" /></span>
-              <div><h3 className="font-bold">{p.title}</h3><p className="mt-1 text-body">{p.text}</p></div>
+            <div key={p.title} className="flex gap-4 rounded-2xl bg-navy-900 p-6 text-white shadow-card">
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-accent text-navy-950"><p.icon className="size-6" /></span>
+              <div><h3 className="font-bold text-white">{p.title}</h3><p className="mt-1 text-white/80">{p.text}</p></div>
             </div>
           ))}
         </div>
