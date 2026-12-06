@@ -79,7 +79,11 @@ export const realEstateMenu = {
     },
     {
       title: "Security",
-      links: [{ label: "Access Control", href: "/access-control", description: "Secure gate entry by QR or one-time PIN" }],
+      links: [
+        { label: "Access Control", href: "/access-control", description: "Secure gate entry by QR or one-time PIN" },
+        { label: "Visitor Management", href: "/access-control/visitors", description: "Pre-register guests and log every visit" },
+        { label: "Parking Management", href: "/access-control/parking", description: "Parking barriers linked to gate access" },
+      ],
     },
     {
       title: "Property operations",
@@ -132,6 +136,7 @@ export const resourcesMenu = {
       links: [
         // TODO: add Knowledge Base and White Papers links once those pages exist.
         { label: "FAQs", href: "/#faq" },
+        { label: "Raise a ticket", href: "/support-resources/tickets/new" },
         { label: "Support Tickets", href: "/support-resources/tickets" },
         { label: "Online Chat", href: site.whatsapp },
       ],
@@ -156,7 +161,8 @@ export const contactMenu = {
   groups: [
     {
       links: [
-        { label: "Support", href: "/support-resources/tickets", description: "Raise or track a ticket" },
+        { label: "Raise a ticket", href: "/support-resources/tickets/new", description: "Report a problem. No account needed." },
+        { label: "Support", href: "/support-resources/tickets", description: "Track a ticket or sign in to your portal" },
         { label: "Blog", href: "/blog", description: "Guides on invoicing and property" },
         { label: "Contact Sales", href: "/book-demo", description: "Talk to our team" },
         { label: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}`, description: "Call us" },

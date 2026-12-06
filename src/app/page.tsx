@@ -3,7 +3,7 @@ import Link from "next/link";
 import { StoryCard } from "@/components/story-card";
 import { stories } from "@/content/stories";
 import {
-  ArrowRight, BarChart3, Bell, Building2, CheckCircle2, FileText, HandCoins, Headphones, Layers, MessageSquare, Receipt, ShieldCheck, Truck, Wallet, Warehouse, Briefcase,
+  ArrowRight, BarChart3, Bell, Building2, CheckCircle2, FileText, HandCoins, Headphones, Layers, LifeBuoy, MessageSquare, Receipt, ShieldCheck, Truck, Wallet, Warehouse, Briefcase,
 } from "lucide-react";
 import { Button, CheckList, Container, cx, Heading, Section, TextLink } from "@/components/ui";
 import { AgingDashboard, ImageSlot, MeterTile, PhoneReminder, QrPass, RentRoll } from "@/components/visuals";
@@ -359,6 +359,23 @@ export default function Home() {
 
       {/* 12 · Questions */}
       <Faq items={[faqs.billManager, faqs.collect, faqs.integrations, faqs.start, faqs.pricing, faqs.etims]} />
+
+      {/* Support: anyone with a problem can raise a ticket, no account needed */}
+      <section className="border-y border-line bg-white py-12">
+        <Container className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-start gap-4">
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent text-navy-950"><LifeBuoy className="size-6" aria-hidden /></span>
+            <div>
+              <h2 className="text-2xl font-extrabold">Having a problem with PayServe?</h2>
+              <p className="mt-1 max-w-xl text-body">Raise a ticket and it goes straight to our support team. No account needed. Urgent problems go to the on-call team.</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Button href="/support-resources/tickets/new" variant="accent" className="min-h-12 px-7">Raise a ticket</Button>
+            <Button href="/support-resources/tickets" variant="outline" className="min-h-12 px-6">Track a ticket</Button>
+          </div>
+        </Container>
+      </section>
 
       {/* 13 · Closing CTA */}
       <CtaBand title="Stop chasing. Start getting paid." text="Book a demo. Tell us how many invoices you send each month, and we will show you how PayServe gets them paid on time." />

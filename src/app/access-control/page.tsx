@@ -92,6 +92,22 @@ export default function AccessControlPage() {
         </div>
       </Section>
 
+      <Section>
+        <Heading eyebrow="More security" title="Visitors and parking" />
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {[
+            { href: "/access-control/visitors", title: "Visitor Management", text: "Pre-register guests, let them in by QR code or PIN, and keep a full visitor history." },
+            { href: "/access-control/parking", title: "Parking Management", text: "Connect your parking barriers to gate access, so residents and visitors get in smoothly by car." },
+          ].map((c) => (
+            <Link key={c.href} href={c.href} className="group rounded-3xl border border-line bg-white p-8 transition-all hover:-translate-y-1 hover:shadow-lift">
+              <h3 className="text-2xl font-extrabold">{c.title}</h3>
+              <p className="mt-2 leading-relaxed text-body">{c.text}</p>
+              <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-navy-800">Learn more <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></span>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
       <CtaBand demoHref="/book-demo?for=real-estate" title="Talk to us about your gate." text="Tell us how many units and entry points you have, and we will show you the right setup." />
     </>
   );
