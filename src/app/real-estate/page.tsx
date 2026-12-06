@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Image from "next/image";
 import {
   Building, Building2, CalendarCheck, Check, ClipboardList, Home, KeyRound, Minus, Receipt, ShoppingBag, Smartphone,
-  Sparkles, Store, UserRound, Users, Wrench, Zap, Factory, Layers,
+  Sparkles, Store, UserRound, Users, Wrench, Zap, Factory, Hospital, Hotel, Layers,
+  type LucideIcon,
 } from "lucide-react";
 import { Button, cx, Heading, Section, TextLink } from "@/components/ui";
 import { ImageSlot, MeterTile, PhoneReminder, QrPass, RentRoll } from "@/components/visuals";
 import { BlogStrip, CtaBand, Faq, PageHero } from "@/components/sections";
 import { ProjectsWithFilter } from "@/components/projects-filter";
+import { propertyTypes } from "@/content/property-types";
 import { faqs, site } from "@/lib/site";
 import { posts } from "@/content/posts";
 
@@ -45,14 +48,18 @@ const operations: { icon: typeof Receipt; title: string; text: string; image?: s
   { icon: Smartphone, title: "Mobile Access", text: "Residents check bills, payments and requests from their phone", image: "/images/solutions/mobile-access.jpg", imagePos: "object-[center_35%]" },
 ];
 
-const types = [
-  { icon: Building, title: "Residential buildings", text: "Rent, service charge and utilities in one bill.", photo: "/images/projects/altura.jpg", photoAlt: "Altura, Upper Hill" },
-  { icon: Home, title: "Gated communities", text: "Billing, prepaid water and QR visitor access for the whole estate.", photo: "/images/solutions/gated-communities.jpg", photoAlt: "Northlands Heights gate with a QR visitor pass on a phone", photoPos: "object-[80%_center]" },
-  { icon: Building2, title: "Commercial buildings", text: "Timely bills, reminders and meter controls that keep tenants paying.", photo: "/images/projects/sarit-centre.jpg", photoAlt: "Sarit Center, Westlands", photoPos: "object-[70%_center]" },
-  { icon: Store, title: "Retail centres", text: "Rent, service charge and utilities for every shop, in one view.", photo: "/images/solutions/retail-centres.jpg", photoAlt: "Shop interior with stocked shelves, fridges and a till counter", photoPos: "object-center" },
-  { icon: ShoppingBag, title: "Mixed-use developments", text: "Residential and commercial billing on one platform.", photo: "/images/solutions/mixed-use.jpg", photoAlt: "Model house and growth chart with city towers and homes behind", photoPos: "object-[center_40%]" },
-  { icon: Factory, title: "Utility service providers", text: "Accurate water and power billing from smart meter readings.", photo: "/images/solutions/utility-providers.jpg", photoAlt: "Water running from a tap into a basin", photoPos: "object-[center_45%]" },
-];
+// Cards for "Built for every kind of property"; text and photos come from src/content/property-types.ts.
+const typeIcons: Record<string, LucideIcon> = {
+  "residential-buildings": Building,
+  "gated-communities": Home,
+  "commercial-buildings": Building2,
+  "retail-centres": Store,
+  "mixed-use-developments": ShoppingBag,
+  "utility-service-providers": Factory,
+  "hotels-and-resorts": Hotel,
+  "hospitals-and-medical-facilities": Hospital,
+};
+const types = propertyTypes.map((t) => ({ ...t, icon: typeIcons[t.slug] ?? Building }));
 
 function Cell({ v }: { v: string }) {
   if (v === "yes") return <Check className="mx-auto size-5 text-success" aria-label="Yes" />;
@@ -176,15 +183,19 @@ export default function RealEstatePage() {
       {/* By property type */}
       <Section id="types" tone="surface">
         <Heading eyebrow="By property type" title="Built for every kind of property" />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {types.map((t, i) => (
-            <div key={t.title} className="group overflow-hidden rounded-3xl bg-navy-900 text-white shadow-card">
-              <ImageSlot label={("photoAlt" in t && t.photoAlt) || `Photo: ${t.title}`} src={"photo" in t ? t.photo : undefined} icon="building" tone={i} className={cx("h-72 rounded-none", ("photoPos" in t && t.photoPos) || "object-[center_25%]")} />
+            <Link key={t.slug} href={`/real-estate/${t.slug}`} className="group overflow-hidden rounded-3xl bg-navy-900 text-white shadow-card transition-all hover:-translate-y-1 hover:shadow-lift focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-accent">
+              <ImageSlot label={t.photoAlt || `Photo: ${t.title}`} src={t.photo} icon="building" tone={i} className={cx("h-72 rounded-none", t.photoPos || "object-[center_25%]")} />
               <div className="flex gap-4 p-6">
                 <t.icon className="size-7 shrink-0 text-accent" aria-hidden />
-                <div><h3 className="font-bold text-white">{t.title}</h3><p className="mt-1 text-white/80">{t.text}</p></div>
+                <div>
+                  <h3 className="font-bold text-white">{t.title}</h3>
+                  <p className="mt-1 text-white/80">{t.summary}</p>
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">Learn more <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></span>
+                </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </Section>
