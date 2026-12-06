@@ -89,11 +89,9 @@ export default function Home() {
         </div>
         <Container className="relative grid items-center gap-14 pb-20 pt-16 lg:grid-cols-[1.1fr_1fr] lg:pb-28 lg:pt-20">
           <div className="animate-rise">
-            <p className="mb-5 inline-flex items-center gap-4 font-display text-lg font-bold tracking-wide text-navy-900 sm:text-xl">
-              <span className="h-0.5 w-12 rounded bg-accent" aria-hidden /> PayServe Limited
-            </p>
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.24em] text-label sm:text-sm">PayServe Limited</p>
             <h1 className="text-[2.6rem] font-extrabold leading-[1.03] sm:text-[4.1rem]">
-              Invoicing that gets you <span className="text-accent-600">paid on time.</span>
+              Invoicing that gets you <em className="font-serif italic text-accent-600">paid on time.</em>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-body">
               PayServe sends your invoices on time, reminds customers automatically, and collects and matches every payment through M-Pesa or your bank. Property companies rely on it every month to bill rent, service charge and utilities. Put the same platform to work on your invoices.
@@ -205,12 +203,13 @@ export default function Home() {
       <section className="border-y border-line bg-white relative overflow-hidden py-20 sm:py-24">
         <Container className="relative">
           <Heading center eyebrow="Proof" title="Trusted where billing is hardest" />
-          <dl className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {/* navy figures band, like the "868 MHz / IP68 / 12 months" strip in the PayServe quotation */}
+          <dl className="mt-14 grid gap-8 rounded-2xl bg-navy-900 px-8 py-10 text-white sm:grid-cols-2 lg:grid-cols-4 lg:px-12">
             {stats.map((s) => (
-              <div key={s.label} className="bg-white p-8">
+              <div key={s.label}>
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="font-display text-5xl font-extrabold text-ink">{s.value}</dd>
-                <dd className="mt-3 text-body">{s.label}</dd>
+                <dd className="font-serif text-5xl font-normal">{s.value}</dd>
+                <dd className="mt-3 text-sm leading-relaxed text-white/75">{s.label}</dd>
               </div>
             ))}
           </dl>

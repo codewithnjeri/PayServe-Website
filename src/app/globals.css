@@ -1,36 +1,45 @@
 @import "tailwindcss";
-@import "@fontsource-variable/plus-jakarta-sans";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/noto-serif";
+@import "@fontsource-variable/noto-sans";
+@import "@fontsource-variable/noto-serif/wght-italic.css";
 
-/* dark: variant covers the dark themes (navy, near-black and black), following the theme picker
+/* dark: variant covers the dark themes (navy and near-black), following the theme picker
    (data-theme on <html>), not the OS setting. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, [data-theme="navy"], [data-theme="navy"] *, [data-theme="black"], [data-theme="black"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, [data-theme="navy"], [data-theme="navy"] *));
 
 @theme {
-  --font-sans: "Inter Variable", system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", system-ui, sans-serif;
+  /* Type and colour follow the PayServe quotation document: a light serif for headings,
+     Noto Sans for text, deep navy bands, steel-blue table heads, amber labels, warm cream panels. */
+  --font-sans: "Noto Sans Variable", system-ui, sans-serif;
+  --font-display: "Noto Serif Variable", Georgia, serif;
+  --font-serif: "Noto Serif Variable", Georgia, serif;
 
-  /* PayServe brand: deep navy + warm orange, in a RealPage-style corporate system */
-  --color-navy-950: #000a2b;
-  --color-navy-900: #001858;
-  --color-navy-800: #0b2a80;
-  --color-navy-700: #1a3fa3;
-  --color-navy-100: #e6ecfa;
-  --color-navy-50: #f2f5fd;
-  --color-brand: #001858;
+  --color-navy-950: #0b1428;
+  --color-navy-900: #121e3c;
+  --color-navy-800: #1b3a63;
+  --color-navy-700: #2a4f80;
+  --color-navy-100: #e1e7ef;
+  --color-navy-50: #eef2f6;
+  --color-brand: #121e3c;
   --color-accent: #f09820;
   --color-accent-600: #d9820c;
-  --color-accent-50: #fff6e8;
+  --color-accent-50: #fdf3e2;
+  --color-label: #a36519;
   --color-sky: #4cc3ff;
-  --color-ink: #0f1729;
-  --color-body: #3b4458;
-  --color-muted: #667085;
-  --color-line: #e3e7ef;
-  --color-surface: #f5f7fb;
+  --color-ink: #162340;
+  --color-body: #4a5568;
+  --color-muted: #6b7280;
+  --color-line: #e2e5ea;
+  --color-surface: #f8f6f1;
+  --color-record: #ecf1f4;
   --color-success: #16a34a;
 
-  --shadow-card: 0 1px 2px rgb(0 24 88 / 0.06), 0 8px 24px -8px rgb(0 24 88 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(0 24 88 / 0.06), 0 24px 48px -16px rgb(0 24 88 / 0.25);
+  /* gentler corners, closer to the document's flat panels */
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 1rem;
+
+  --shadow-card: 0 1px 2px rgb(18 30 60 / 0.05), 0 6px 18px -8px rgb(18 30 60 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(18 30 60 / 0.06), 0 20px 40px -18px rgb(18 30 60 / 0.25);
 
   --animate-marquee: marquee 50s linear infinite;
   --animate-rise: rise 0.7s ease both;
@@ -52,7 +61,10 @@ body {
   background: #fff;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; color: inherit; }
+/* Headings keep the document's light serif even where a utility asks for bold. Unlayered, so it wins over utilities. */
+:is(h1, h2):is(.font-extrabold, .font-bold, .font-semibold) { font-weight: 400; }
+:is(h3, h4):is(.font-extrabold, .font-bold, .font-semibold) { font-weight: 500; }
 
 :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
 
@@ -60,7 +72,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
   background:
     radial-gradient(1200px 600px at 85% -10%, rgb(76 195 255 / 0.28), transparent 60%),
     radial-gradient(900px 500px at -10% 110%, rgb(240 152 32 / 0.22), transparent 60%),
-    linear-gradient(160deg, #001858 0%, #000a2b 70%);
+    linear-gradient(160deg, #1b3a63 0%, #121e3c 55%, #0b1428 100%);
 }
 .bg-grid {
   background-image:
@@ -102,29 +114,29 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
 }
 
 /* ---------------------------------------------------------------------------
-   Dark themes. The header theme button sets data-theme="navy", "dark" or "black" on <html>.
+   Dark themes. The header theme button sets data-theme="navy" or "dark" on <html>.
    Most colours come from the tokens above, so remapping them does most of the
    work; the rules after it cover bg-white cards and navy text, which would
    otherwise stay light or disappear on a dark page.
    Wrap anything that must stay light (product shots on white, phone mockups)
    in .light-island and it keeps the light palette.
    --------------------------------------------------------------------------- */
-/* Navy theme: the whole site in PayServe navy */
+/* Blue theme: the whole site in PayServe blue (stored as data-theme="navy") */
 [data-theme="navy"] {
   color-scheme: dark;
-  --page-bg: #001858;
-  --card-bg: #0a2670;
-  --chrome-bg: #000f3d;
-  --color-ink: #f1f5ff;
-  --color-body: #c6d2ef;
-  --color-muted: #9fb0d8;
-  --color-line: #21409a;
-  --color-surface: #00144c;
-  --color-navy-50: #0e2d82;
-  --color-navy-100: #17399b;
-  --color-accent-50: #3a2a10;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 24px -8px rgb(0 0 0 / 0.45);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.25), 0 24px 48px -16px rgb(0 0 0 / 0.55);
+  --page-bg: #0b2a80;
+  --card-bg: #1a3c9e;
+  --chrome-bg: #121e3c;
+  --color-ink: #ffffff;
+  --color-body: #dbe4fb;
+  --color-muted: #b4c3ec;
+  --color-line: #3556b8;
+  --color-surface: #0a2575;
+  --color-navy-50: #1f45ad;
+  --color-navy-100: #2a51bb;
+  --color-accent-50: #4a3410;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.2), 0 8px 24px -8px rgb(0 0 0 / 0.35);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.2), 0 24px 48px -16px rgb(0 0 0 / 0.45);
 }
 /* Dark theme: near-black */
 [data-theme="dark"] {
@@ -143,25 +155,9 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.5);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 24px 48px -16px rgb(0 0 0 / 0.6);
 }
-/* Black theme: pure black, neutral greys, no blue tint */
-[data-theme="black"] {
-  color-scheme: dark;
-  --page-bg: #000000;
-  --card-bg: #121212;
-  --chrome-bg: #000000;
-  --color-ink: #f5f5f5;
-  --color-body: #c9c9c9;
-  --color-muted: #9a9a9a;
-  --color-line: #2a2a2a;
-  --color-surface: #0a0a0a;
-  --color-navy-50: #1c1c1c;
-  --color-navy-100: #262626;
-  --color-accent-50: #2a1d08;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px -8px rgb(0 0 0 / 0.7);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.5), 0 24px 48px -16px rgb(0 0 0 / 0.8);
-}
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) body { background: var(--page-bg); }
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) .light-island {
+:is([data-theme="dark"], [data-theme="navy"]) { --color-label: #f5b04a; }
+:is([data-theme="dark"], [data-theme="navy"]) body { background: var(--page-bg); }
+:is([data-theme="dark"], [data-theme="navy"]) .light-island {
   color-scheme: light;
   --color-ink: #0f1729;
   --color-body: #3b4458;
@@ -173,22 +169,22 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
   --color-accent-50: #fff6e8;
 }
 
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) :is(.bg-white, .focus\:bg-white:focus):not(.light-island, .light-island *) { background-color: var(--card-bg); }
+:is([data-theme="dark"], [data-theme="navy"]) :is(.bg-white, .focus\:bg-white:focus):not(.light-island, .light-island *) { background-color: var(--card-bg); }
 /* full-width page sections take the page colour; cards and panels inside them keep the card colour */
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) section.bg-white:not(.light-island):not(.light-island *) { background-color: var(--page-bg); }
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) :is(.text-navy-900, .text-navy-800, .hover\:text-navy-900:hover):not(.light-island, .light-island *) { color: #a9bdf5; }
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) :is(.text-navy-700, .hover\:text-navy-700:hover):not(.light-island, .light-island *) { color: #c3d1fa; }
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) :is(.border-navy-900, .border-navy-800, .hover\:border-navy-800:hover):not(.light-island, .light-island *) { border-color: #a9bdf5; }
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) :is(.hover\:bg-navy-900:hover, .bg-navy-900).text-navy-900 { color: #fff; }
+:is([data-theme="dark"], [data-theme="navy"]) section.bg-white:not(.light-island):not(.light-island *) { background-color: var(--page-bg); }
+:is([data-theme="dark"], [data-theme="navy"]) :is(.text-navy-900, .text-navy-800, .hover\:text-navy-900:hover):not(.light-island, .light-island *) { color: #a9bdf5; }
+:is([data-theme="dark"], [data-theme="navy"]) :is(.text-navy-700, .hover\:text-navy-700:hover):not(.light-island, .light-island *) { color: #c3d1fa; }
+:is([data-theme="dark"], [data-theme="navy"]) :is(.border-navy-900, .border-navy-800, .hover\:border-navy-800:hover):not(.light-island, .light-island *) { border-color: #a9bdf5; }
+:is([data-theme="dark"], [data-theme="navy"]) :is(.hover\:bg-navy-900:hover, .bg-navy-900).text-navy-900 { color: #fff; }
 
 /* Status and form colours that were written as fixed light-theme hex values */
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) .text-\[\#8a4f00\]:not(.light-island *) { color: #f5b961; }
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) .text-\[\#14672f\]:not(.light-island *) { color: #6fdc95; }
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) .text-\[\#b42318\]:not(.light-island *) { color: #ff8a80; }
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) .text-\[\#075985\]:not(.light-island *) { color: #7cd0ff; }
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) .border-\[\#c9cfdb\]:not(.light-island *) { border-color: #33416a; }
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) .bg-\[\#fde8e8\]:not(.light-island *) { background-color: rgb(180 35 24 / 0.22); }
+:is([data-theme="dark"], [data-theme="navy"]) .text-\[\#8a4f00\]:not(.light-island *) { color: #f5b961; }
+:is([data-theme="dark"], [data-theme="navy"]) .text-\[\#14672f\]:not(.light-island *) { color: #6fdc95; }
+:is([data-theme="dark"], [data-theme="navy"]) .text-\[\#b42318\]:not(.light-island *) { color: #ff8a80; }
+:is([data-theme="dark"], [data-theme="navy"]) .text-\[\#075985\]:not(.light-island *) { color: #7cd0ff; }
+:is([data-theme="dark"], [data-theme="navy"]) .border-\[\#c9cfdb\]:not(.light-island *) { border-color: #33416a; }
+:is([data-theme="dark"], [data-theme="navy"]) .bg-\[\#fde8e8\]:not(.light-island *) { background-color: rgb(180 35 24 / 0.22); }
 
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) .prose-ps { color: #d0d6e4; }
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) .prose-ps mark { color: #0f1729; }
-:is([data-theme="dark"], [data-theme="navy"], [data-theme="black"]) .prose-ps ul.checklist li::before { border-color: #a9bdf5; }
+:is([data-theme="dark"], [data-theme="navy"]) .prose-ps { color: #d0d6e4; }
+:is([data-theme="dark"], [data-theme="navy"]) .prose-ps mark { color: #0f1729; }
+:is([data-theme="dark"], [data-theme="navy"]) .prose-ps ul.checklist li::before { border-color: #a9bdf5; }

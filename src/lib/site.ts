@@ -7,7 +7,7 @@ export const site = {
   phone: "+254 733 902 550",
   whatsapp: "https://wa.me/254733902550",
   urgentLine: "+254 7XX XXX XXX", // TODO: confirm urgent support line
-  email: "hello@payserve.co.ke", // TODO: confirm
+  email: "info@payserve.co.ke",
   address: ["6th Floor, Northern Tower", "Kenrail Towers, Ring Road", "Westlands, Nairobi"],
   social: {
     linkedin: "https://www.linkedin.com/company/payserve/",
@@ -58,7 +58,7 @@ export const productsMenu = {
     title: "Reminders your customers actually see",
     href: "/invoicing#ontime",
     cta: "See PayServe OnTime",
-    visual: "phone" as const,
+    image: { src: "/images/solutions/ontime-phone.jpg", alt: "A PayServe OnTime reminder on WhatsApp with a Pay now button, on a phone in a customer's hand" },
   },
   footerLinks: [
     { label: "Every business we work with", href: "/invoicing/industries" },
@@ -148,6 +148,7 @@ export const resourcesMenu = {
 
 export const loginLinks = [
   { key: "resident", label: "Resident", description: "Pay bills and view your statements", href: "https://resident.payserve.co.ke" },
+  { key: "landlord", label: "Landlord", description: "See your property's collections and statements", href: "https://landlord.payserve.co.ke" },
   { key: "manager", label: "Property Manager", description: "Manage properties, invoices and collections", href: "https://app.payserve.co.ke" },
 ] as const;
 

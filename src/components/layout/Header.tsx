@@ -4,11 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowRight, Building2, ChevronDown, Eclipse, Home, LogIn, Menu, Moon, MoonStar, Sun, X } from "lucide-react";
+import { ArrowRight, Building2, ChevronDown, Home, KeyRound, LogIn, Menu, Moon, MoonStar, Sun, X } from "lucide-react";
 import { contactMenu, loginLinks, productsMenu, realEstateMenu, resourcesMenu, type NavLink } from "@/lib/site";
 import { cx } from "../ui";
 import { Logo } from "./Logo";
-import { MiniHabitsChecklist, MiniPhoneReminder } from "../visuals";
+import { loginTones } from "../login-tones";
+import { MiniHabitsChecklist } from "../visuals";
 
 type Menu = {
   groups: { title?: string; links: NavLink[] }[];
@@ -47,7 +48,7 @@ function MenuPanel({ menu, onNavigate }: { menu: Menu; onNavigate: () => void })
           </div>
         ))}
         {menu.feature && (
-          <Link href={menu.feature.href} onClick={onNavigate} className="bg-hero group relative mt-2 flex min-h-48 flex-col justify-end overflow-hidden rounded-xl p-5 text-white lg:mt-0">
+          <Link href={menu.feature.href} onClick={onNavigate} className={cx("bg-hero group relative mt-2 flex flex-col justify-end overflow-hidden rounded-xl p-5 text-white lg:mt-0", menu.feature.image ? "min-h-72" : "min-h-48")}>
             {menu.feature.image ? (
               <>
                 <Image src={menu.feature.image.src} alt={menu.feature.image.alt} fill sizes="(min-width: 1024px) 280px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -55,9 +56,6 @@ function MenuPanel({ menu, onNavigate }: { menu: Menu; onNavigate: () => void })
               </>
             ) : (
               <div className="bg-grid absolute inset-0 opacity-50" />
-            )}
-            {menu.feature.visual === "phone" && (
-              <MiniPhoneReminder className="relative mx-auto mb-6 transition-transform duration-300 group-hover:-translate-y-1" />
             )}
             {menu.feature.visual === "checklist" && (
               <MiniHabitsChecklist className="relative mx-auto mb-6 transition-transform duration-300 group-hover:-translate-y-1" />
@@ -81,12 +79,11 @@ function MenuPanel({ menu, onNavigate }: { menu: Menu; onNavigate: () => void })
   );
 }
 
-/* Theme button: each tap moves to the next theme, Light, Navy, Dark (near-black), Black, then back to Light. The inline script in the root layout applies the saved choice on load. */
+/* Theme button: each tap moves to the next theme, Light, Blue, Dark (near-black), then back to Light. The inline script in the root layout applies the saved choice on load. */
 const themes = [
   { key: "light", label: "Light", icon: Sun },
-  { key: "navy", label: "Navy", icon: Moon },
+  { key: "navy", label: "Blue", icon: Moon },
   { key: "dark", label: "Dark", icon: MoonStar },
-  { key: "black", label: "Black", icon: Eclipse },
 ] as const;
 type ThemeKey = (typeof themes)[number]["key"];
 
@@ -101,7 +98,7 @@ const applyTheme = (key: ThemeKey) => {
 };
 const readTheme = (): ThemeKey => {
   const t = document.documentElement.dataset.theme;
-  return t === "navy" || t === "dark" || t === "black" ? t : "light";
+  return t === "navy" || t === "dark" ? t : "light";
 };
 
 function ThemePicker() {
@@ -191,7 +188,7 @@ export function Header() {
                 onClick={() => setOpen(open === "login" ? null : "login")}
                 className={cx(
                   "inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-white px-4 text-sm font-bold transition-colors",
-                  open === "login" ? "bg-[#fff] text-[#001858]" : "text-white hover:bg-[#fff] hover:text-[#001858]", // fixed colours: stay white and navy in dark mode too
+                  open === "login" ? "bg-[#fff] text-[#121e3c]" : "text-white hover:bg-[#fff] hover:text-[#121e3c]", // fixed colours: stay white and navy in dark mode too
                 )}
               >
                 <LogIn className="size-4" aria-hidden /> Login
@@ -201,11 +198,11 @@ export function Header() {
                 <div className="absolute right-0 top-full w-72 pt-2">
                   <ul className="overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-lift">
                     {loginLinks.map((l) => {
-                      const Icon = l.key === "resident" ? Home : Building2;
+                      const Icon = l.key === "resident" ? Home : l.key === "landlord" ? KeyRound : Building2;
                       return (
                         <li key={l.key}>
                           <a href={l.href} target="_blank" rel="noopener noreferrer" onClick={close} className="flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-navy-50">
-                            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-navy-50 text-navy-800"><Icon className="size-[18px]" aria-hidden /></span>
+                            <span className={cx("grid size-9 shrink-0 place-items-center rounded-lg shadow-sm", loginTones[l.key])}><Icon className="size-[18px]" aria-hidden /></span>
                             <span>
                               <span className="block text-[15px] font-semibold text-ink">{l.label}</span>
                               <span className="mt-0.5 block text-[13px] leading-snug text-muted">{l.description}</span>
@@ -238,10 +235,16 @@ export function Header() {
             <Link href="/#stories" onClick={close} className="block border-b border-line py-4 font-semibold">Success Stories</Link>
             <Link href="/book-demo" onClick={close} className="mt-6 flex min-h-12 items-center justify-center rounded-full bg-accent font-bold text-navy-950">Book a Demo</Link>
             <p className="mt-6 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-muted"><LogIn className="size-4" aria-hidden /> Login</p>
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              {loginLinks.map((l) => (
-                <a key={l.key} href={l.href} target="_blank" rel="noopener noreferrer" onClick={close} className="flex min-h-12 items-center justify-center rounded-full border-2 border-navy-900 px-3 text-center text-sm font-bold text-navy-900">{l.label}</a>
-              ))}
+            <div className="mt-3 grid gap-3 sm:grid-cols-3">
+              {loginLinks.map((l) => {
+                const Icon = l.key === "resident" ? Home : l.key === "landlord" ? KeyRound : Building2;
+                return (
+                  <a key={l.key} href={l.href} target="_blank" rel="noopener noreferrer" onClick={close} className="flex min-h-12 items-center justify-center gap-2.5 rounded-full border-2 border-navy-900 px-3 text-center text-sm font-bold text-navy-900">
+                    <span className={cx("grid size-7 shrink-0 place-items-center rounded-full", loginTones[l.key])}><Icon className="size-4" aria-hidden /></span>
+                    {l.label}
+                  </a>
+                );
+              })}
             </div>
           </div>
         )}

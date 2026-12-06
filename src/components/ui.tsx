@@ -28,10 +28,7 @@ export function Section({
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className={"mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-navy-700"}>
-      <span className="h-0.5 w-6 rounded bg-accent" />
-      {children}
-    </p>
+    <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-label">{children}</p>
   );
 }
 

@@ -1,4 +1,4 @@
-import { Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { cx } from "./ui";
 
 /* App-style icons: a rounded green tile like the phone's own Phone and WhatsApp apps. */
@@ -9,6 +9,15 @@ export function PhoneAppIcon({ className }: { className?: string }) {
   return (
     <span className={cx(tile, "size-7 bg-gradient-to-b from-[#5bf675] to-[#0cbd2a]", className)} aria-hidden>
       <Phone className="size-[55%]" fill="currentColor" strokeWidth={0} />
+    </span>
+  );
+}
+
+// Mail app style: blue tile with a white envelope.
+export function MailAppIcon({ className }: { className?: string }) {
+  return (
+    <span className={cx(tile, "size-7 bg-gradient-to-b from-[#3ea1ff] to-[#1a6fe0]", className)} aria-hidden>
+      <Mail className="size-[58%]" strokeWidth={2.2} />
     </span>
   );
 }
