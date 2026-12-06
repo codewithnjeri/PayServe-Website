@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { StoryCard } from "@/components/story-card";
+import { HeroSlider } from "@/components/hero-slider";
 import { stories } from "@/content/stories";
 import {
   ArrowRight, BarChart3, Bell, Building2, CheckCircle2, FileText, HandCoins, Headphones, Layers, LifeBuoy, MessageSquare, Receipt, ShieldCheck, Truck, Wallet, Warehouse, Briefcase,
 } from "lucide-react";
 import { Button, CheckList, Container, cx, Heading, Section, TextLink } from "@/components/ui";
-import { AgingDashboard, ImageSlot, MeterTile, PhoneReminder, QrPass, RentRoll } from "@/components/visuals";
+import { AgingDashboard, ImageSlot, MeterTile, QrPass, RentRoll } from "@/components/visuals";
 import {
   BankMarquee, BlogStrip, CtaBand, Faq, IntegrationsMarquee, ProjectsCarousel, ReminderSchedule,
 } from "@/components/sections";
@@ -81,51 +82,40 @@ export default function Home() {
   return (
     <>
       {/* 01 · Hero */}
-      <section className="border-b border-line bg-white relative overflow-hidden">
-        {/* Northlands Heights photo behind the hero; a white fade keeps the text readable. */}
+      <section className="relative overflow-hidden border-b border-line bg-navy-950 text-white">
+        {/* PayServe superhero behind the hero (cropped from the campaign artwork so none of its text shows);
+            a navy fade on the left keeps the slide text readable. */}
         <div className="absolute inset-0" aria-hidden>
-          <Image src="/images/projects/northlands-heights.jpg" alt="" fill sizes="100vw" loading="eager" className="object-cover" />
-          <div className="absolute inset-0 bg-white/70 lg:bg-transparent lg:bg-gradient-to-r lg:from-white/90 lg:from-25% lg:via-white/55 lg:via-55% lg:to-white/5 dark:bg-[color-mix(in_srgb,var(--page-bg)_75%,transparent)] dark:lg:bg-transparent dark:lg:from-[color-mix(in_srgb,var(--page-bg)_90%,transparent)] dark:lg:via-[color-mix(in_srgb,var(--page-bg)_60%,transparent)] dark:lg:to-[color-mix(in_srgb,var(--page-bg)_10%,transparent)]" />
+          <div className="absolute inset-0 lg:left-auto lg:-right-[8%] lg:w-[50%]">
+            <Image src="/images/hero/payserve-hero-superhero.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" className="object-cover object-[30%_10%]" />
+            {/* Fades the photo's left edge into the navy on large screens; on phones the whole photo is dimmed. */}
+            <div className="absolute inset-0 bg-navy-950/75 lg:inset-y-0 lg:left-0 lg:right-auto lg:w-1/5 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy-950 lg:via-navy-950/40 lg:via-35% lg:to-transparent" />
+          </div>
         </div>
-        <Container className="relative grid items-center gap-14 pb-20 pt-16 lg:grid-cols-[1.1fr_1fr] lg:pb-28 lg:pt-20">
-          <div className="animate-rise">
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.24em] text-label sm:text-sm">PayServe Limited</p>
-            <h1 className="text-[2.6rem] font-extrabold leading-[1.03] sm:text-[4.1rem]">
-              Invoicing that gets you <em className="font-serif italic text-accent-600">paid on time.</em>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-body">
-              PayServe sends your invoices on time, reminds customers automatically, and collects and matches every payment through M-Pesa or your bank. Property companies rely on it every month to bill rent, service charge and utilities. Put the same platform to work on your invoices.
-            </p>
+        <Container className="relative pb-20 pt-14 lg:pb-24 lg:pt-16">
+          <div className="max-w-2xl lg:max-w-[38rem]">
+            <p className="mb-6 text-xs font-bold uppercase tracking-[0.24em] text-accent sm:text-sm">PayServe Limited</p>
+            <HeroSlider />
 
-            <p className="mt-8 text-xs font-bold uppercase tracking-[0.16em] text-muted">What do you need?</p>
+            <p className="mt-10 text-xs font-bold uppercase tracking-[0.16em] text-white/60">What do you need?</p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {[
                 { tag: "For property", title: "PayServe for Real Estate", text: "Rent, service charge, smart meters and access control.", href: "/real-estate", cta: "Explore Real Estate" },
                 { tag: "Business", title: "PayServe OnTime", text: "Invoices out on time, automatic reminders, payments matched.", href: "/invoicing", cta: "Explore PayServe OnTime" },
               ].map((c) => (
-                <Link key={c.title} href={c.href} className="group rounded-2xl border border-line bg-white p-5 backdrop-blur transition-colors hover:border-accent hover:bg-navy-50">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy-700">{c.tag}</span>
-                  <span className="mt-1.5 block font-display text-lg font-bold">{c.title}</span>
-                  <span className="mt-1 block text-sm text-body">{c.text}</span>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold">{c.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
+                <Link key={c.title} href={c.href} className="group rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur transition-colors hover:border-accent hover:bg-white/15">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">{c.tag}</span>
+                  <span className="mt-1.5 block font-display text-lg font-bold text-white">{c.title}</span>
+                  <span className="mt-1 block text-sm text-white/75">{c.text}</span>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-white">{c.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
                 </Link>
               ))}
             </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button href="/book-demo" variant="accent" className="min-h-14 px-8 text-base">Book a Demo</Button>
-              <Button href="#how" variant="outline" className="min-h-14 px-7 text-base">See How It Works</Button>
-            </div>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-body">
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
               <li className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent" /> Live in 14 days</li>
               <li className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent" /> We import your customers for you</li>
               {/* TODO: add a "Watch a 2-minute tour" link here once the tour video exists. */}
             </ul>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-            <div className="relative sm:ml-auto sm:w-fit sm:pr-6 lg:pr-16"><PhoneReminder /></div>
-            <div className="absolute -bottom-14 left-0 z-10 hidden w-80 rotate-[-3deg] sm:block lg:-left-12"><AgingDashboard className="p-4" /></div>
           </div>
         </Container>
 

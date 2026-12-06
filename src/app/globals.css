@@ -83,6 +83,10 @@ h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; letter-spacin
 .marquee-mask { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .no-scrollbar { scrollbar-width: none; }
+
+/* Home hero slideshow: the active tab's line fills while the slide is showing. */
+.hero-progress { animation: hero-progress linear forwards; transform: scaleX(0); }
+@keyframes hero-progress { to { transform: scaleX(1); } }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* Article body */
