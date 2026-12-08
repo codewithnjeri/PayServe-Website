@@ -61,7 +61,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
         <article className="min-w-0 max-w-3xl">
           {cover ? (
             <div className={cover.photo ? "relative aspect-[16/8] overflow-hidden rounded-3xl" : "light-island relative aspect-[16/8] overflow-hidden rounded-3xl border border-line bg-white"}>
-              <Image src={cover.src} alt={cover.alt} fill preload sizes="(min-width: 1024px) 768px, 100vw" className={cover.photo ? "object-cover" : "object-contain p-8"} />
+              <Image src={cover.src} alt={cover.alt} fill preload sizes="(min-width: 1024px) 768px, 100vw" className={cover.photo ? "object-cover" : "scale-[1.04] object-contain p-1"} />
             </div>
           ) : (
             <ImageSlot label="Cover image" icon={a.category.includes("paid") ? "building" : "water"} className="aspect-[16/8]" />

@@ -82,7 +82,7 @@ export const realEstateMenu = {
       links: [
         { label: "Access Control", href: "/access-control", description: "Secure gate entry by QR or one-time PIN" },
         { label: "Visitor Management", href: "/access-control/visitors", description: "Pre-register guests and log every visit" },
-        { label: "Parking Management", href: "/access-control/parking", description: "Parking barriers linked to gate access" },
+        { label: "Parking Management", href: "/access-control/parking", description: "Number-plate cameras open the barrier for registered cars" },
       ],
     },
     {

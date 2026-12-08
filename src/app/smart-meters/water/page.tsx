@@ -15,8 +15,8 @@ export default function SmartWaterMetersPage() {
       title={<>Smart water meters that <em className="font-serif italic text-accent-600">bill every drop.</em></>}
       intro="Prepaid or postpaid water meters, read remotely and billed automatically, with every M-Pesa and bank payment matched to the right unit."
       visual={
-        <div className="light-island mx-auto aspect-square w-full max-w-md rounded-3xl border border-line bg-white p-8 shadow-lift">
-          <Image src="/images/meters/lora-water-meter.jpg" alt="PayServe LoRa smart water meter" width={900} height={900} loading="eager" className="size-full object-contain" />
+        <div className="light-island mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl border border-line bg-white p-1 shadow-lift">
+          <Image src="/images/meters/lora-water-meter.jpg" alt="PayServe LoRa smart water meter" width={900} height={900} loading="eager" className="size-full scale-[1.04] object-contain" />
         </div>
       }
       features={[

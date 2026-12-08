@@ -20,7 +20,7 @@ const steps = [
 
 const roles = [
   { who: "Residents", text: "Invite guests in seconds and know when they arrive.", shot: "Screenshot: resident inviting a guest", photo: { src: "/images/solutions/residents-invite.jpg", alt: "A resident invites a guest in the PayServe app: the guest's QR pass, ready to share on WhatsApp, and an alert that he has arrived", pos: "object-[center_30%]" } },
-  { who: "Guards", text: "Know who is expected and verify visitors in seconds.", shot: "Screenshot: guard's list of expected visitors", photo: { src: "/images/solutions/guards.jpg", alt: "A guard at the Northlands Heights gate scans a visitor's QR pass on her phone" } },
+  { who: "Guards", text: "Know who is expected, verify visitors in seconds, and see who is inside from any gate, so visitors can leave by whichever gate they like.", shot: "Screenshot: guard's list of expected visitors", photo: { src: "/images/solutions/guards.jpg", alt: "A guard at the Northlands Heights gate scans a visitor's QR pass on her phone" } },
   { who: "Management", text: "A full gate history for audits and incidents.", shot: "Screenshot: gate log by date", photo: { src: "/images/solutions/gate-log.jpg", alt: "PayServe gate log on the management office screens: every entry by time, gate and method, with today's incidents" } },
 ];
 

@@ -17,7 +17,7 @@ const features = [
   { icon: Clock, title: "Passes expire on their own", text: "Access is revoked automatically after the visit, so old passes cannot be reused." },
   { icon: BellRing, title: "Arrival alerts", text: "Track visitors as they arrive, and notify the resident when their guest is at the gate." },
   { icon: ClipboardList, title: "Visitor history for audits", text: "Every visit is logged, so management has a full record for reports and incidents." },
-  { icon: Building2, title: "Multi-building developments", text: "Run visitor access across several buildings and gates from one platform." },
+  { icon: Building2, title: "One visit, every gate", text: "When a visitor enters through one gate, every other gate knows. They can leave by whichever gate suits them, and the guard there sees who they are and who they visited. Works across several buildings from one platform." },
   { icon: ParkingCircle, title: "Works with parking", text: "Connects with parking systems, so pre-registered visitors get in smoothly by car too." },
 ];
 
@@ -29,6 +29,10 @@ const faqs = [
   {
     q: "Does the software replace our gate hardware?",
     a: "No. Access hardware and its integration are scoped for each property. Confirm compatibility, connectivity, power backup and the guard procedure for interruptions as part of the project.",
+  },
+  {
+    q: "Can a visitor leave through a different gate?",
+    a: "Yes. An entry at one gate is shared with every other gate on the property, so the visitor can leave by whichever gate they like. The guard at that gate can see when they came in and who they visited, and their exit is recorded.",
   },
   {
     q: "Which properties is it for?",

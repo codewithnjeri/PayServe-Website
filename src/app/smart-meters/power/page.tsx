@@ -15,8 +15,8 @@ export default function SmartPowerMetersPage() {
       title={<>Smart power meters that <em className="font-serif italic text-accent-600">bill every watt.</em></>}
       intro="Single-phase and three-phase power meters with remote readings, each meter tied to the right account, and residents paying by M-Pesa, prepaid or postpaid."
       visual={
-        <div className="light-island mx-auto aspect-square w-full max-w-md rounded-3xl border border-line bg-white p-8 shadow-lift">
-          <Image src="/images/meters/single-phase-power-meter-payserve.jpg" alt="Single-phase prepaid power meter" width={900} height={900} loading="eager" className="size-full object-contain" />
+        <div className="light-island mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl border border-line bg-white p-1 shadow-lift">
+          <Image src="/images/meters/single-phase-power-meter-payserve.jpg" alt="Single-phase prepaid power meter" width={900} height={900} loading="eager" className="size-full scale-[1.04] object-contain" />
         </div>
       }
       features={[

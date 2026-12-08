@@ -1,7 +1,7 @@
 // Property types: the cards in "Built for every kind of property" on /real-estate and their pages at
 // /real-estate/[slug]. The first six follow PayServe's published solution pages on payserve.co.ke.
 // Hotels and hospitals have no published page yet: their copy only lists features PayServe already offers.
-// TODO: PayServe to confirm the hotels and hospitals copy, and supply photos for both.
+// TODO: PayServe to confirm the hotels and hospitals copy before publication.
 
 export type PropertyType = {
   slug: string;
@@ -171,14 +171,17 @@ export const propertyTypes: PropertyType[] = [
     title: "Hotels & resorts",
     summary: "Smart water and power meters, visitor access, amenity bookings and maintenance across the property.",
     headline: "Property operations for hotels and resorts.",
-    intro: "Bring smart water and power metering, guest and visitor access, amenity bookings and maintenance into one PayServe platform, scoped around your property.",
+    intro: "Give the front desk, maintenance team and property manager a shared view of the work behind a guest’s stay. Book a meeting room, register the visiting caterer and follow a repair through to completion.",
+    photo: "/images/solutions/hotels-and-resorts.webp",
+    photoAlt: "Open-air resort reception overlooking a palm-lined pool courtyard",
+    photoPos: "object-center",
     features: [
-      { title: "Smart water and power meters", text: "Track utility use across rooms, kitchens and common areas." },
-      { title: "Visitor and guest access", text: "Pre-register visitors and keep a record of every entry." },
-      { title: "Amenity bookings", text: "Book and manage shared facilities online." },
-      { title: "Maintenance tracking", text: "Log repairs and track each one until it is closed." },
+      { title: "Smart water and power meters", text: "Where separate meters are installed, compare water and power use in the guest wing, kitchen and laundry. A rise in overnight water use can help the team decide where to check for a leak." },
+      { title: "Visitor and guest access", text: "Pre-register a conference organiser or contractor and issue a time-limited pass. Gate staff can check the pass and log the visit." },
+      { title: "Amenity bookings", text: "Reserve meeting rooms and event spaces, then bill for the booking when a hire charge applies." },
+      { title: "Maintenance tracking", text: "If housekeeping spots a leaking tap, log the room and fault, assign the repair and check its status before the next guest arrives." },
       { title: "Parking management", text: "Connect parking barriers to the same access rules." },
-      { title: "Expenses and procurement", text: "Keep property spending and approvals under control." },
+      { title: "Expenses and procurement", text: "Route requests for supplies or replacement parts for approval and record the expense against the property." },
     ],
     links: [
       { label: "Smart meters", href: "/smart-meters" },
@@ -190,14 +193,17 @@ export const propertyTypes: PropertyType[] = [
     title: "Hospitals & medical facilities",
     summary: "Metered utilities, visitor access and maintenance tracking for every wing and building.",
     headline: "Property operations for hospitals and medical facilities.",
-    intro: "Metered utilities, visitor access and maintenance tracking for every wing and building, on one PayServe platform scoped around your facility.",
+    intro: "Help the estates team keep the building running. Record a fault where it happens, arrange contractor access and follow the repair across shifts. Separate meter readings also help managers see which buildings and tenant spaces use the most water and power.",
+    photo: "/images/solutions/hospitals-and-medical-facilities.webp",
+    photoAlt: "Staff member in teal scrubs walking past a hospital reception desk and waiting area",
+    photoPos: "object-center",
     features: [
-      { title: "Metered utilities", text: "Track water and power use by wing, building or tenant." },
-      { title: "Visitor access", text: "Register visitors and keep a record of every entry." },
-      { title: "Maintenance tracking", text: "Log repairs and track each one until it is closed." },
-      { title: "Parking management", text: "Connect parking barriers to the same access rules." },
-      { title: "Expenses and procurement", text: "Keep facility spending and approvals under control." },
-      { title: "Reporting", text: "Utility, maintenance and access records for audits." },
+      { title: "Metered utilities", text: "Compare readings from separately metered wings. If a pharmacy or café leases space, link its meter to its tenant account so charges reflect its own consumption." },
+      { title: "Visitor access", text: "Pre-register service contractors, issue a QR pass or one-time PIN and keep an entry record for reception and security." },
+      { title: "Maintenance tracking", text: "Record the location of a leaking pipe or broken corridor light, assign the job and let the next shift see which repairs are still open." },
+      { title: "Parking management", text: "Use parking passes and barrier entry records to manage vehicle access for visitors and service teams." },
+      { title: "Expenses and procurement", text: "Send requests for replacement fittings and building supplies for approval, then track the facility expense." },
+      { title: "Reporting", text: "Use meter histories, repair records and entry logs when reviewing building costs or checking when a contractor attended." },
     ],
     links: [
       { label: "Access control", href: "/access-control" },

@@ -72,7 +72,7 @@ export function ProductDetail({ crumb, title, intro, visual, features, steps, mo
           <div className={cx("mt-10 grid gap-6", models.length > 1 ? "sm:grid-cols-2" : "")}>
             {models.map((m) => (
               <article key={m.name} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white sm:flex-row">
-                <div className="light-island h-56 shrink-0 border-b border-line bg-white p-5 sm:h-auto sm:w-48 sm:border-b-0 sm:border-r">
+                <div className="light-island h-56 shrink-0 overflow-hidden border-b border-line bg-white p-1 sm:w-48 sm:border-b-0 sm:border-r">
                   <Image src={m.photo} alt={m.name} width={900} height={900} className="size-full object-contain" />
                 </div>
                 <div className="p-6">

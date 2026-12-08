@@ -138,10 +138,12 @@ export default function Home() {
                 </div>
               ) : (
                 "backdrop" in s && s.backdrop ? (
-                  <div className="light-island relative h-64 overflow-hidden border-b border-line bg-white">
-                    <Image src={s.backdrop} alt={`PayServe ${s.title.toLowerCase().replace(/s$/, "")}`} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-contain object-right py-3 pr-6 transition-transform duration-500 group-hover:scale-105" />
-                    <div className="absolute inset-y-0 left-0 flex items-center pl-6 [&>*]:origin-left [&>*]:scale-[0.85] [&>*]:shadow-lift [&>*]:transition-transform group-hover:[&>*]:scale-90">
+                  <div className="light-island grid h-64 grid-cols-[minmax(0,1fr)_44%] items-center gap-1 overflow-hidden border-b border-line bg-white pl-2 sm:pl-5">
+                    <div className="min-w-0 [&>*]:w-full [&>*]:max-w-64 [&>*]:shadow-lift">
                       <SolutionVisual i={i} />
+                    </div>
+                    <div className="relative h-full overflow-hidden">
+                      <Image src={s.backdrop} alt={s.title} fill sizes="(min-width: 768px) 22vw, 44vw" className="scale-[1.04] object-contain transition-transform duration-500 group-hover:scale-[1.07]" />
                     </div>
                   </div>
                 ) : (

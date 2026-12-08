@@ -41,8 +41,8 @@ export default function SmartMetersPage() {
             { id: "power", title: "Smart Power Meters", head: "Bill every watt", items: ["Remote readings", "Each meter tied to the right account", "Residents pay by phone", "Clear billing periods and tariffs"], photo: "/images/meters/single-phase-power-meter-payserve.jpg", alt: "Single-phase prepaid power meter", guide: "/book-demo" },
           ].map((m) => (
             <article id={m.id} key={m.id} className="scroll-mt-32 overflow-hidden rounded-3xl border border-line bg-white">
-              <div className="light-island h-72 border-b border-line bg-white p-6">
-                <Image src={m.photo} alt={m.alt} width={900} height={900} className="size-full object-contain" />
+              <div className="light-island h-72 overflow-hidden border-b border-line bg-white p-1">
+                <Image src={m.photo} alt={m.alt} width={900} height={900} className="size-full scale-[1.04] object-contain" />
               </div>
               <div className="p-8">
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-navy-700">{m.title}</p>
@@ -60,8 +60,8 @@ export default function SmartMetersPage() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {meterModels.map((m) => (
             <article key={m.name} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
-              <div className="light-island h-56 border-b border-line bg-white p-5">
-                <Image src={m.photo} alt={m.name} width={900} height={900} className="size-full object-contain" />
+              <div className="light-island h-56 overflow-hidden border-b border-line bg-white p-1">
+                <Image src={m.photo} alt={m.name} width={900} height={900} className="size-full scale-[1.04] object-contain" />
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-navy-700">{m.kind}</p>

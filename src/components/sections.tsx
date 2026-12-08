@@ -88,8 +88,8 @@ export function PostCardView({ post, size = "md" }: { post: PostCard; size?: "md
           <Image src={post.cover.src} alt={post.cover.alt} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
         </div>
       ) : post.cover ? (
-        <div className={cx("light-island border-b border-line bg-white p-4", size === "lg" ? "h-56" : "h-44")}>
-          <Image src={post.cover.src} alt={post.cover.alt} width={900} height={900} className="size-full object-contain transition-transform duration-300 group-hover:scale-105" />
+        <div className={cx("light-island overflow-hidden border-b border-line bg-white p-0.5", size === "lg" ? "h-56" : "h-44")}>
+          <Image src={post.cover.src} alt={post.cover.alt} width={900} height={900} className="size-full scale-[1.04] object-contain transition-transform duration-300 group-hover:scale-[1.07]" />
         </div>
       ) : (
         <ImageSlot label="Cover image" tone={post.category.length} icon={post.category.includes("meter") || post.category.includes("Water") ? "water" : "building"} className={cx("rounded-none", size === "lg" ? "h-56" : "h-44")} />
