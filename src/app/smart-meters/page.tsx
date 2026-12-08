@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 const meterModels = [
   { kind: "Water", name: "LoRa smart water meter", photo: "/images/meters/lora-water-meter.jpg", text: "A PayServe meter that sends readings over LoRa radio, so nobody has to walk the building to read it." },
   { kind: "Water", name: "Ultrasonic water meter", photo: "/images/meters/ultrasonic-water-meter.jpg", text: "Measures flow with ultrasound and shows usage on a digital display, with LoRa connectivity built in." },
-  { kind: "Power", name: "Single-phase prepaid power meter", photo: "/images/meters/single-phase-power-meter.jpg", text: "For apartments and individual units. Residents buy credit by M-Pesa and it loads to the meter." },
-  { kind: "Power", name: "Three-phase prepaid power meter", photo: "/images/meters/three-phase-power-meter.jpg", text: "For shops, offices and other larger loads, with the same prepaid billing as single-phase units." },
+  { kind: "Power", name: "Single-phase prepaid power meter", photo: "/images/meters/single-phase-power-meter-payserve.jpg", text: "For apartments and individual units. Residents buy credit by M-Pesa and it loads to the meter." },
+  { kind: "Power", name: "Three-phase prepaid power meter", photo: "/images/meters/three-phase-power-meter-payserve.jpg", text: "For shops, offices and other larger loads, with the same prepaid billing as single-phase units." },
 ];
 
 export default function SmartMetersPage() {
@@ -38,7 +38,7 @@ export default function SmartMetersPage() {
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {[
             { id: "water", title: "Smart Water Meters", head: "Bill every drop", items: ["Prepaid or postpaid", "Common areas and irrigation metered separately", "Bulk supply compared against metered use", "Unbilled consumption shown as a list"], photo: "/images/meters/lora-water-meter.jpg", alt: "PayServe LoRa smart water meter", guide: "/blog/smart-water-meters-apartments-kenya" },
-            { id: "power", title: "Smart Power Meters", head: "Bill every watt", items: ["Remote readings", "Each meter tied to the right account", "Residents pay by phone", "Clear billing periods and tariffs"], photo: "/images/meters/single-phase-power-meter.jpg", alt: "Single-phase prepaid power meter", guide: "/book-demo" },
+            { id: "power", title: "Smart Power Meters", head: "Bill every watt", items: ["Remote readings", "Each meter tied to the right account", "Residents pay by phone", "Clear billing periods and tariffs"], photo: "/images/meters/single-phase-power-meter-payserve.jpg", alt: "Single-phase prepaid power meter", guide: "/book-demo" },
           ].map((m) => (
             <article id={m.id} key={m.id} className="scroll-mt-32 overflow-hidden rounded-3xl border border-line bg-white">
               <div className="light-island h-72 border-b border-line bg-white p-6">
@@ -48,7 +48,7 @@ export default function SmartMetersPage() {
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-navy-700">{m.title}</p>
                 <h3 className="mt-2 text-2xl font-extrabold">{m.head}</h3>
                 <CheckList items={m.items} className="mt-6" />
-                <TextLink href={m.guide} className="mt-7">{m.id === "water" ? "Read the water meter guide" : "Talk to us about power meters"}</TextLink>
+                <TextLink href={`/smart-meters/${m.id}`} className="mt-7">{m.id === "water" ? "Explore smart water meters" : "Explore smart power meters"}</TextLink>
               </div>
             </article>
           ))}
@@ -120,7 +120,7 @@ export default function SmartMetersPage() {
         </div>
       </Section>
 
-      <BlogStrip tone="surface" title="Read the guides" posts={[posts.water, posts.meters]} />
+      <BlogStrip tone="surface" title="Read the guides" posts={[posts.meters, posts.power, posts.water]} />
       <CtaBand demoHref="/book-demo?for=real-estate" title="Tell us your meter count." text="Share the number of units, the location and how you bill utilities today. We will scope the right setup for your property." />
     </>
   );

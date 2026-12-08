@@ -20,6 +20,14 @@ export const posts: Record<string, PostCard> = {
     meta: "PayServe team · 8 min read",
     cover: { src: "/images/meters/lora-water-meter.jpg", alt: "PayServe LoRa smart water meter" },
   },
+  power: {
+    slug: "smart-power-meters-kenya",
+    category: "Smart meters",
+    title: "Smart power meters for apartments and commercial buildings in Kenya: a practical guide",
+    excerpt: "Single- or three-phase, prepaid or postpaid, and what to check before you install.",
+    meta: "PayServe team · 7 min read",
+    cover: { src: "/images/meters/single-phase-power-meter-payserve.jpg", alt: "Single-phase prepaid power meter" },
+  },
   water: {
     slug: "reduce-non-revenue-water",
     category: "Water loss",

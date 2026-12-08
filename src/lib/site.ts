@@ -72,9 +72,9 @@ export const realEstateMenu = {
     {
       title: "Metering and billing",
       links: [
-        { label: "Smart Water Meters", href: "/smart-meters#water", description: "Prepaid or postpaid, read remotely" },
-        { label: "Smart Power Meters", href: "/smart-meters#power", description: "Every unit on the right account" },
-        { label: "Rent Collection", href: "/real-estate#billing", description: "Rent and service charge, matched per unit" },
+        { label: "Smart Water Meters", href: "/smart-meters/water", description: "Prepaid or postpaid, read remotely" },
+        { label: "Smart Power Meters", href: "/smart-meters/power", description: "Every unit on the right account" },
+        { label: "Rent Collection", href: "/real-estate/rent-collection", description: "Rent and service charge, matched per unit" },
       ],
     },
     {
@@ -187,8 +187,8 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: "Smart Meters",
     links: [
-      { label: "Smart Water Meters", href: "/smart-meters#water" },
-      { label: "Smart Power Meters", href: "/smart-meters#power" },
+      { label: "Smart Water Meters", href: "/smart-meters/water" },
+      { label: "Smart Power Meters", href: "/smart-meters/power" },
       { label: "Access Control", href: "/access-control" },
     ],
   },

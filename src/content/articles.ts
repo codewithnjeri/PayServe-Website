@@ -238,5 +238,84 @@ export const articles: Article[] = [
       "Hitachi: Lydec (SUEZ Group) case study, 2011 project"
     ],
     "disclaimer": null
+  },
+  {
+    "slug": "smart-power-meters-kenya",
+    "title": "Smart power meters for apartments and commercial buildings in Kenya: a practical guide",
+    "category": "Smart meters",
+    "reviewer": "[metering lead name, title]",
+    "readTime": "7 min read",
+    "updated": "7 Dec 2026",
+    "bodyHtml": "<p>Electricity is often the second bill residents question, right after water. In many buildings one Kenya Power supply feeds every unit, and the bill is split by estimate or by unit size. Heavy users pay too little, light users pay too much, and the property team spends the month answering complaints.</p>\n<p>Smart power meters fix that by measuring what each unit actually uses and billing it accurately, prepaid or postpaid. Here is how they work and what to check before you install them.</p>\n<h2 id=\"what-a-smart-power-meter-does\">What a smart power meter does</h2>\n<p>A smart power meter sits on each unit&#x27;s supply, usually on a rail in the distribution board. It records how much electricity the unit uses in kilowatt-hours (kWh) and sends the reading to a billing platform remotely, so nobody has to read meters door to door. Prepaid meters also have a switch that connects or disconnects supply according to the account&#x27;s credit.</p>\n<h2 id=\"single-phase-or-three-phase\">Single-phase or three-phase?</h2>\n<div class=\"table-wrap\"><table><tr><th></th><th>Single-phase</th><th>Three-phase</th></tr><tr><td>Typical use</td><td>Apartments and individual units</td><td>Shops, offices and other larger loads</td></tr><tr><td>Supply</td><td>One phase, as in most homes</td><td>Three phases, for heavier equipment</td></tr><tr><td>Billing</td><td>Prepaid or postpaid</td><td>Prepaid or postpaid</td></tr></table></div>\n<p>Match each meter to the unit&#x27;s supply and expected load. Mixed-use buildings often need both: single-phase meters for the homes, three-phase for the shops and offices.</p>\n<h2 id=\"prepaid-or-postpaid\">Prepaid or postpaid?</h2>\n<div class=\"table-wrap\"><table><tr><th></th><th>Prepaid</th><th>Postpaid</th></tr><tr><td>How residents pay</td><td>Buy power credit in advance by M-Pesa</td><td>Pay a monthly bill for what they used</td></tr><tr><td>Cash flow for the property</td><td>Paid before use</td><td>Paid after use, at month-end</td></tr><tr><td>Arrears</td><td>Little or none</td><td>Can build up</td></tr><tr><td>Best for</td><td>Rental apartments, mixed tenancies</td><td>Owner-occupied units, commercial tenants</td></tr><tr><td>Resident experience</td><td>Full control over spending</td><td>Familiar monthly bill</td></tr></table></div>\n<p>Many properties use both: prepaid for tenants, postpaid for owners or commercial units.</p>\n<h2 id=\"five-benefits-property-managers-see\">Five benefits property managers see</h2>\n<ol><li><strong>Accurate bills.</strong> Each unit pays for the kWh it used, not a share of the building&#x27;s total.</li><li><strong>No manual readings.</strong> Readings arrive remotely on schedule, with no missed or estimated months.</li><li><strong>Fewer disputes.</strong> Residents can see their own usage, which takes the argument out of the power bill.</li><li><strong>Losses show up.</strong> Compare what the building pays Kenya Power with the total of all unit readings. A growing gap points to an unmetered connection, a fault or tampering.</li><li><strong>Better cash flow.</strong> On prepaid, power is paid for before it is used.</li></ol>\n<h2 id=\"how-billing-works-with-payserve\">How billing works with PayServe</h2>\n<ol><li>The meter sends each unit&#x27;s reading to PayServe.</li><li>PayServe bills the unit, or sells it credit on prepaid.</li><li>The resident pays by M-Pesa or bank.</li><li>The payment is matched to the right unit automatically, and the receipt goes out.</li></ol>\n<p>Common areas, such as corridor lighting, lifts and water pumps, get their own meters, so shared costs are clear and can be recovered through service charge.</p>\n<h2 id=\"what-to-check-before-you-install\">What to check before you install</h2>\n<ul class=\"checklist\"><li><strong>Approval:</strong> the meter carries Kenya Bureau of Standards (KEBS) approval.</li><li><strong>Installation:</strong> a licensed electrician fits the meters and checks the distribution boards and wiring.</li><li><strong>Single- or three-phase:</strong> each meter matches the unit&#x27;s supply and expected load.</li><li><strong>Communication:</strong> how readings travel (for example GSM, LoRa or a wired connection) and whether coverage is good in every distribution board, including basements.</li><li><strong>Low-credit rules:</strong> on prepaid, how residents are warned before credit runs out, and the agreed house rules on disconnection.</li><li><strong>Tariffs:</strong> how the rate per kWh relates to what the building pays Kenya Power. Rules on recovering electricity costs from tenants are set by the Energy and Petroleum Regulatory Authority (EPRA), so check the current guidance before you set tariffs.</li><li><strong>Billing link:</strong> whether readings flow straight into billing and payment matching, or still need to be keyed in.</li><li><strong>Leases and house rules:</strong> whether tenancy agreements cover separate electricity billing; update them before switching.</li></ul>\n<h2 id=\"how-a-switch-usually-runs\">How a switch usually runs</h2>\n<ol><li><strong>Site survey.</strong> Count units and common-area circuits, check each distribution board, and note whether each unit needs single- or three-phase metering.</li><li><strong>Billing set-up.</strong> Load every unit and resident, choose prepaid or postpaid per unit, and set tariffs and payment references.</li><li><strong>Tell residents.</strong> Send a short notice: why the change, when it happens, and how to buy credit or read their bill.</li><li><strong>Install and test.</strong> Fit the meters, confirm each one reports to the right unit, and check the totals against the main supply.</li><li><strong>Run one cycle side by side.</strong> Produce the new bills alongside the old method for one month, so you can answer questions before you switch.</li><li><strong>Go live,</strong> then compare the building&#x27;s Kenya Power bill with total unit readings every month.</li></ol>\n<h2 id=\"what-residents-usually-ask\">What residents usually ask</h2>\n<ul><li><strong>Will my bill go up?</strong> Residents who use less pay less. Heavy users pay for what they actually use, instead of sharing the cost.</li><li><strong>What if the meter is wrong?</strong> Readings can be checked against the meter&#x27;s own display, and any reading can be queried with the property team.</li><li><strong>Do I need a smartphone?</strong> No. Residents can buy credit and pay bills by M-Pesa from any phone.</li></ul>\n<h2 id=\"what-this-looks-like-in-practice\">What this looks like in practice</h2>\n<p>Altura, a mixed-use development in Upper Hill, runs 500 smart power meters billed through PayServe every month. Invoices go out on time, every payment is matched to its unit, and late payers are spotted early.</p>\n<h2 id=\"how-payserve-helps\">How PayServe helps</h2>\n<p>PayServe connects single-phase and three-phase prepaid power meters to billing and collection, and runs power alongside water, rent and service charge on one platform, with gate access control and maintenance tracking. PayServe already bills 5,878 units across East Africa.</p>",
+    "toc": [
+      {
+        "id": "what-a-smart-power-meter-does",
+        "label": "What a smart power meter does"
+      },
+      {
+        "id": "single-phase-or-three-phase",
+        "label": "Single-phase or three-phase?"
+      },
+      {
+        "id": "prepaid-or-postpaid",
+        "label": "Prepaid or postpaid?"
+      },
+      {
+        "id": "five-benefits-property-managers-see",
+        "label": "Five benefits property managers see"
+      },
+      {
+        "id": "how-billing-works-with-payserve",
+        "label": "How billing works with PayServe"
+      },
+      {
+        "id": "what-to-check-before-you-install",
+        "label": "What to check before you install"
+      },
+      {
+        "id": "how-a-switch-usually-runs",
+        "label": "How a switch usually runs"
+      },
+      {
+        "id": "what-residents-usually-ask",
+        "label": "What residents usually ask"
+      },
+      {
+        "id": "what-this-looks-like-in-practice",
+        "label": "What this looks like in practice"
+      },
+      {
+        "id": "how-payserve-helps",
+        "label": "How PayServe helps"
+      }
+    ],
+    "cta": {
+      "title": "Smart meters, billing and collection on one platform.",
+      "text": "Power, water, rent and service charge for every unit, paid by M-Pesa and matched automatically.",
+      "href": "/smart-meters",
+      "label": "See PayServe Smart Meters"
+    },
+    "faqs": [
+      {
+        "q": "Can residents pay for electricity by M-Pesa?",
+        "a": "Yes. Residents buy power credit or pay their electricity bill by M-Pesa, and the payment is matched to their unit."
+      },
+      {
+        "q": "What happens when prepaid credit runs out?",
+        "a": "Residents get a warning before their credit runs low. Agree the house rules on low credit and disconnection with your residents before you switch."
+      },
+      {
+        "q": "Can we meter common areas separately?",
+        "a": "Yes. Lighting, lifts and pumps get their own meters, so shared electricity costs are visible and can be recovered fairly."
+      },
+      {
+        "q": "Do shops and offices need different meters?",
+        "a": "Often. Larger loads usually need three-phase meters, while apartments use single-phase meters. Both can be prepaid or postpaid."
+      }
+    ],
+    "sources": [
+      "PayServe: Altura, Upper Hill, 500 smart power meters (client story on this site)"
+    ],
+    "disclaimer": "This guide is general information, not legal or electrical advice. Check current KEBS and EPRA requirements, and use a licensed electrician for installation."
   }
 ];

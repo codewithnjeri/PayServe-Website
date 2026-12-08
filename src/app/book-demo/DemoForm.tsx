@@ -76,7 +76,7 @@ export function DemoForm() {
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {needs.map((n) => (
             <label key={n.value} className={cx("flex cursor-pointer gap-3 rounded-2xl border-2 p-4 transition-colors", need === n.value ? "border-navy-900 bg-navy-50" : "border-line hover:border-navy-100")}>
-              <input type="radio" name="need" value={n.value} checked={need === n.value} onChange={() => setNeed(n.value)} className="mt-1 accent-[#121e3c]" />
+              <input type="radio" name="need" value={n.value} checked={need === n.value} onChange={() => setNeed(n.value)} className="mt-1 accent-[#001858]" />
               <span><b className="block leading-snug">{n.title}</b><span className="text-sm text-muted">{n.sub}</span></span>
             </label>
           ))}

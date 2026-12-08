@@ -14,13 +14,14 @@
   --font-display: "Noto Serif Variable", Georgia, serif;
   --font-serif: "Noto Serif Variable", Georgia, serif;
 
-  --color-navy-950: #0b1428;
-  --color-navy-900: #121e3c;
-  --color-navy-800: #1b3a63;
-  --color-navy-700: #2a4f80;
-  --color-navy-100: #e1e7ef;
-  --color-navy-50: #eef2f6;
-  --color-brand: #121e3c;
+  /* PayServe's own navy (the original brand blue), kept with the document's type and labels */
+  --color-navy-950: #000a2b;
+  --color-navy-900: #001858;
+  --color-navy-800: #0b2a80;
+  --color-navy-700: #1a3fa3;
+  --color-navy-100: #e6ecfa;
+  --color-navy-50: #f2f5fd;
+  --color-brand: #001858;
   --color-accent: #f09820;
   --color-accent-600: #d9820c;
   --color-accent-50: #fdf3e2;
@@ -38,8 +39,8 @@
   --radius-2xl: 0.75rem;
   --radius-3xl: 1rem;
 
-  --shadow-card: 0 1px 2px rgb(18 30 60 / 0.05), 0 6px 18px -8px rgb(18 30 60 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(18 30 60 / 0.06), 0 20px 40px -18px rgb(18 30 60 / 0.25);
+  --shadow-card: 0 1px 2px rgb(0 24 88 / 0.05), 0 6px 18px -8px rgb(0 24 88 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(0 24 88 / 0.06), 0 20px 40px -18px rgb(0 24 88 / 0.25);
 
   --animate-marquee: marquee 50s linear infinite;
   --animate-rise: rise 0.7s ease both;
@@ -72,7 +73,7 @@ h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; letter-spacin
   background:
     radial-gradient(1200px 600px at 85% -10%, rgb(76 195 255 / 0.28), transparent 60%),
     radial-gradient(900px 500px at -10% 110%, rgb(240 152 32 / 0.22), transparent 60%),
-    linear-gradient(160deg, #1b3a63 0%, #121e3c 55%, #0b1428 100%);
+    linear-gradient(160deg, #001858 0%, #000a2b 70%);
 }
 .bg-grid {
   background-image:
@@ -83,6 +84,15 @@ h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; letter-spacin
 .marquee-mask { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .no-scrollbar { scrollbar-width: none; }
+
+/* Blend the slide portrait into the navy background on desktop. */
+@media (min-width: 64rem) {
+  .hero-photo-fade {
+    --fade: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.06) 4%, rgb(0 0 0 / 0.22) 8%, rgb(0 0 0 / 0.48) 12%, rgb(0 0 0 / 0.74) 16%, rgb(0 0 0 / 0.92) 20%, #000 23%);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+}
 
 /* Home hero slideshow: the active tab's line fills while the slide is showing. */
 .hero-progress { animation: hero-progress linear forwards; transform: scaleX(0); }
@@ -130,7 +140,7 @@ h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; letter-spacin
   color-scheme: dark;
   --page-bg: #0b2a80;
   --card-bg: #1a3c9e;
-  --chrome-bg: #121e3c;
+  --chrome-bg: #001858;
   --color-ink: #ffffff;
   --color-body: #dbe4fb;
   --color-muted: #b4c3ec;

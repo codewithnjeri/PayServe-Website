@@ -39,7 +39,7 @@ export const propertyTypes: PropertyType[] = [
     ],
     projectTag: "Residential Buildings",
     links: [
-      { label: "Rent and service charge billing", href: "/real-estate#billing" },
+      { label: "Rent and service charge billing", href: "/real-estate/rent-collection" },
       { label: "Smart meters", href: "/smart-meters" },
     ],
   },

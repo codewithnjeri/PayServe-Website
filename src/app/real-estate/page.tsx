@@ -135,7 +135,7 @@ export default function RealEstatePage() {
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div>
             <Heading eyebrow="Billing and collections" title="Rent and service charge that pay on time" intro="Lease and levy billing from each owner's start date, automatic PayServe OnTime reminders for every unit, and M-Pesa and bank payments matched to the right account. See each unit's payment status as payments arrive, and spot late payers while there is still time to act." />
-            <TextLink href="/invoicing#ontime" className="mt-7">Rent and service charge billing</TextLink>
+            <TextLink href="/real-estate/rent-collection" className="mt-7">Explore rent collection</TextLink>
           </div>
           <div className="relative flex justify-center rounded-[2rem] bg-surface p-8 sm:p-12">
             <div className="origin-top scale-90"><PhoneReminder /></div>

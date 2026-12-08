@@ -16,11 +16,11 @@ import { faqs, insightBullets, ontimeBullets, site } from "@/lib/site";
 import { posts } from "@/content/posts";
 
 const realEstateSolutions = [
-  { group: "Metering and billing", title: "Smart Water Meters", head: "Bill every drop.", text: "Prepaid or postpaid water meters, read remotely and billed automatically. Common areas and irrigation are metered separately, and bulk supply is checked against metered use, so losses show up.", proof: "1,074 meters at Northlands Heights Apartments", href: "/smart-meters#water", cta: "Smart water meters", icon: "water" as const, backdrop: "/images/meters/lora-water-meter.jpg" },
-  { group: "Metering and billing", title: "Smart Power Meters", head: "Bill every watt.", text: "Smart power meters with remote readings, each one tied to the right account. Residents pay by phone and get clear bills.", proof: "500 meters at Altura, Upper Hill", href: "/smart-meters#power", cta: "Smart power meters", icon: "power" as const, backdrop: "/images/meters/single-phase-power-meter.jpg" },
-  { group: "Metering and billing", title: "Rent Collection", head: "Bill every tenant.", text: "Bill rent and service charge from each tenant's start date, remind tenants automatically with PayServe OnTime, and match every M-Pesa and bank payment to the right unit.", proof: "Service charge billed from each owner's handover date at Northlands Heights", href: "/real-estate#billing", cta: "Rent and service charge billing", icon: "building" as const, image: "/images/solutions/rent-collection.jpg", fit: "cover" as const, focus: "object-[center_45%]" },
-  { group: "Security", title: "Access Control", head: "Secure every gate.", text: "Residents register guests from their phone, guests enter with a QR code or one-time PIN, passes expire after the visit, and every entry is logged.", proof: "QR visitor access at Northlands Heights", href: "/access-control", cta: "Access control", icon: "gate" as const, image: "/images/solutions/access-control.jpg", fit: "cover" as const },
-  { group: "Property operations", title: "Maintenance", head: "Track every repair.", text: "Residents log requests from the resident portal. Your team assigns, tracks and closes each one, with every incident on record.", proof: "Every incident on record", href: "/real-estate#operations", cta: "Maintenance", icon: "repair" as const, image: "/images/solutions/maintenance.jpg" },
+  { group: "Metering and billing", title: "Smart Water Meters", head: "Bill every drop.", text: "Prepaid or postpaid water meters, read remotely and billed automatically. Common areas and irrigation are metered separately, and bulk supply is checked against metered use, so losses show up.", proof: "1,074 meters at Northlands Heights Apartments", href: "/smart-meters/water", cta: "Smart water meters", icon: "water" as const, backdrop: "/images/meters/lora-water-meter.jpg" },
+  { group: "Metering and billing", title: "Smart Power Meters", head: "Bill every watt.", text: "Smart power meters with remote readings, each one tied to the right account. Residents pay by phone and get clear bills.", proof: "500 meters at Altura, Upper Hill", href: "/smart-meters/power", cta: "Smart power meters", icon: "power" as const, backdrop: "/images/meters/single-phase-power-meter-payserve.jpg" },
+  { group: "Metering and billing", title: "Rent Collection", head: "Bill every tenant.", text: "Bill rent and service charge from each tenant's start date, remind tenants automatically with PayServe OnTime, and match every M-Pesa and bank payment to the right unit.", proof: "Service charge billed from each owner's handover date at Northlands Heights", href: "/real-estate/rent-collection", cta: "Rent and service charge billing", icon: "building" as const, image: "/images/solutions/rent-collection.jpg", focus: "object-[center_45%]" },
+  { group: "Security", title: "Access Control", head: "Secure every gate.", text: "Residents register guests from their phone, guests enter with a QR code or one-time PIN, passes expire after the visit, and every entry is logged.", proof: "QR visitor access at Northlands Heights", href: "/access-control", cta: "Access control", icon: "gate" as const, image: "/images/solutions/access-control.jpg" },
+  { group: "Property operations", title: "Maintenance", head: "Track every repair.", text: "Residents log requests from the resident portal. Your team assigns, tracks and closes each one, with every incident on record.", proof: "Every incident on record", href: "/real-estate#operations", cta: "Maintenance", icon: "repair" as const, image: "/images/solutions/maintenance-door-repair.webp" },
 ];
 
 const stats = [
@@ -83,41 +83,33 @@ export default function Home() {
     <>
       {/* 01 · Hero */}
       <section className="relative overflow-hidden border-b border-line bg-navy-950 text-white">
-        {/* PayServe superhero behind the hero (cropped from the campaign artwork so none of its text shows);
-            a navy fade on the left keeps the slide text readable. */}
-        <div className="absolute inset-0" aria-hidden>
-          <div className="absolute inset-0 lg:left-auto lg:-right-[8%] lg:w-[50%]">
-            <Image src="/images/hero/payserve-hero-superhero.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" className="object-cover object-[30%_10%]" />
-            {/* Fades the photo's left edge into the navy on large screens; on phones the whole photo is dimmed. */}
-            <div className="absolute inset-0 bg-navy-950/75 lg:inset-y-0 lg:left-0 lg:right-auto lg:w-1/5 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy-950 lg:via-navy-950/40 lg:via-35% lg:to-transparent" />
-          </div>
-        </div>
-        <Container className="relative pb-20 pt-14 lg:pb-24 lg:pt-16">
-          <div className="max-w-2xl lg:max-w-[38rem]">
-            <p className="mb-6 text-xs font-bold uppercase tracking-[0.24em] text-accent sm:text-sm">PayServe Limited</p>
-            <HeroSlider />
+        <div className="relative">
+          <Container className="pb-20 pt-14 lg:pb-24 lg:pt-16">
+            <div className="max-w-2xl lg:w-1/2 lg:max-w-[38rem]">
+              <HeroSlider />
 
-            <p className="mt-10 text-xs font-bold uppercase tracking-[0.16em] text-white/60">What do you need?</p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              {[
-                { tag: "For property", title: "PayServe for Real Estate", text: "Rent, service charge, smart meters and access control.", href: "/real-estate", cta: "Explore Real Estate" },
-                { tag: "Business", title: "PayServe OnTime", text: "Invoices out on time, automatic reminders, payments matched.", href: "/invoicing", cta: "Explore PayServe OnTime" },
-              ].map((c) => (
-                <Link key={c.title} href={c.href} className="group rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur transition-colors hover:border-accent hover:bg-white/15">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">{c.tag}</span>
-                  <span className="mt-1.5 block font-display text-lg font-bold text-white">{c.title}</span>
-                  <span className="mt-1 block text-sm text-white/75">{c.text}</span>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-white">{c.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
-                </Link>
-              ))}
+              <p className="mt-10 text-xs font-bold uppercase tracking-[0.16em] text-white/60">What do you need?</p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {[
+                  { tag: "For property", title: "PayServe for Real Estate", text: "Rent, service charge, smart meters and access control.", href: "/real-estate", cta: "Explore Real Estate" },
+                  { tag: "Business", title: "PayServe OnTime", text: "Invoices out on time, automatic reminders, payments matched.", href: "/invoicing", cta: "Explore PayServe OnTime" },
+                ].map((c) => (
+                  <Link key={c.title} href={c.href} className="group rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur transition-colors hover:border-accent hover:bg-white/15">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">{c.tag}</span>
+                    <span className="mt-1.5 block font-display text-lg font-bold text-white">{c.title}</span>
+                    <span className="mt-1 block text-sm text-white/75">{c.text}</span>
+                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-white">{c.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
+                  </Link>
+                ))}
+              </div>
+              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
+                <li className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent" /> Live in 14 days</li>
+                <li className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent" /> We import your customers for you</li>
+                {/* TODO: add a "Watch a 2-minute tour" link here once the tour video exists. */}
+              </ul>
             </div>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent" /> Live in 14 days</li>
-              <li className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent" /> We import your customers for you</li>
-              {/* TODO: add a "Watch a 2-minute tour" link here once the tour video exists. */}
-            </ul>
-          </div>
-        </Container>
+          </Container>
+        </div>
 
         <div className="relative border-t border-line bg-white">
           <Container className="py-8">
@@ -141,15 +133,9 @@ export default function Home() {
           {realEstateSolutions.map((s, i) => (
             <article key={s.title} className={cx("group flex flex-col overflow-hidden rounded-3xl border border-line bg-white transition-all hover:-translate-y-1 hover:shadow-lift", i < 2 ? "lg:col-span-3" : "lg:col-span-2")}>
               {"image" in s && s.image ? (
-                "fit" in s && s.fit === "cover" ? (
-                  <div className={cx("relative overflow-hidden", i < 2 ? "h-64" : "h-52")}>
-                    <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 420px, 100vw" className={cx("object-cover transition-transform duration-500 group-hover:scale-105", "focus" in s && s.focus)} />
-                  </div>
-                ) : (
-                  <div className={cx("light-island border-b border-line bg-white p-4", i < 2 ? "h-64" : "h-52")}>
-                    <Image src={s.image} alt={`${s.title} illustration`} width={600} height={600} className="size-full object-contain transition-transform duration-300 group-hover:scale-105" />
-                  </div>
-                )
+                <div className={cx("relative overflow-hidden", i < 2 ? "h-64" : "h-52")}>
+                  <Image src={s.image} alt={s.title} fill sizes="(min-width: 1024px) 420px, 100vw" className={cx("object-cover transition-transform duration-500 group-hover:scale-105", "focus" in s && s.focus)} />
+                </div>
               ) : (
                 "backdrop" in s && s.backdrop ? (
                   <div className="light-island relative h-64 overflow-hidden border-b border-line bg-white">

@@ -262,7 +262,7 @@ export function QrPass({ className }: { className?: string }) {
           const f = finder(r, c);
           const ring = f && (r % 14 === 0 || r % 14 === 6 || c % 14 === 0 || c % 14 === 6 || (r % 14 >= 2 && r % 14 <= 4 && c % 14 >= 2 && c % 14 <= 4));
           const on = f ? ring : b;
-          return on ? <rect key={i} x={c} y={r} width="1" height="1" fill="#121e3c" /> : null;
+          return on ? <rect key={i} x={c} y={r} width="1" height="1" fill="#001858" /> : null;
         })}
       </svg>
       <p className="mt-3 font-display font-bold">Brian Otieno</p>

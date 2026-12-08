@@ -188,7 +188,7 @@ export function Header() {
                 onClick={() => setOpen(open === "login" ? null : "login")}
                 className={cx(
                   "inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-white px-4 text-sm font-bold transition-colors",
-                  open === "login" ? "bg-[#fff] text-[#121e3c]" : "text-white hover:bg-[#fff] hover:text-[#121e3c]", // fixed colours: stay white and navy in dark mode too
+                  open === "login" ? "bg-[#fff] text-[#001858]" : "text-white hover:bg-[#fff] hover:text-[#001858]", // fixed colours: stay white and navy in dark mode too
                 )}
               >
                 <LogIn className="size-4" aria-hidden /> Login
