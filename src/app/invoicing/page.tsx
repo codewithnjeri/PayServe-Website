@@ -29,10 +29,10 @@ const tour = [
 ];
 
 const parts = [
-  { id: "invoicing", icon: FileText, tag: "Invoicing and Billing", title: "Send the right invoice, on time, every time", text: "Hundreds or thousands of recurring, scheduled or single invoices in one run, issued through KRA eTIMS." },
-  { id: "ontime-part", icon: Bell, tag: "PayServe OnTime", title: "Every invoice, followed through", text: "Reminders by SMS, WhatsApp and email run on their own, each with a Pay now link, and every shilling billed is tracked until it is paid." },
-  { id: "collections", icon: HandCoins, tag: "Payments and Collections · optional", title: "Every shilling, matched", text: "PayServe collects by M-Pesa and bank, matches each payment to its invoice and sends the receipt." },
-  { id: "sync", icon: BarChart3, tag: "Reporting and Accounting Sync", title: "Your books, always current", text: "Invoices and payments post to your accounting system, with reports your finance team will use." },
+  { id: "invoicing", href: "/invoicing/billing", icon: FileText, tag: "Invoicing and Billing", title: "Send the right invoice, on time, every time", text: "Hundreds or thousands of recurring, scheduled or single invoices in one run, issued through KRA eTIMS." },
+  { id: "ontime-part", href: "/invoicing/ontime", icon: Bell, tag: "PayServe OnTime", title: "Every invoice, followed through", text: "Reminders by SMS, WhatsApp and email run on their own, each with a Pay now link, and every shilling billed is tracked until it is paid." },
+  { id: "collections", href: "/invoicing/collections", icon: HandCoins, tag: "Payments and Collections · optional", title: "Every shilling, matched", text: "PayServe collects by M-Pesa and bank, matches each payment to its invoice and sends the receipt." },
+  { id: "sync", href: "/invoicing/reporting", icon: BarChart3, tag: "Reporting and Accounting Sync", title: "Your books, always current", text: "Invoices and payments post to your accounting system, with reports your finance team will use." },
 ];
 
 export default function InvoicingPage() {
@@ -110,7 +110,7 @@ export default function InvoicingPage() {
               <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-white/60">{p.tag}</p>
               <h3 className="mt-2 text-xl font-extrabold text-white">{p.title}</h3>
               <p className="mt-3 flex-1 leading-relaxed text-white/80">{p.text}</p>
-              <TextLink href="/book-demo" light className="mt-6 text-sm">Learn more</TextLink>
+              <TextLink href={p.href} light className="mt-6 text-sm">Learn more</TextLink>
             </div>
           ))}
         </div>

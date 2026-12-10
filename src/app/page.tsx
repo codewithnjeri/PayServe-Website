@@ -14,13 +14,14 @@ import {
 import { Carousel } from "@/components/interactive";
 import { faqs, insightBullets, ontimeBullets, site } from "@/lib/site";
 import { posts } from "@/content/posts";
+import { clients as clientDirectory } from "@/content/clients";
 
 const realEstateSolutions = [
   { group: "Metering and billing", title: "Smart Water Meters", head: "Bill every drop.", text: "Prepaid or postpaid water meters, read remotely and billed automatically. Common areas and irrigation are metered separately, and bulk supply is checked against metered use, so losses show up.", proof: "1,074 meters at Northlands Heights Apartments", href: "/smart-meters/water", cta: "Smart water meters", icon: "water" as const, backdrop: "/images/meters/lora-water-meter.jpg" },
   { group: "Metering and billing", title: "Smart Power Meters", head: "Bill every watt.", text: "Smart power meters with remote readings, each one tied to the right account. Residents pay by phone and get clear bills.", proof: "500 meters at Altura, Upper Hill", href: "/smart-meters/power", cta: "Smart power meters", icon: "power" as const, backdrop: "/images/meters/single-phase-power-meter-payserve.jpg" },
   { group: "Metering and billing", title: "Rent Collection", head: "Bill every tenant.", text: "Bill rent and service charge from each tenant's start date, remind tenants automatically with PayServe OnTime, and match every M-Pesa and bank payment to the right unit.", proof: "Service charge billed from each owner's handover date at Northlands Heights", href: "/real-estate/rent-collection", cta: "Rent and service charge billing", icon: "building" as const, image: "/images/solutions/rent-collection.jpg", focus: "object-[center_45%]" },
   { group: "Security", title: "Access Control", head: "Secure every gate.", text: "Residents register guests from their phone, guests enter with a QR code or one-time PIN, passes expire after the visit, and every entry is logged.", proof: "QR visitor access at Northlands Heights", href: "/access-control", cta: "Access control", icon: "gate" as const, image: "/images/solutions/access-control.jpg" },
-  { group: "Property operations", title: "Maintenance", head: "Track every repair.", text: "Residents log requests from the resident portal. Your team assigns, tracks and closes each one, with every incident on record.", proof: "Every incident on record", href: "/real-estate#operations", cta: "Maintenance", icon: "repair" as const, image: "/images/solutions/maintenance-door-repair.webp" },
+  { group: "Property operations", title: "Maintenance", head: "Track every repair.", text: "Residents log requests from the resident portal. Your team assigns, tracks and closes each one, with every incident on record.", proof: "Every incident on record", href: "/real-estate/maintenance", cta: "Maintenance", icon: "repair" as const, image: "/images/solutions/maintenance-door-repair.webp" },
 ];
 
 const stats = [
@@ -82,29 +83,29 @@ export default function Home() {
   return (
     <>
       {/* 01 · Hero */}
-      <section className="relative overflow-hidden border-b border-line bg-navy-950 text-white">
+      <section className="relative overflow-hidden border-b border-line bg-white">
         <div className="relative">
           <Container className="pb-20 pt-14 lg:pb-24 lg:pt-16">
             <div className="max-w-2xl lg:w-1/2 lg:max-w-[38rem]">
               <HeroSlider />
 
-              <p className="mt-10 text-xs font-bold uppercase tracking-[0.16em] text-white/60">What do you need?</p>
+              <p className="mt-10 text-xs font-bold uppercase tracking-[0.16em] text-muted">What do you need?</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {[
                   { tag: "For property", title: "PayServe for Real Estate", text: "Rent, service charge, smart meters and access control.", href: "/real-estate", cta: "Explore Real Estate" },
                   { tag: "Business", title: "PayServe OnTime", text: "Invoices out on time, automatic reminders, payments matched.", href: "/invoicing", cta: "Explore PayServe OnTime" },
                 ].map((c) => (
-                  <Link key={c.title} href={c.href} className="group rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur transition-colors hover:border-accent hover:bg-white/15">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">{c.tag}</span>
-                    <span className="mt-1.5 block font-display text-lg font-bold text-white">{c.title}</span>
-                    <span className="mt-1 block text-sm text-white/75">{c.text}</span>
-                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-white">{c.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
+                  <Link key={c.title} href={c.href} className="group rounded-2xl border border-line bg-white p-5 shadow-card transition-colors hover:border-accent">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-label">{c.tag}</span>
+                    <span className="mt-1.5 block font-display text-lg font-bold text-ink">{c.title}</span>
+                    <span className="mt-1 block text-sm text-body">{c.text}</span>
+                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-navy-800">{c.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
                   </Link>
                 ))}
               </div>
-              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
-                <li className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent" /> Live in 14 days</li>
-                <li className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent" /> We import your customers for you</li>
+              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+                <li className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent-600" /> Live in 14 days</li>
+                <li className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent-600" /> We import your customers for you</li>
                 {/* TODO: add a "Watch a 2-minute tour" link here once the tour video exists. */}
               </ul>
             </div>
@@ -174,6 +175,9 @@ export default function Home() {
         <p className="mt-6 text-body">
           {site.unitsBilled} units across East Africa, including Sarit Center, Yaya Center and Northlands Heights.{" "}
           <TextLink href="/real-estate">Explore real estate solutions</TextLink>
+        </p>
+        <p className="mt-3">
+          <TextLink href="/projects">See all {clientDirectory.length} clients and projects</TextLink>
         </p>
       </Section>
 
@@ -261,7 +265,7 @@ export default function Home() {
           <div>
             <Heading eyebrow="PayServe OnTime" title="PayServe OnTime does the chasing for you." intro="Most late payments come from invoices nobody followed up. PayServe OnTime sends reminders on the schedule you set, flags overdue accounts and tracks every shilling you billed until it is paid." />
             <CheckList items={ontimeBullets} className="mt-8" />
-            <Button href="/invoicing#ontime" variant="accent" className="mt-9">Explore PayServe OnTime <ArrowRight className="size-4" /></Button>
+            <Button href="/invoicing/ontime" variant="accent" className="mt-9">Explore PayServe OnTime <ArrowRight className="size-4" /></Button>
           </div>
           <ReminderSchedule />
         </Container>
@@ -278,7 +282,7 @@ export default function Home() {
           <div className="order-1 lg:order-2">
             <Heading eyebrow="Late payers" title="Spot late payers before month-end." intro="Manual reconciliation tells you who didn't pay after the chance to act has passed. PayServe shows you as payments arrive." />
             <CheckList items={insightBullets} className="mt-8" />
-            <TextLink href="/invoicing#reporting" className="mt-8">See reporting</TextLink>
+            <TextLink href="/invoicing/reporting" className="mt-8">See reporting</TextLink>
           </div>
         </div>
       </Section>

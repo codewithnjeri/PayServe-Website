@@ -37,15 +37,15 @@ const audiences = [
   { icon: UserRound, who: "Residents and tenants", title: "Pay in seconds, see every charge", text: "Pay by M-Pesa or bank, get instant receipts and view your bills and usage in the resident portal." },
 ];
 
-const operations: { icon: typeof Receipt; title: string; text: string; image?: string; imagePos?: string }[] = [
-  { icon: Receipt, title: "Lease and Levy Management", text: "Rent and service charge from the right start date", image: "/images/solutions/lease-levy.jpg" },
-  { icon: Wrench, title: "Maintenance and Incidents", text: "Log, assign and track every request to closure", image: "/images/solutions/maintenance-incidents.jpg" },
-  { icon: CalendarCheck, title: "Booking Management", text: "Shared amenities booked and billed", image: "/images/solutions/booking.jpg" },
-  { icon: ClipboardList, title: "Expenses and Procurement", text: "Property spending and approvals under control", image: "/images/solutions/expenses.jpg" },
-  { icon: Layers, title: "Landlord and Resident Portal", text: "Bills, payments and requests in one app", image: "/images/solutions/resident-portal.jpg" },
-  { icon: KeyRound, title: "Handover Management", text: "Track the handover of every unit", image: "/images/solutions/handover.jpg" },
-  { icon: Sparkles, title: "Commercial Services (VAS)", text: "Extra services for residents, such as housekeeping, booked and managed", image: "/images/solutions/housekeeping.jpg" },
-  { icon: Smartphone, title: "Mobile Access", text: "Residents check bills, payments and requests from their phone", image: "/images/solutions/mobile-access.jpg", imagePos: "object-[center_35%]" },
+const operations: { icon: typeof Receipt; title: string; text: string; href: string; image?: string; imagePos?: string }[] = [
+  { icon: Receipt, title: "Lease and Levy Management", href: "/real-estate/rent-collection", text: "Rent and service charge from the right start date", image: "/images/solutions/lease-levy.jpg" },
+  { icon: Wrench, title: "Maintenance and Incidents", href: "/real-estate/maintenance", text: "Log, assign and track every request to closure", image: "/images/solutions/maintenance-incidents.jpg" },
+  { icon: CalendarCheck, title: "Booking Management", href: "/real-estate/bookings", text: "Shared amenities booked and billed", image: "/images/solutions/booking.jpg" },
+  { icon: ClipboardList, title: "Expenses and Procurement", href: "/real-estate/expenses-and-procurement", text: "Property spending and approvals under control", image: "/images/solutions/expenses.jpg" },
+  { icon: Layers, title: "Landlord and Resident Portal", href: "/real-estate/resident-portal", text: "Bills, payments and requests in one app", image: "/images/solutions/resident-portal.jpg" },
+  { icon: KeyRound, title: "Handover Management", href: "/real-estate/handover", text: "Track the handover of every unit", image: "/images/solutions/handover.jpg" },
+  { icon: Sparkles, title: "Commercial Services (VAS)", href: "/real-estate/commercial-services", text: "Extra services for residents, such as housekeeping, booked and managed", image: "/images/solutions/housekeeping.jpg" },
+  { icon: Smartphone, title: "Mobile Access", href: "/real-estate/resident-portal", text: "Residents check bills, payments and requests from their phone", image: "/images/solutions/mobile-access.jpg", imagePos: "object-[center_35%]" },
 ];
 
 // Cards for "Built for every kind of property"; text and photos come from src/content/property-types.ts.
@@ -165,7 +165,7 @@ export default function RealEstatePage() {
         <Heading eyebrow="Property operations" title="The daily running of your property" />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {operations.map((o) => (
-            <div key={o.title} className={cx("group relative isolate overflow-hidden rounded-2xl border p-6 transition-all hover:-translate-y-1 hover:border-navy-800 hover:shadow-card", o.image ? "border-transparent text-white" : "border-line")}>
+            <Link key={o.title} href={o.href} className={cx("group relative isolate overflow-hidden rounded-2xl border p-6 transition-all hover:-translate-y-1 hover:border-navy-800 hover:shadow-card", o.image ? "border-transparent text-white" : "border-line")}>
               {o.image && (
                 <>
                   <Image src={o.image} alt="" fill sizes="(min-width: 1024px) 300px, 50vw" className={cx("-z-20 object-cover transition-transform duration-500 group-hover:scale-105", o.imagePos)} />
@@ -175,7 +175,7 @@ export default function RealEstatePage() {
               <span className={cx("grid size-11 place-items-center rounded-xl", o.image ? "bg-white/15 text-white backdrop-blur" : "bg-navy-50 text-navy-800")}><o.icon className="size-5" /></span>
               <h3 className="mt-4 font-bold">{o.title}</h3>
               <p className={cx("mt-1.5 text-sm leading-relaxed", o.image ? "text-white/85" : "text-body")}>{o.text}</p>
-            </div>
+            </Link>
           ))}
         </div>
       </Section>
@@ -204,6 +204,7 @@ export default function RealEstatePage() {
       <Section id="projects">
         <Heading eyebrow="Latest projects" title="See our latest projects" />
         <div className="mt-8"><ProjectsWithFilter /></div>
+        <TextLink href="/projects" className="mt-6">See every client and project</TextLink>
       </Section>
 
       {/* Case study */}

@@ -140,7 +140,7 @@ export const propertyTypes: PropertyType[] = [
     projectTag: "Mixed-use Developments",
     links: [
       { label: "Altura story", href: "/stories/altura" },
-      { label: "Maintenance", href: "/real-estate#operations" },
+      { label: "Maintenance", href: "/real-estate/maintenance" },
     ],
   },
   {

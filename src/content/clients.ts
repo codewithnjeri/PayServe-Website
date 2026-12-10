@@ -1,0 +1,58 @@
+// Every named client and project in the PayServe Client and Project Portfolio (December 2026).
+// Shown as the searchable directory on /projects. Meter figures are the recorded scope unless noted.
+
+export type ClientEntry = { name: string; place?: string; services: string; detail?: string; group: string };
+
+export const clientGroups = [
+  "Smart water and billing",
+  "Water, power and property services",
+  "Residential collections",
+  "Property management",
+  "Visitor management and access control",
+  "Shopping centres",
+] as const;
+
+export const clients: ClientEntry[] = [
+  { name: "Adams Apartments", services: "Service charges, utilities and rent collection", group: "Residential collections" },
+  { name: "Altura Towers", place: "Upper Hill, Nairobi", services: "Power, water, property management and parking equipment", detail: "500 smart electricity meters; four parking barriers", group: "Water, power and property services" },
+  { name: "Amani Beach Front Apartments", place: "Nyali, Mombasa", services: "Smart water meters and billing", group: "Smart water and billing" },
+  { name: "Aura Riverside", place: "Riverside, Nairobi", services: "Water and power, bookings, visitors, leases and levies", detail: "180 smart water and 180 smart electricity meters", group: "Water, power and property services" },
+  { name: "Costana", services: "Smart water meters", detail: "59 smart water meters", group: "Smart water and billing" },
+  { name: "Cyka Holdings Limited", services: "Property management", group: "Property management" },
+  { name: "Dynavic Water Service Provider", services: "Smart water meters", detail: "100 smart water meters", group: "Smart water and billing" },
+  { name: "Enkaang Apartments", place: "Ngong Road, Nairobi", services: "Smart water, visitor management and service charges", detail: "300 smart water meters", group: "Water, power and property services" },
+  { name: "Escada Apartments", place: "Westlands, Nairobi", services: "Property management software", detail: "160 homes", group: "Property management" },
+  { name: "Fairdeal Properties Kenya", services: "Property management", group: "Property management" },
+  { name: "Huduma Realters", services: "Property management", group: "Property management" },
+  { name: "J & M Palms Residences", place: "Westlands, Nairobi", services: "Smart water meters", group: "Smart water and billing" },
+  { name: "JJ Towers", place: "Parklands, Nairobi", services: "Smart water meters and billing", detail: "84 smart water meters", group: "Smart water and billing" },
+  { name: "Juja B Heights", place: "Eastleigh, Nairobi", services: "Smart water meters and billing", detail: "150 smart water meters", group: "Smart water and billing" },
+  { name: "Kitengela Plains", place: "Kitengela", services: "Smart water meters and billing", detail: "48 smart water meters", group: "Smart water and billing" },
+  { name: "Knights Bridge", place: "Ruiru", services: "Smart water meters and billing", group: "Smart water and billing" },
+  { name: "La Vert Residences", services: "Smart water, service charges, visitors, bookings and rent", group: "Residential collections" },
+  { name: "Lavington Five Roads Association (LFRA)", place: "Lavington, Nairobi", services: "Visitor management and access control", detail: "300+ residential units", group: "Visitor management and access control" },
+  { name: "Megna Homes", services: "Property management", group: "Property management" },
+  { name: "Mirah Heights", services: "Smart water meters", detail: "40 smart water meters", group: "Smart water and billing" },
+  { name: "Mumwe Gardens", place: "Runda, Nairobi", services: "Smart water meters and billing", group: "Smart water and billing" },
+  { name: "Mwalimu Kisaju", place: "Kitengela", services: "Smart water, billing and property management", detail: "1,600 smart water meters across 840 units", group: "Smart water and billing" },
+  { name: "Nauras Towers", place: "Nyali, Mombasa", services: "Water and power, bookings, visitors, leases and levies", group: "Water, power and property services" },
+  { name: "North Offshore", place: "Toll, Ruiru", services: "Smart water, smart power and billing", group: "Water, power and property services" },
+  { name: "Northlands Heights", place: "Ruiru", services: "Smart water, service charges and resident app", group: "Smart water and billing" },
+  { name: "Ophelia Heights", services: "Smart water, service charges, visitors, bookings and rent", group: "Residential collections" },
+  { name: "Qwako Suites", place: "Kitisuru, Nairobi", services: "Smart water and power, service charges and leases", group: "Water, power and property services" },
+  { name: "Sarit Centre", place: "Westlands, Nairobi", services: "Customer and loyalty management", group: "Shopping centres" },
+  { name: "Shilloh Apartments", place: "Eastleigh, Nairobi", services: "Smart water meters", group: "Smart water and billing" },
+  { name: "Summerfield Investments", services: "Smart water meters", detail: "60 smart water meters", group: "Smart water and billing" },
+  { name: "Swan Facilities Limited", services: "Property management, parking, assets and statements", group: "Property management" },
+  { name: "Takow · Amna", place: "Eastleigh, Nairobi", services: "Smart water meters and billing", detail: "72 smart water meters", group: "Smart water and billing" },
+  { name: "Takow · Gumas", place: "Eastleigh, Nairobi", services: "Smart water meters and billing", detail: "110 smart water meters", group: "Smart water and billing" },
+  { name: "Takow · Jeizan", place: "Eastleigh, Nairobi", services: "Smart water meters and billing", detail: "60 smart water meters", group: "Smart water and billing" },
+  { name: "Takow · Manzil", place: "Eastleigh, Nairobi", services: "Smart water meters and billing", detail: "73 smart water meters", group: "Smart water and billing" },
+  { name: "Takow · Mina Tower", place: "Eastleigh, Nairobi", services: "Smart water meters and billing", detail: "70 smart water meters", group: "Smart water and billing" },
+  { name: "Top Hill", services: "Smart water meters", detail: "180 smart water meters", group: "Smart water and billing" },
+  { name: "Two Rivers Development", place: "Nairobi", services: "Smart metering", detail: "300 smart meters installed", group: "Water, power and property services" },
+  { name: "Vivianna Investments", services: "Property management", group: "Property management" },
+  { name: "Volaire Apartments", place: "Westlands, Nairobi", services: "Property management software", detail: "194 homes", group: "Property management" },
+  { name: "Western Valley", services: "Smart water meters", detail: "40 smart water meters", group: "Smart water and billing" },
+  { name: "Yaya Centre", place: "Kilimani, Nairobi", services: "Customer loyalty and property management", group: "Shopping centres" },
+];

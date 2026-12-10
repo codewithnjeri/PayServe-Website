@@ -2,16 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { cx } from "./ui";
 
 // Home hero slideshow: one slide per product line. Copy comes from the product pages on this site.
-const slides: { key: string; tab: string; title: ReactNode; text: string; href: string; cta: string }[] = [
+const slides: { key: string; tab: string; title: [string, string]; text: string; href: string; cta: string }[] = [
   {
     key: "invoicing",
     tab: "Invoicing",
-    title: <>Invoicing that gets you <em className="font-serif italic text-accent">paid on time.</em></>,
+    title: ["Invoicing that gets you", "paid on time."],
     text: "PayServe sends your invoices on time, reminds customers automatically, and collects and matches every payment through M-Pesa or your bank.",
     href: "/invoicing",
     cta: "Explore invoicing",
@@ -19,7 +19,7 @@ const slides: { key: string; tab: string; title: ReactNode; text: string; href: 
   {
     key: "levy-lease",
     tab: "Levy & Lease",
-    title: <>Rent, levies and leases, <em className="font-serif italic text-accent">billed and collected.</em></>,
+    title: ["Rent, levies and leases,", "billed and collected."],
     text: "Bill rent, service charge and levies from each tenant's start date, remind tenants automatically, match every M-Pesa and bank payment to the right unit, and never miss a lease renewal.",
     href: "/real-estate/rent-collection",
     cta: "Explore levy and lease billing",
@@ -27,7 +27,7 @@ const slides: { key: string; tab: string; title: ReactNode; text: string; href: 
   {
     key: "security",
     tab: "Security",
-    title: <>Secure every gate. <em className="font-serif italic text-accent">Log every visit.</em></>,
+    title: ["Secure every gate.", "Log every visit."],
     text: "Residents pre-register guests from their phone, guests enter with a QR code or one-time PIN, passes expire after the visit, and every entry is logged.",
     href: "/access-control",
     cta: "Explore access control",
@@ -35,7 +35,7 @@ const slides: { key: string; tab: string; title: ReactNode; text: string; href: 
   {
     key: "meters",
     tab: "Smart Meters",
-    title: <>Smart meters that <em className="font-serif italic text-accent">bill themselves.</em></>,
+    title: ["Smart meters that", "bill themselves."],
     text: "Water and power read remotely, billed automatically and paid by M-Pesa, prepaid or postpaid.",
     href: "/smart-meters",
     cta: "Explore smart meters",
@@ -67,7 +67,7 @@ export function HeroSlider() {
       aria-label="What PayServe does"
     >
       {/* Names the slide that is showing; changes with the slides. */}
-      <p key={`label-${s.key}`} className="animate-rise mb-6 text-xs font-bold uppercase tracking-[0.24em] text-accent sm:text-sm" aria-hidden>{s.tab}</p>
+      <p key={`label-${s.key}`} className="animate-rise mb-6 text-xs font-bold uppercase tracking-[0.24em] text-label sm:text-sm" aria-hidden>{s.tab}</p>
 
       <div role="tablist" aria-label="Choose a product" className="flex flex-wrap gap-2">
         {slides.map((x, n) => (
@@ -81,7 +81,7 @@ export function HeroSlider() {
             onClick={() => setI(n)}
             className={cx(
               "relative overflow-hidden rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
-              n === i ? "border-accent bg-accent text-navy-950" : "border-white/25 text-white/85 hover:border-white/60 hover:text-white",
+              n === i ? "border-accent bg-accent text-navy-950" : "border-line text-ink/80 hover:border-navy-800 hover:text-ink",
             )}
           >
             {x.tab}
@@ -92,12 +92,15 @@ export function HeroSlider() {
         ))}
       </div>
 
-      <div id="hero-slide" role="tabpanel" aria-labelledby={`hero-tab-${s.key}`} aria-live={paused ? "polite" : "off"} key={s.key} className="animate-rise">
-        <h1 className="mt-8 text-[2.6rem] font-extrabold leading-[1.03] text-white sm:text-[4.1rem]">{s.title}</h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">{s.text}</p>
+      <div id="hero-slide" role="tabpanel" aria-labelledby={`hero-tab-${s.key}`} aria-live={paused ? "polite" : "off"} key={s.key} className="@container animate-rise">
+        <h1 className="mt-8 text-[min(4.1rem,8.5cqi)] font-extrabold leading-[1.08] text-ink">
+          <span className="block whitespace-nowrap">{s.title[0]}</span>{" "}
+          <em className="block whitespace-nowrap font-serif italic text-accent-600">{s.title[1]}</em>
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-body">{s.text}</p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link href="/book-demo" className="inline-flex min-h-14 items-center justify-center rounded-full bg-accent px-8 text-base font-semibold text-navy-950 transition-colors hover:bg-accent-600">Book a Demo</Link>
-          <Link href={s.href} className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white/70 px-7 text-base font-semibold text-white transition-colors hover:bg-white hover:text-navy-950">
+          <Link href={s.href} className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-full border-2 border-navy-900 px-7 text-base font-semibold text-navy-900 transition-colors hover:bg-navy-900 hover:text-white">
             {s.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
           </Link>
         </div>

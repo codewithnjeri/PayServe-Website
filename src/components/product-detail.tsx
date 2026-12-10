@@ -1,10 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Button, cx, Heading, Section, TextLink } from "./ui";
 import { CtaBand, Faq, PageHero } from "./sections";
 
-/* Shared layout for single-product pages (smart water meters, smart power meters, rent collection). */
+/* Shared layout for single-product pages (meters, rent collection, invoicing and property operations modules). */
 export type ProductDetailProps = {
   crumb: ReactNode;
   title: ReactNode;
@@ -17,9 +18,22 @@ export type ProductDetailProps = {
   guide?: { href: string; label: string };
   faqs: { q: string; a: string }[];
   cta: { title: string; text: string };
+  /* Defaults suit property products; invoicing products pass their own. */
+  demoHref?: string;
+  featuresTitle?: string;
+  stepsTitle?: string;
+  faqTitle?: string;
+  related?: { title: string; text: string; href: string }[];
 };
 
-export function ProductDetail({ crumb, title, intro, visual, features, steps, models, proof, guide, faqs, cta }: ProductDetailProps) {
+export function ProductDetail({
+  crumb, title, intro, visual, features, steps, models, proof, guide, faqs, cta,
+  demoHref = "/book-demo?for=real-estate",
+  featuresTitle = "Everything it does for your property",
+  stepsTitle,
+  faqTitle = "Questions property teams ask",
+  related,
+}: ProductDetailProps) {
   return (
     <>
       <PageHero
@@ -27,14 +41,14 @@ export function ProductDetail({ crumb, title, intro, visual, features, steps, mo
         title={title}
         intro={intro}
         actions={<>
-          <Button href="/book-demo?for=real-estate" variant="accent" className="min-h-14 px-8 text-base">Book a Demo</Button>
+          <Button href={demoHref} variant="accent" className="min-h-14 px-8 text-base">Book a Demo</Button>
           <Button href="#how" variant="outline" className="min-h-14 px-7 text-base">See how it works</Button>
         </>}
         visual={visual}
       />
 
       <Section tone="surface">
-        <Heading center eyebrow="What you get" title="Everything it does for your property" />
+        <Heading center eyebrow="What you get" title={featuresTitle} />
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
             <li key={f.title} className="rounded-3xl border border-line bg-white p-6 shadow-card">
@@ -47,7 +61,7 @@ export function ProductDetail({ crumb, title, intro, visual, features, steps, mo
       </Section>
 
       <Section id="how">
-        <Heading center eyebrow="How it works" title={`${steps.length} steps, every month`} />
+        <Heading center eyebrow="How it works" title={stepsTitle ?? `${steps.length} steps, every month`} />
         <ol className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.title} className="flex flex-col overflow-hidden rounded-3xl bg-navy-900 text-white shadow-card">
@@ -104,8 +118,32 @@ export function ProductDetail({ crumb, title, intro, visual, features, steps, mo
         </Section>
       )}
 
-      <Faq id="faq" title="Questions property teams ask" items={faqs} />
-      <CtaBand demoHref="/book-demo?for=real-estate" title={cta.title} text={cta.text} />
+      {related && related.length > 0 && (
+        <Section tone="surface">
+          <Heading eyebrow="Works well with" title="Add these when you need them" />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((r) => (
+              <Link key={r.href} href={r.href} className="group rounded-3xl border border-line bg-white p-6 shadow-card transition-all hover:-translate-y-1 hover:border-navy-800">
+                <h3 className="text-lg font-extrabold">{r.title}</h3>
+                <p className="mt-2 leading-relaxed text-body">{r.text}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800">Learn more <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></span>
+              </Link>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <Faq id="faq" title={faqTitle} items={faqs} />
+      <CtaBand demoHref={demoHref} title={cta.title} text={cta.text} />
     </>
+  );
+}
+
+/* Hero photo used by most product pages. */
+export function ProductPhoto({ src, alt, position = "object-center" }: { src: string; alt: string; position?: string }) {
+  return (
+    <div className="relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden rounded-3xl shadow-lift">
+      <Image src={src} alt={alt} fill loading="eager" sizes="(min-width: 1024px) 560px, 100vw" className={cx("object-cover", position)} />
+    </div>
   );
 }

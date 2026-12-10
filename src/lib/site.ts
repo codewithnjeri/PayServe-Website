@@ -36,10 +36,10 @@ export const productsMenu = {
     {
       title: "What you get",
       links: [
-        { label: "Invoicing and Billing", href: "/invoicing#invoicing", description: "Bulk, recurring and single invoices" },
-        { label: "PayServe OnTime", href: "/invoicing#ontime", description: "Automatic reminders" },
-        { label: "Payments and Collections", href: "/invoicing#collections", description: "M-Pesa and bank, matched and receipted", badge: "optional" },
-        { label: "Reporting and Accounting Sync", href: "/invoicing#reporting", description: "Your books, always current" },
+        { label: "Invoicing and Billing", href: "/invoicing/billing", description: "Bulk, recurring and single invoices" },
+        { label: "PayServe OnTime", href: "/invoicing/ontime", description: "Automatic reminders" },
+        { label: "Payments and Collections", href: "/invoicing/collections", description: "M-Pesa and bank, matched and receipted", badge: "optional" },
+        { label: "Reporting and Accounting Sync", href: "/invoicing/reporting", description: "Your books, always current" },
       ],
     },
     {
@@ -56,7 +56,7 @@ export const productsMenu = {
   feature: {
     eyebrow: "Featured",
     title: "Reminders your customers actually see",
-    href: "/invoicing#ontime",
+    href: "/invoicing/ontime",
     cta: "See PayServe OnTime",
     image: { src: "/images/solutions/ontime-phone.jpg", alt: "A PayServe OnTime reminder on WhatsApp with a Pay now button, on a phone in a customer's hand" },
   },
@@ -88,12 +88,12 @@ export const realEstateMenu = {
     {
       title: "Property operations",
       links: [
-        { label: "Maintenance", href: "/real-estate#operations", description: "Every repair tracked to closure" },
-        { label: "Booking Management", href: "/real-estate#operations" },
-        { label: "Expenses and Procurement", href: "/real-estate#operations" },
-        { label: "Commercial Services (VAS)", href: "/real-estate#operations" },
-        { label: "Handover Management", href: "/real-estate#operations" },
-        { label: "Resident Portal and Mobile Access", href: "/real-estate#operations" },
+        { label: "Maintenance", href: "/real-estate/maintenance", description: "Every repair tracked to closure" },
+        { label: "Booking Management", href: "/real-estate/bookings" },
+        { label: "Expenses and Procurement", href: "/real-estate/expenses-and-procurement" },
+        { label: "Commercial Services (VAS)", href: "/real-estate/commercial-services" },
+        { label: "Handover Management", href: "/real-estate/handover" },
+        { label: "Resident Portal and Mobile Access", href: "/real-estate/resident-portal" },
       ],
     },
     {
@@ -120,7 +120,7 @@ export const realEstateMenu = {
   footerLinks: [
     { label: "PayServe for Real Estate", href: "/real-estate" },
     { label: "Smart Meters overview", href: "/smart-meters" },
-    { label: "All projects", href: "/real-estate#projects" },
+    { label: "All 42 projects", href: "/projects" },
   ],
 };
 
@@ -131,6 +131,7 @@ export const resourcesMenu = {
       links: [
         { label: "Blog", href: "/blog" },
         { label: "Case Studies", href: "/#stories" },
+        { label: "Clients and Projects", href: "/projects" },
       ],
     },
     {
@@ -177,10 +178,10 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: "Products",
     links: [
-      { label: "Invoicing and Billing", href: "/invoicing#invoicing" },
-      { label: "PayServe OnTime", href: "/invoicing#ontime" },
-      { label: "Payments and Collections", href: "/invoicing#collections" },
-      { label: "Reporting and Accounting Sync", href: "/invoicing#reporting" },
+      { label: "Invoicing and Billing", href: "/invoicing/billing" },
+      { label: "PayServe OnTime", href: "/invoicing/ontime" },
+      { label: "Payments and Collections", href: "/invoicing/collections" },
+      { label: "Reporting and Accounting Sync", href: "/invoicing/reporting" },
       { label: "Plans", href: "/book-demo" },
     ],
   },
@@ -216,6 +217,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     title: "Company",
     links: [
       { label: "About PayServe", href: "/about" },
+      { label: "Clients and Projects", href: "/projects" },
       { label: "Contact Us", href: "/book-demo" },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
@@ -277,10 +279,22 @@ export const projects: { name: string; tags: string[]; image?: string; story?: s
   { name: "Escada Apartments", tags: ["Residential Buildings"], image: "/images/projects/escada-apartments.jpg" },
   { name: "JJ Tower Nairobi", tags: ["Mixed-use Developments", "Utility Service Providers"], image: "/images/projects/jj-tower.jpg" },
   { name: "Mumwe Gardens Runda Estate", tags: ["Gated Communities", "Residential Buildings", "Utility Service Providers"], image: "/images/projects/mumwe-gardens.jpg", story: "mumwe-gardens" },
+  // Added from the PayServe Client and Project Portfolio (December 2026).
+  { name: "Aura Riverside", tags: ["Residential Buildings", "Utility Service Providers"], image: "/images/projects/aura-riverside.jpg" },
+  { name: "Qwako Suites", tags: ["Residential Buildings", "Utility Service Providers"], image: "/images/projects/qwako-suites.jpg" },
+  { name: "Ophelia Heights", tags: ["Residential Buildings"], image: "/images/projects/ophelia-heights.jpg" },
+  { name: "Takow Real Estate, Eastleigh", tags: ["Residential Buildings", "Utility Service Providers"], image: "/images/projects/takow-eastleigh.jpg" },
+  { name: "Juja B Heights", tags: ["Residential Buildings", "Utility Service Providers"], image: "/images/projects/juja-b-heights.jpg" },
+  { name: "Two Rivers Development", tags: ["Mixed-use Developments", "Utility Service Providers"], image: "/images/projects/two-rivers.jpg" },
+  { name: "North Offshore", tags: ["Residential Buildings", "Utility Service Providers"], image: "/images/projects/north-offshore.jpg" },
+  { name: "J & M Palms Residences", tags: ["Residential Buildings"], image: "/images/projects/jm-palms-residences.jpg" },
+  { name: "Swan Facilities Limited", tags: ["Developers and Managers"], image: "/images/projects/swan-facilities.jpg" },
+  { name: "Fairdeal Properties Kenya", tags: ["Developers and Managers"], image: "/images/projects/fairdeal-properties.jpg" },
+  { name: "Megna Homes", tags: ["Developers and Managers"], image: "/images/projects/megna-homes.jpg" },
 ];
 
 export const projectCategories = [
-  "Commercial Buildings", "Gated Communities", "Mixed-use Developments", "Residential Buildings", "Utility Service Providers",
+  "Commercial Buildings", "Gated Communities", "Mixed-use Developments", "Residential Buildings", "Utility Service Providers", "Developers and Managers",
 ];
 
 export const reminderSchedule = [
