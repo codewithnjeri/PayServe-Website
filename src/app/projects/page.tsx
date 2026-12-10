@@ -70,7 +70,7 @@ export default function ProjectsPage() {
       </Section>
 
       <Section id="directory" tone="surface">
-        <Heading eyebrow={`${clients.length} named clients and projects`} title="Find a client or project" intro="Each entry names the property or organisation and the PayServe services recorded for it." />
+        <Heading eyebrow={`${clients.length} named clients and projects`} title="Find a client or project" intro="Select a property or organisation to read its project story." />
         <div className="mt-10"><ClientDirectory /></div>
       </Section>
 

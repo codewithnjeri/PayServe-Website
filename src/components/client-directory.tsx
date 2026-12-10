@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Search } from "lucide-react";
 import { clientGroups, clients } from "@/content/clients";
 import { cx } from "./ui";
@@ -61,7 +62,7 @@ export function ClientDirectory() {
             {list.map((c) => (
               <tr key={c.name} className="border-t border-line align-top">
                 <td className="px-5 py-4">
-                  <span className="font-bold text-ink">{c.name}</span>
+                  <Link href={`/stories/${c.story}`} className="font-bold text-navy-800 underline decoration-navy-800/40 underline-offset-4 hover:decoration-current">{c.name}</Link>
                   {c.place && <span className="mt-0.5 block text-sm text-muted md:hidden">{c.place}</span>}
                 </td>
                 <td className="hidden px-5 py-4 text-body md:table-cell">{c.place ?? "–"}</td>

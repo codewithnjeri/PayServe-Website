@@ -1,5 +1,5 @@
 // Client stories: shown in the home page carousel and on /stories/[slug].
-// Only copy that PayServe has already published on the site. Photos live in public/images/projects.
+// New project profiles follow the PayServe Client and Project Portfolio (December 2026).
 
 export type Story = {
   slug: string;
@@ -10,15 +10,15 @@ export type Story = {
   isQuote?: boolean;
   /** Who said it, when the story is a client quote. */
   who?: string;
-  photo: string;
-  /** Photo width and height in pixels, so the story page can show it uncropped. */
-  photoSize: [number, number];
   /** Tailwind object-position class when the photo needs framing. */
   focus?: string;
-  /** Extra published detail, shown on the story page. */
+  /** Extra project detail, shown on the story page. */
   detail?: string;
   link?: { href: string; label: string };
-};
+} & (
+  | { photo: string; photoSize: [number, number] }
+  | { photo?: undefined; photoSize?: undefined }
+);
 
 export const stories: Story[] = [
   {
@@ -58,5 +58,291 @@ export const stories: Story[] = [
     quote: "Prepaid water and service charge for every home, plus QR visitor access at the gate.",
     photo: "/images/projects/mumwe-gardens.jpg",
     photoSize: [678, 452],
+  },
+  {
+    slug: "mwalimu-kisaju",
+    org: "Mwalimu Kisaju",
+    type: "Gated community, Kitengela",
+    quote: "At Mwalimu Kisaju, the water metering brief covers 1,600 smart meters across an estate of 840 units.",
+    detail: "Water is only one part of a household’s bill here. PayServe supplied the water billing system and the property management software the estate uses to bill service charges.",
+    photo: "/images/projects/mwalimu-kisaju.jpg",
+    photoSize: [641, 353],
+  },
+  {
+    slug: "aura-riverside",
+    org: "Aura Riverside",
+    type: "Duplexes, Riverside",
+    quote: "At Aura Riverside, the brief for the duplexes pairs 180 smart water meters with 180 smart electricity meters.",
+    detail: "The estate team also manages leases and service charges through PayServe. When a resident wants to book an amenity or welcome a visitor, the team can handle that request on the same platform.",
+    photo: "/images/projects/aura-riverside.jpg",
+    photoSize: [473, 382],
+  },
+  {
+    slug: "adams-apartments",
+    org: "Adams Apartments",
+    type: "Residential collections",
+    quote: "When a resident at Adams Apartments asks about a balance, the answer can involve three different charges.",
+    detail: "The management team uses PayServe for rent collection, utilities and service charges. It can explain how much of the balance is rent, how much is for utilities and what the resident owes for shared services.",
+  },
+  {
+    slug: "amani-beach-front-apartments",
+    org: "Amani Beach Front Apartments",
+    type: "Residential community, Nyali",
+    quote: "At Amani Beach Front Apartments in Mombasa, the water project covers the journey from a meter reading to a resident’s bill.",
+    detail: "The coastal community paired smart water meters with PayServe water billing so that measured consumption can form the basis of the charge.",
+    photo: "/images/projects/amani-beach-front-apartments.jpg",
+    photoSize: [1200, 800],
+  },
+  {
+    slug: "costana",
+    org: "Costana",
+    type: "Smart water metering",
+    quote: "Costana specified 59 smart meters for measuring water use.",
+  },
+  {
+    slug: "cyka-holdings-limited",
+    org: "Cyka Holdings Limited",
+    type: "Property management",
+    quote: "Cyka Holdings Limited engaged PayServe for the company’s property management work.",
+  },
+  {
+    slug: "dynavic-water-service-provider",
+    org: "Dynavic Water Service Provider",
+    type: "Smart water metering",
+    quote: "For Dynavic, metering is part of the work of supplying water. Its brief with PayServe calls for 100 smart water meters to measure consumption across its service points.",
+  },
+  {
+    slug: "enkaang-apartments",
+    org: "Enkaang Apartments",
+    type: "Apartments, Ngong Road",
+    quote: "Water metering at Enkaang, also listed as Enkang, began with a recorded installation of 60 meters.",
+    detail: "The later brief covers 300 smart water meters at the Ngong Road property. It also covers the team’s work managing visitors and billing service charges.",
+    photo: "/images/projects/enkaang-apartments.jpg",
+    photoSize: [1200, 800],
+  },
+  {
+    slug: "escada-apartments",
+    org: "Escada Apartments",
+    type: "Apartments, Westlands",
+    quote: "Escada’s management team looks after a Westlands property with 160 homes. PayServe supplied the software for that residential operation.",
+    detail: "Nearby Volaire Apartments also chose PayServe for property management. Together, the two Westlands projects account for 354 homes.",
+    photo: "/images/projects/escada-apartments.jpg",
+    photoSize: [600, 400],
+  },
+  {
+    slug: "fairdeal-properties-kenya",
+    org: "Fairdeal Properties Kenya",
+    type: "Developer services",
+    quote: "PayServe provides property management for Fairdeal Properties Kenya as part of the developer’s work overseeing its properties.",
+    photo: "/images/projects/fairdeal-properties.jpg",
+    photoSize: [1013, 380],
+  },
+  {
+    slug: "huduma-realters",
+    org: "Huduma Realters",
+    type: "Property management",
+    quote: "Huduma Realters uses PayServe for property management. It is one of the six organisations featured in the portfolio for their work as property operators.",
+  },
+  {
+    slug: "jm-palms-residences",
+    org: "J & M Palms Residences",
+    type: "Apartments, Westlands",
+    quote: "At J & M Palms Residences, PayServe’s role starts with measuring water use. The Westlands development chose smart water metering for its residential project.",
+    photo: "/images/projects/jm-palms-residences.jpg",
+    photoSize: [847, 543],
+  },
+  {
+    slug: "jj-towers",
+    org: "JJ Towers",
+    type: "Water billing, Parklands",
+    quote: "At JJ Towers in Parklands, 84 installed smart water meters provide readings for water billing.",
+    detail: "The project couples the meters with a billing system, covering both the measurement of consumption and the charge that follows.",
+    photo: "/images/projects/jj-tower.jpg",
+    photoSize: [678, 436],
+  },
+  {
+    slug: "juja-b-heights",
+    org: "Juja B Heights",
+    type: "Water billing, Eastleigh",
+    quote: "At Juja B Heights in Eastleigh, the water brief covers 150 smart meters and the system used to bill for that water.",
+    detail: "The project gives the billing team a way to base charges on the consumption recorded at each meter.",
+    photo: "/images/projects/juja-b-heights.jpg",
+    photoSize: [564, 243],
+  },
+  {
+    slug: "kitengela-plains",
+    org: "Kitengela Plains",
+    type: "Gated community, Kitengela",
+    quote: "Kitengela Plains chose a water billing system sized for 48 smart meters.",
+    detail: "The same service looks different elsewhere in Kitengela. Mwalimu Kisaju’s brief spans 1,600 smart water meters, while the Plains project brings metering and billing to a much smaller estate.",
+    photo: "/images/projects/kitengela-plains.jpg",
+    photoSize: [680, 451],
+  },
+  {
+    slug: "knights-bridge",
+    org: "Knights Bridge",
+    type: "Residential development, Ruiru",
+    quote: "At Knights Bridge in Ruiru, the question behind a water bill is how much water was used. The residential development chose smart meters and PayServe water billing to connect the reading to the charge.",
+    photo: "/images/projects/knights-bridge-apartments.jpg",
+    photoSize: [1200, 800],
+  },
+  {
+    slug: "la-vert-residences",
+    org: "La Vert Residences",
+    type: "Residential collections",
+    quote: "A water reading, a rent payment and a visitor arriving at the gate all fall within the PayServe brief at La Vert Residences.",
+    detail: "The estate team handles rent and service charges alongside smart water metering. It also uses visitor management and bookings to look after the people and shared spaces on the property.",
+  },
+  {
+    slug: "lavington-five-roads-association",
+    org: "Lavington Five Roads Association (LFRA)",
+    type: "Gated community, Lavington",
+    quote: "At Lavington Five Roads, a visitor check can start with the household expecting the guest. PayServe supplied visitor and access-control software for a community of more than 300 residential units.",
+    detail: "Residents have visitor and QR-code tools in their app. They can also access family and vehicle records, staff records and activity logs, giving residents and the gate team a common starting point when someone arrives.",
+  },
+  {
+    slug: "megna-homes",
+    org: "Megna Homes",
+    type: "Developer services",
+    quote: "Megna Homes is a developer with a brief that extends to managing properties. It chose PayServe for that part of its work.",
+    photo: "/images/projects/megna-homes.jpg",
+    photoSize: [700, 263],
+  },
+  {
+    slug: "mirah-heights",
+    org: "Mirah Heights",
+    type: "Smart water metering",
+    quote: "Mirah Heights has a 40-meter smart water brief. It shares that scale with Western Valley, which has a separate 40-meter project in the PayServe portfolio.",
+  },
+  {
+    slug: "naurus-towers",
+    org: "Naurus Towers",
+    type: "Residential towers, Nyali",
+    quote: "An earlier project at Naurus Towers in Mombasa recorded 180 smart meters installed. Today the brief extends from utility metering to the day-to-day work of running the property.",
+    detail: "The current brief covers both water and electricity metering. The team can also manage bookings, visitors, service charges and leases for the property through PayServe.",
+    photo: "/images/projects/nauras-towers.jpg",
+    photoSize: [800, 398],
+  },
+  {
+    slug: "north-offshore",
+    org: "North Offshore",
+    type: "Utility billing, Ruiru",
+    quote: "At North Offshore in Toll, Ruiru, the team needs to account for electricity as well as water. Its PayServe project brings readings from both kinds of smart meter into utility billing.",
+    photo: "/images/projects/north-offshore.jpg",
+    photoSize: [605, 227],
+  },
+  {
+    slug: "ophelia-heights",
+    org: "Ophelia Heights",
+    type: "Residential collections",
+    quote: "At Ophelia Heights, the work of running the property follows a resident from the gate to the billing office.",
+    detail: "When someone arrives, the estate team has tools for visitor management and amenity bookings. For the same property, PayServe covers smart water metering, rent and service charges.",
+    photo: "/images/projects/ophelia-heights.jpg",
+    photoSize: [794, 486],
+  },
+  {
+    slug: "qwako-suites",
+    org: "Qwako Suites",
+    type: "Residential property, Kitisuru",
+    quote: "At Qwako Suites, a meter reading needs to reach the right tenancy. That applies to both water and electricity at the Kitisuru property.",
+    detail: "PayServe’s scope pairs the two metered utilities with leases and service charges. The finance team can connect a utility charge to the tenancy responsible for it.",
+    photo: "/images/projects/qwako-suites.jpg",
+    photoSize: [644, 522],
+  },
+  {
+    slug: "shilloh-apartments",
+    org: "Shilloh Apartments",
+    type: "Apartments, Eastleigh",
+    quote: "Shilloh Apartments chose smart water meters for its Eastleigh property. The project focuses on measuring how much water passes through each metered point.",
+  },
+  {
+    slug: "summerfield-investments",
+    org: "Summerfield Investments",
+    type: "Smart water metering",
+    quote: "Summerfield Investments specified 60 smart water meters for its project with PayServe.",
+  },
+  {
+    slug: "swan-facilities-limited",
+    org: "Swan Facilities Limited",
+    type: "Property management",
+    quote: "For Swan Facilities, managing a property includes keeping track of its assets and parking as well as its accounts.",
+    detail: "Alongside property management, Swan’s PayServe tools include asset and parking modules and statements of account. The brief spans the physical resources under the team’s care and the balances it reports.",
+    photo: "/images/projects/swan-facilities.jpg",
+    photoSize: [1013, 381],
+  },
+  {
+    slug: "takow-amna",
+    org: "Takow · Amna",
+    type: "Apartments, Eastleigh",
+    quote: "Amna accounts for 72 of the 385 smart water meters in Takow’s Eastleigh portfolio. Its brief pairs the meters with a water billing system for the development.",
+  },
+  {
+    slug: "takow-gumas",
+    org: "Takow · Gumas",
+    type: "Apartments, Eastleigh",
+    quote: "With 110 smart water meters in its brief, Gumas has the largest meter allocation of Takow’s five Eastleigh developments.",
+    detail: "Each of the five projects pairs smart metering with water billing. Gumas alone accounts for more than a quarter of the 385 meters across the portfolio.",
+  },
+  {
+    slug: "takow-jeizan",
+    org: "Takow · Jeizan",
+    type: "Apartments, Eastleigh",
+    quote: "Jeizan has the smallest water meter schedule among Takow’s five Eastleigh projects. Its brief covers 60 smart meters and a system to bill for the water they measure.",
+  },
+  {
+    slug: "takow-manzil",
+    org: "Takow · Manzil",
+    type: "Apartments, Eastleigh",
+    quote: "Takow’s Manzil project pairs 73 smart water meters with water billing. The other projects in the Eastleigh portfolio have their own meter schedules, adding up to 385 across the five developments.",
+  },
+  {
+    slug: "takow-mina-tower",
+    org: "Takow · Mina Tower",
+    type: "Apartments, Eastleigh",
+    quote: "Mina Tower’s water billing brief covers 70 smart meters. The tower is one of the five developments that make up Takow’s 385-meter Eastleigh portfolio.",
+  },
+  {
+    slug: "top-hill",
+    org: "Top Hill",
+    type: "Smart water metering",
+    quote: "Top Hill’s brief calls for 180 smart water meters. It is the largest of the six water meter schedules featured together in PayServe’s portfolio.",
+  },
+  {
+    slug: "two-rivers-development",
+    org: "Two Rivers Development",
+    type: "Smart metering, Nairobi",
+    quote: "PayServe’s project record for Two Rivers Development in Nairobi counts 300 installed smart meters.",
+    photo: "/images/projects/two-rivers.jpg",
+    photoSize: [960, 361],
+  },
+  {
+    slug: "vivianna-investments",
+    org: "Vivianna Investments",
+    type: "Property management",
+    quote: "Vivianna Investments chose PayServe for the property management side of its investment business.",
+  },
+  {
+    slug: "volaire-apartments",
+    org: "Volaire Apartments",
+    type: "Apartments, Westlands",
+    quote: "Volaire Apartments has 194 homes to oversee in Westlands. PayServe supplied the property management platform for the development.",
+    detail: "Volaire is the larger of two Westlands apartment properties featured together in the portfolio. Escada’s 160 homes bring their combined total to 354.",
+    photo: "/images/projects/volaire.jpg",
+    photoSize: [425, 425],
+  },
+  {
+    slug: "western-valley",
+    org: "Western Valley",
+    type: "Smart water metering",
+    quote: "Western Valley specified 40 smart water meters. Its project is one of the smaller water metering briefs in the portfolio, alongside the 40 meters specified for Mirah Heights.",
+  },
+  {
+    slug: "yaya-centre",
+    org: "Yaya Centre",
+    type: "Shopping centre, Kilimani",
+    quote: "A shopper returning to Yaya Centre is part of the reason the Kilimani mall chose customer and loyalty management software.",
+    detail: "PayServe also supplied property management software for Yaya. The engagement covers both the mall’s relationship with its shoppers and the team’s work running the centre.",
+    photo: "/images/projects/yaya-center.jpg",
+    photoSize: [333, 250],
   },
 ];

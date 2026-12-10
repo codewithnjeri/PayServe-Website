@@ -131,6 +131,13 @@ export function ProjectsCarousel({ filter = "All" }: { filter?: string }) {
           <h3 className="mt-4 text-lg font-bold">{p.name}</h3>
           <p className="mt-1 text-sm text-muted">{p.tags.join(" · ")}</p>
           {p.story && <Link href={`/stories/${p.story}`} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-navy-800">Read the story <ArrowRight className="size-4" /></Link>}
+          {p.storyLinks && (
+            <ul aria-label="Takow project stories" className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-navy-800">
+              {p.storyLinks.map(({ slug, label }) => (
+                <li key={slug}><Link href={`/stories/${slug}`} className="underline underline-offset-4">{label}</Link></li>
+              ))}
+            </ul>
+          )}
         </article>
       ))}
     </Carousel>

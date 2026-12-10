@@ -1,18 +1,19 @@
 "use client";
 
 import Image from "next/image";
+import invoicingHero from "../../public/images/hero/invoicing.webp";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { cx } from "./ui";
 
 // Home hero slideshow: one slide per product line. Copy comes from the product pages on this site.
-const slides: { key: string; tab: string; title: [string, string]; text: string; href: string; cta: string }[] = [
+const slides: { key: string; tab: string; title: [string, string]; text: string | [string, string]; href: string; cta: string }[] = [
   {
     key: "invoicing",
     tab: "Invoicing",
     title: ["Invoicing that gets you", "paid on time."],
-    text: "PayServe sends your invoices on time, reminds customers automatically, and collects and matches every payment through M-Pesa or your bank.",
+    text: ["Send invoices and reminders.", "Match incoming payments."],
     href: "/invoicing",
     cta: "Explore invoicing",
   },
@@ -20,7 +21,7 @@ const slides: { key: string; tab: string; title: [string, string]; text: string;
     key: "levy-lease",
     tab: "Levy & Lease",
     title: ["Rent, levies and leases,", "billed and collected."],
-    text: "Bill rent, service charge and levies from each tenant's start date, remind tenants automatically, match every M-Pesa and bank payment to the right unit, and never miss a lease renewal.",
+    text: ["Track lease renewals.", "Match payments to each unit."],
     href: "/real-estate/rent-collection",
     cta: "Explore levy and lease billing",
   },
@@ -28,7 +29,7 @@ const slides: { key: string; tab: string; title: [string, string]; text: string;
     key: "security",
     tab: "Security",
     title: ["Secure every gate.", "Log every visit."],
-    text: "Residents pre-register guests from their phone, guests enter with a QR code or one-time PIN, passes expire after the visit, and every entry is logged.",
+    text: ["Residents send guest passes.", "Guests enter by QR code or PIN."],
     href: "/access-control",
     cta: "Explore access control",
   },
@@ -97,7 +98,9 @@ export function HeroSlider() {
           <span className="block whitespace-nowrap">{s.title[0]}</span>{" "}
           <em className="block whitespace-nowrap font-serif italic text-accent-600">{s.title[1]}</em>
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-body">{s.text}</p>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-body">
+          {typeof s.text === "string" ? s.text : <>{s.text[0]}<br />{s.text[1]}</>}
+        </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link href="/book-demo" className="inline-flex min-h-14 items-center justify-center rounded-full bg-accent px-8 text-base font-semibold text-navy-950 transition-colors hover:bg-accent-600">Book a Demo</Link>
           <Link href={s.href} className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-full border-2 border-navy-900 px-7 text-base font-semibold text-navy-900 transition-colors hover:bg-navy-900 hover:text-white">
@@ -106,17 +109,19 @@ export function HeroSlider() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="hero-photo-fade relative mt-8 aspect-[4/5] w-full max-w-md overflow-hidden rounded-2xl lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-1/2 lg:max-w-none lg:rounded-none">
+      <div aria-hidden="true" className="hero-photo-fade relative mt-8 aspect-[4/5] w-full max-w-md overflow-hidden rounded-2xl [container-type:size] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-1/2 lg:max-w-none lg:rounded-none">
         {slides.map((slide, index) => (
           <Image
             key={slide.key}
-            src={`/images/hero/${slide.key}.webp`}
+            src={slide.key === "invoicing" ? invoicingHero : `/images/hero/${slide.key}.webp`}
             alt=""
             fill
             sizes="(min-width: 1024px) 50vw, (min-width: 512px) 448px, 100vw"
             loading={index === 0 ? "eager" : "lazy"}
             className={cx(
-              "object-cover object-[center_15%] motion-safe:transition-opacity motion-safe:duration-300",
+              "object-cover motion-safe:transition-opacity motion-safe:duration-300",
+              // Keep the whole façade in tall slots and the crew's feet in wide slots.
+              slide.key === "invoicing" ? "m-auto max-h-[100cqw] max-w-[125cqh] object-center" : "object-[center_15%]",
               index === i ? "opacity-100" : "opacity-0",
             )}
           />

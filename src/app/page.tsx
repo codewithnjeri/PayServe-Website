@@ -214,10 +214,11 @@ export default function Home() {
       <Section id="stories">
         <Heading eyebrow="Client stories" title="The engine that bills 5,878 units runs invoicing for any business." />
         <Carousel label="Client stories" className="mt-4">
-          {stories.map((s, i) => (
+          {stories.slice(0, 6).map((s, i) => (
             <StoryCard key={s.slug} story={s} large={i === 0} className="w-[88%] shrink-0 snap-start sm:w-[60%] lg:w-[46%]" />
           ))}
         </Carousel>
+        <TextLink href="/projects#directory" className="mt-6">Browse all {stories.length} client stories</TextLink>
       </Section>
 
       {/* 04 · The problem */}
