@@ -20,7 +20,7 @@ type Menu = {
 const menus: { key: string; label: string; menu: Menu; match: string[]; width: string; compact?: boolean }[] = [
   { key: "products", label: "Products", menu: productsMenu, match: ["/invoicing"], width: "lg:w-[860px]" },
   { key: "realestate", label: "Real Estate", menu: realEstateMenu, match: ["/real-estate", "/smart-meters", "/access-control"], width: "lg:w-[1040px]" },
-  { key: "resources", label: "Resources", menu: resourcesMenu, match: ["/blog", "/support-resources"], width: "lg:w-[720px]" },
+  { key: "resources", label: "Resources", menu: resourcesMenu, match: ["/blog", "/media-coverage", "/support-resources"], width: "lg:w-[720px]" },
   { key: "contact", label: "Contact", menu: contactMenu, match: [], width: "lg:w-80", compact: true },
 ];
 

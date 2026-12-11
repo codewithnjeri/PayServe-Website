@@ -109,7 +109,7 @@ export function HeroSlider() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="hero-photo-fade relative mt-8 aspect-[4/5] w-full max-w-md overflow-hidden rounded-2xl [container-type:size] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-1/2 lg:max-w-none lg:rounded-none">
+      <div aria-hidden="true" className="hero-photo-fade relative mt-8 hidden aspect-[4/5] w-full max-w-md overflow-hidden rounded-2xl lg:absolute lg:block lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-1/2 lg:max-w-none lg:rounded-none">
         {slides.map((slide, index) => (
           <Image
             key={slide.key}
@@ -120,8 +120,7 @@ export function HeroSlider() {
             loading={index === 0 ? "eager" : "lazy"}
             className={cx(
               "object-cover motion-safe:transition-opacity motion-safe:duration-300",
-              // Keep the whole façade in tall slots and the crew's feet in wide slots.
-              slide.key === "invoicing" ? "m-auto max-h-[100cqw] max-w-[125cqh] object-center" : "object-[center_15%]",
+              slide.key === "invoicing" ? "object-[center_69%]" : "object-[center_15%]",
               index === i ? "opacity-100" : "opacity-0",
             )}
           />

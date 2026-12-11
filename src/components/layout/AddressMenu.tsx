@@ -38,8 +38,8 @@ function AppIcon({ src }: { src: string }) {
 // Bolt has no public link that pre-fills a destination, so we copy the address and open Bolt.
 const boltUrl = "https://bolt.eu/en-ke/";
 
-// onDark: white text for navy backgrounds such as the footer.
-export function AddressMenu({ className, onDark }: { className?: string; onDark?: boolean }) {
+// onDark: white text for navy backgrounds such as the footer. below: open the menu downwards (the footer opens it upwards).
+export function AddressMenu({ className, onDark, below }: { className?: string; onDark?: boolean; below?: boolean }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -75,7 +75,7 @@ export function AddressMenu({ className, onDark }: { className?: string; onDark?
         <span className={cx("underline decoration-dotted underline-offset-4", onDark ? "decoration-white/40" : "decoration-line")}>{address}</span>
       </button>
       {open && (
-        <div className="absolute bottom-full left-0 z-30 mb-2 w-72 rounded-2xl border border-line bg-white p-2 text-ink shadow-lift">
+        <div className={cx("absolute left-0 z-30 w-72", below ? "top-full mt-2" : "bottom-full mb-2", "rounded-2xl border border-line bg-white p-2 text-ink shadow-lift")}>
           <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">Get directions</p>
           <a
             href={mapsUrl}

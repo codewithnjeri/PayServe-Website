@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { Button, Heading, Section } from "@/components/ui";
 import { CtaBand, FeatureCard, PageHero } from "@/components/sections";
 import { site } from "@/lib/site";
+import { MailAppIcon, PhoneAppIcon, WhatsAppIcon } from "@/components/app-icons";
+import { AddressMenu } from "@/components/layout/AddressMenu";
 
 export const metadata: Metadata = {
   title: "About PayServe",
@@ -43,9 +44,10 @@ export default function AboutPage() {
       <Section tone="surface">
         <Heading eyebrow="Find us" title="Talk to the team" />
         <ul className="mt-8 space-y-4 text-body">
-          <li className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-accent" /><span>{site.address.join(", ")}</span></li>
-          <li><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex gap-3 hover:text-navy-800"><Phone className="size-5 text-accent" />{site.phone}</a></li>
-          <li><a href={site.whatsapp} className="flex gap-3 hover:text-navy-800"><MessageCircle className="size-5 text-accent" />WhatsApp us</a></li>
+          <li><AddressMenu below /></li>
+          <li><a href={`tel:${site.phone.replace(/\s/g, "")}`} aria-label={`Call PayServe on ${site.phone}`} className="flex items-center gap-3 hover:text-navy-800"><PhoneAppIcon />{site.phone}</a></li>
+          <li><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat with PayServe on WhatsApp" className="flex items-center gap-3 hover:text-navy-800"><WhatsAppIcon />WhatsApp us</a></li>
+          <li><a href={`mailto:${site.salesEmail}`} aria-label={`Email PayServe sales at ${site.salesEmail}`} className="flex items-center gap-3 hover:text-navy-800"><MailAppIcon />{site.salesEmail}</a></li>
         </ul>
       </Section>
 

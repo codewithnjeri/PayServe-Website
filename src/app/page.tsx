@@ -14,6 +14,7 @@ import {
 import { Carousel } from "@/components/interactive";
 import { faqs, insightBullets, ontimeBullets, site } from "@/lib/site";
 import { posts } from "@/content/posts";
+import { newsArticles } from "@/content/media-coverage";
 import { clients as clientDirectory } from "@/content/clients";
 
 const realEstateSolutions = [
@@ -85,39 +86,45 @@ export default function Home() {
       {/* 01 · Hero */}
       <section className="relative overflow-hidden border-b border-line bg-white">
         <div className="relative">
-          <Container className="pb-20 pt-14 lg:pb-24 lg:pt-16">
+          <Container className="pb-20 pt-10 lg:pb-20 lg:pt-12">
             <div className="max-w-2xl lg:w-1/2 lg:max-w-[38rem]">
               <HeroSlider />
-
-              <p className="mt-10 text-xs font-bold uppercase tracking-[0.16em] text-muted">What do you need?</p>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                {[
-                  { tag: "For property", title: "PayServe for Real Estate", text: "Rent, service charge, smart meters and access control.", href: "/real-estate", cta: "Explore Real Estate" },
-                  { tag: "Business", title: "PayServe OnTime", text: "Invoices out on time, automatic reminders, payments matched.", href: "/invoicing", cta: "Explore PayServe OnTime" },
-                ].map((c) => (
-                  <Link key={c.title} href={c.href} className="group rounded-2xl border border-line bg-white p-5 shadow-card transition-colors hover:border-accent">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-label">{c.tag}</span>
-                    <span className="mt-1.5 block font-display text-lg font-bold text-ink">{c.title}</span>
-                    <span className="mt-1 block text-sm text-body">{c.text}</span>
-                    <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-navy-800">{c.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
-                  </Link>
-                ))}
-              </div>
-              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-                <li className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent-600" /> Live in 14 days</li>
-                <li className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent-600" /> We import your customers for you</li>
-                {/* TODO: add a "Watch a 2-minute tour" link here once the tour video exists. */}
-              </ul>
             </div>
           </Container>
         </div>
 
+        {/* Trust strip sits inside the first screen, so visitors see the logos without scrolling. */}
         <div className="relative border-t border-line bg-white">
-          <Container className="py-8">
+          <Container className="pb-5 pt-9">
             <p className="text-center font-display text-lg font-bold text-ink">Trusted by leading African companies</p>
-            <div className="mt-6"><BankMarquee large /></div>
+            <div className="mt-4"><BankMarquee large /></div>
           </Container>
         </div>
+      </section>
+
+      {/* What do you need? */}
+      <section className="bg-white">
+        <Container className="py-12">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">What do you need?</p>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            {[
+              { tag: "For property", title: "PayServe for Real Estate", text: "Rent, service charge, smart meters and access control.", href: "/real-estate", cta: "Explore Real Estate" },
+              { tag: "Business", title: "PayServe OnTime", text: "Invoices out on time, automatic reminders, payments matched.", href: "/invoicing", cta: "Explore PayServe OnTime" },
+            ].map((c) => (
+              <Link key={c.title} href={c.href} className="group rounded-2xl border border-line bg-white p-5 shadow-card transition-colors hover:border-accent">
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-label">{c.tag}</span>
+                <span className="mt-1.5 block font-display text-lg font-bold text-ink">{c.title}</span>
+                <span className="mt-1 block text-sm text-body">{c.text}</span>
+                <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-navy-800">{c.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
+              </Link>
+            ))}
+          </div>
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+            <li className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent-600" /> Live in 14 days</li>
+            <li className="flex items-center gap-1.5"><CheckCircle2 className="size-4 text-accent-600" /> We import your customers for you</li>
+            {/* TODO: add a "Watch a 2-minute tour" link here once the tour video exists. */}
+          </ul>
+        </Container>
       </section>
 
       {/* 02 · Real estate solutions: RealPage-style pillar cards */}
@@ -336,6 +343,25 @@ export default function Home() {
           ))}
         </div>
       </Section>
+
+      <section className="border-t border-line bg-white py-12">
+        <Container>
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h2 className="text-3xl text-ink">PayServe in the news</h2>
+            <TextLink href="/media-coverage">View all coverage</TextLink>
+          </div>
+          <ul className="mt-6 grid gap-6 sm:grid-cols-2">
+            {newsArticles.slice(0, 2).map(({ publisher, title, href }) => (
+              <li key={href} className="border-t border-line pt-4">
+                <p className="text-sm font-bold text-label">{publisher}</p>
+                <h3 className="mt-2 text-xl leading-snug text-navy-900">
+                  <a href={href} className="hover:underline">{title}</a>
+                </h3>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
       {/* 11 · Blog */}
       <BlogStrip title="Guides for getting paid on time" posts={[posts.paid, posts.meters, posts.water]} />

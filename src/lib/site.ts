@@ -8,6 +8,7 @@ export const site = {
   whatsapp: "https://wa.me/254733902550",
   urgentLine: "+254 7XX XXX XXX", // TODO: confirm urgent support line
   email: "info@payserve.co.ke",
+  salesEmail: "sales@payserve.co.ke",
   address: ["6th Floor, Northern Tower", "Kenrail Towers, Ring Road", "Westlands, Nairobi"],
   social: {
     linkedin: "https://www.linkedin.com/company/payserve/",
@@ -131,6 +132,7 @@ export const resourcesMenu = {
       links: [
         { label: "Blog", href: "/blog" },
         { label: "Case Studies", href: "/#stories" },
+        { label: "Media Coverage", href: "/media-coverage" },
         { label: "Clients and Projects", href: "/projects" },
       ],
     },
@@ -208,6 +210,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Blog", href: "/blog" },
       { label: "Case Studies", href: "/#stories" },
+      { label: "Media Coverage", href: "/media-coverage" },
       { label: "FAQs", href: "/#faq" },
       { label: "Support Tickets", href: "/support-resources/tickets" },
       { label: "Raise a ticket", href: "/support-resources/tickets/new" },

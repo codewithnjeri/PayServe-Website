@@ -85,13 +85,14 @@ h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; letter-spacin
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .no-scrollbar { scrollbar-width: none; }
 
-/* Blend the slide portrait into the navy background on desktop. */
+/* Blend the left edge of the hero photo into the copy column. */
 @media (min-width: 64rem) {
   .hero-photo-fade {
     --fade: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.06) 4%, rgb(0 0 0 / 0.22) 8%, rgb(0 0 0 / 0.48) 12%, rgb(0 0 0 / 0.74) 16%, rgb(0 0 0 / 0.92) 20%, #000 23%);
     -webkit-mask-image: var(--fade);
     mask-image: var(--fade);
   }
+
 }
 
 /* Home hero slideshow: the active tab's line fills while the slide is showing. */

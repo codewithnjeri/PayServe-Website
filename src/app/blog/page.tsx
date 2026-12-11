@@ -6,7 +6,7 @@ import { BlogGrid } from "./BlogGrid";
 
 export const metadata: Metadata = {
   title: "Blog: guides to invoicing, getting paid and running property",
-  description: "Practical guides to invoicing, getting paid and running property in East Africa.",
+  description: "Explore PayServe’s guides to invoicing and property management in East Africa, plus news articles and company profiles from other publications.",
 };
 
 export default function BlogPage() {
@@ -19,7 +19,7 @@ export default function BlogPage() {
             Practical guides to invoicing, getting paid and running property in East Africa.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-body">
-            Written by the PayServe team, reviewed by the people who run billing for {site.unitsBilled} units, with every figure linked to its source.
+            Our team shares lessons from billing {site.unitsBilled} units. You can also read what other publications have written about PayServe.
           </p>
         </Container>
       </section>
