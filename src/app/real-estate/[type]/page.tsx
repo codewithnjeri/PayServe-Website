@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/real-estate/[type
   const { type } = await params;
   const t = propertyTypes.find((x) => x.slug === type);
   if (!t) return {};
-  return { title: `${t.title} · Real Estate`, description: t.intro };
+  return { title: `${t.title}: property management software in Kenya`, description: t.intro };
 }
 
 export default async function PropertyTypePage({ params }: PageProps<"/real-estate/[type]">) {

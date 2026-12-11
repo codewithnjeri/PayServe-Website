@@ -7,11 +7,12 @@ import { offer } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    default: "PayServe: invoicing that gets you paid on time",
+    // Matches the old site's title, which Google already ranks for.
+    default: "Property Management Software & Smart Metering Kenya | PayServe",
     template: "%s · PayServe",
   },
   description:
-    "PayServe sends your invoices on time, reminds customers automatically, and collects and matches every payment through M-Pesa or your bank. Smart meters and access control for property.",
+    "PayServe is property management software for Kenya: rent and service charge billing, smart water and power metering, M-Pesa and bank collections, and visitor access control. Plus invoicing that gets any business paid on time.",
   metadataBase: new URL("https://payserve.co.ke"),
 };
 

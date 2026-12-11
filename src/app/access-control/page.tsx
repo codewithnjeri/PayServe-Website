@@ -7,7 +7,7 @@ import { ImageSlot, QrPass } from "@/components/visuals";
 import { CtaBand, PageHero } from "@/components/sections";
 
 export const metadata: Metadata = {
-  title: "Access Control: secure gate access for properties",
+  title: "Visitor and Access Control for Kenyan properties",
   description: "Residents invite guests from their phone, guards verify them in seconds, and every entry is logged.",
 };
 

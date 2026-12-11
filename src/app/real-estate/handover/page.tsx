@@ -13,7 +13,7 @@ export default function HandoverPage() {
       crumb={<><Link href="/real-estate" className="hover:underline">Real Estate</Link> / Handover Management</>}
       title={<>Hand over units <em className="font-serif italic text-accent-600">without billing gaps.</em></>}
       intro="Track the handover of every unit, and start service charge, levies and meters from each owner's own handover date, with deposits and prepayments handled from day one."
-      visual={<ProductPhoto src="/images/solutions/handover.jpg" alt="Keys being handed over for a new unit" />}
+      visual={<ProductPhoto src="/images/solutions/who-it-is-for.jpg" alt="Keys and a signed agreement beside a model house, with new apartment blocks behind" />}
       stepsTitle="From sale to keys to first bill"
       features={[
         { title: "Every unit's status", text: "See which units are sold, ready, inspected and handed over, across the whole development." },

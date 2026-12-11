@@ -27,7 +27,9 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
   const a = articles.find((x) => x.slug === slug);
   if (!a) notFound();
   const cover = Object.values(posts).find((p) => p.slug === slug)?.cover;
-  const related = Object.values(posts).filter((p) => p.slug !== slug);
+  // Up to four other posts, same category first.
+  const others = Object.values(posts).filter((p) => p.slug !== slug);
+  const related = [...others.filter((p) => p.category === a.category), ...others.filter((p) => p.category !== a.category)].slice(0, 4);
   const url = `https://payserve.co.ke/blog/${a.slug}/`;
 
   return (
@@ -77,6 +79,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
             </div>
           </div>
 
+          {a.faqs.length > 0 && <>
           <h2 className="mt-14 text-2xl font-extrabold">Frequently asked questions</h2>
           <div className="mt-5 divide-y divide-line rounded-2xl border border-line">
             {a.faqs.map((f, i) => (
@@ -88,12 +91,17 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
               </details>
             ))}
           </div>
+          </>}
 
-          <div className="mt-12 border-t border-line pt-6 text-sm text-body">
-            <p className="font-bold text-ink">Sources</p>
-            <ol className="mt-2 list-decimal space-y-1 pl-5">{a.sources.map((s) => <li key={s}>{s}</li>)}</ol>
-            {a.disclaimer && <p className="mt-5 text-muted">{a.disclaimer}</p>}
-          </div>
+          {(a.sources.length > 0 || a.disclaimer) && (
+            <div className="mt-12 border-t border-line pt-6 text-sm text-body">
+              {a.sources.length > 0 && <>
+                <p className="font-bold text-ink">Sources</p>
+                <ol className="mt-2 list-decimal space-y-1 pl-5">{a.sources.map((s) => <li key={s}>{s}</li>)}</ol>
+              </>}
+              {a.disclaimer && <p className="mt-5 text-muted">{a.disclaimer}</p>}
+            </div>
+          )}
         </article>
 
         <aside className="hidden lg:block">

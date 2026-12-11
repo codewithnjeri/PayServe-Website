@@ -7,7 +7,7 @@ import { BlogStrip, CtaBand, PageHero } from "@/components/sections";
 import { posts } from "@/content/posts";
 
 export const metadata: Metadata = {
-  title: "Smart water and power meters",
+  title: "Smart Metering Kenya: prepaid smart water and power meters",
   description: "Water and power read remotely, billed automatically and paid by M-Pesa. Plus smart access control that keeps your gate secure.",
 };
 

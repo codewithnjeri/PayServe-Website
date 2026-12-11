@@ -199,6 +199,10 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     title: "Built for",
     links: [
       { label: "Real Estate", href: "/real-estate" },
+      { label: "Developers", href: "/for/developers" },
+      { label: "Property Managers", href: "/for/property-managers" },
+      { label: "Homeowners", href: "/for/homeowners" },
+      { label: "Tenants", href: "/for/tenants" },
       { label: "Distribution and Wholesale", href: "/invoicing/industries#distribution" },
       { label: "Logistics and Freight", href: "/invoicing/industries#logistics" },
       { label: "Security Services", href: "/invoicing/industries#security" },

@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
-import { articles } from "@/content/articles";
+import { articles } from "@/content/posts";
 import { stories } from "@/content/stories";
 import { propertyTypes } from "@/content/property-types";
+import { roles } from "@/content/roles";
 
 const base = "https://payserve.co.ke";
 
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const urls = [
     ...pages,
     ...propertyTypes.map((t) => `/real-estate/${t.slug}`),
+    ...roles.map((r) => `/for/${r.slug}`),
     ...articles.map((a) => `/blog/${a.slug}`),
     ...stories.map((s) => `/stories/${s.slug}`),
   ];

@@ -102,7 +102,8 @@ export function PostCardView({ post, size = "md" }: { post: PostCard; size?: "md
       </div>
     </>
   );
-  const cls = "group flex flex-col overflow-hidden rounded-2xl bg-navy-900 shadow-card transition-all";
+  // text-white here: headings inherit their colour (globals.css), so the title needs a white parent.
+  const cls = "group flex flex-col overflow-hidden rounded-2xl bg-navy-900 text-white shadow-card transition-all";
   if (post.planned || !post.slug) return <div className={cls}>{inner}</div>; // "Coming soon" in the meta line marks it
   return <Link href={`/blog/${post.slug}`} className={cx(cls, "hover:-translate-y-1 hover:shadow-lift")}>{inner}</Link>;
 }

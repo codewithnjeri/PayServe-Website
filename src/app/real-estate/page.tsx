@@ -15,8 +15,8 @@ import { faqs, site } from "@/lib/site";
 import { posts } from "@/content/posts";
 
 export const metadata: Metadata = {
-  title: "PayServe for Real Estate",
-  description: "Rent and service charge billing, smart water and power meters, gate access control and property operations on one platform.",
+  title: "Property Management Software Kenya: rent, service charge, meters and gate",
+  description: "Property management software for Kenyan developers, managers and estates: rent and service charge billing, smart water and power meters, gate access control and property operations on one platform.",
 };
 
 const compare: [string, string, string][] = [
@@ -31,10 +31,10 @@ const compare: [string, string, string][] = [
 ];
 
 const audiences = [
-  { icon: Building2, who: "Developers", title: "Hand over units without billing gaps", text: "Billing starts from each owner's own handover date, with deposits and prepayments handled from day one." },
-  { icon: Users, who: "Property managers", title: "Run every property from one screen", text: "Bill, collect, reconcile and report across your whole portfolio, without spreadsheets." },
-  { icon: Home, who: "Homeowners and landlords", title: "See what your property earns", text: "Track rent, service charge and arrears in real time from the owner portal." },
-  { icon: UserRound, who: "Residents and tenants", title: "Pay in seconds, see every charge", text: "Pay by M-Pesa or bank, get instant receipts and view your bills and usage in the resident portal." },
+  { icon: Building2, who: "Developers", href: "/for/developers", title: "Hand over units without billing gaps", text: "Billing starts from each owner's own handover date, with deposits and prepayments handled from day one." },
+  { icon: Users, who: "Property managers", href: "/for/property-managers", title: "Run every property from one screen", text: "Bill, collect, reconcile and report across your whole portfolio, without spreadsheets." },
+  { icon: Home, who: "Homeowners and landlords", href: "/for/homeowners", title: "See what your property earns", text: "Track rent, service charge and arrears in real time from the owner portal." },
+  { icon: UserRound, who: "Residents and tenants", href: "/for/tenants", title: "Pay in seconds, see every charge", text: "Pay by M-Pesa or bank, get instant receipts and view your bills and usage in the resident portal." },
 ];
 
 const operations: { icon: typeof Receipt; title: string; text: string; href: string; image?: string; imagePos?: string }[] = [
@@ -43,7 +43,7 @@ const operations: { icon: typeof Receipt; title: string; text: string; href: str
   { icon: CalendarCheck, title: "Booking Management", href: "/real-estate/bookings", text: "Shared amenities booked and billed", image: "/images/solutions/booking.jpg" },
   { icon: ClipboardList, title: "Expenses and Procurement", href: "/real-estate/expenses-and-procurement", text: "Property spending and approvals under control", image: "/images/solutions/expenses.jpg" },
   { icon: Layers, title: "Landlord and Resident Portal", href: "/real-estate/resident-portal", text: "Bills, payments and requests in one app", image: "/images/solutions/resident-portal.jpg" },
-  { icon: KeyRound, title: "Handover Management", href: "/real-estate/handover", text: "Track the handover of every unit", image: "/images/solutions/handover.jpg" },
+  { icon: KeyRound, title: "Handover Management", href: "/real-estate/handover", text: "Track the handover of every unit", image: "/images/solutions/who-it-is-for.jpg" },
   { icon: Sparkles, title: "Commercial Services (VAS)", href: "/real-estate/commercial-services", text: "Extra services for residents, such as housekeeping, booked and managed", image: "/images/solutions/housekeeping.jpg" },
   { icon: Smartphone, title: "Mobile Access", href: "/real-estate/resident-portal", text: "Residents check bills, payments and requests from their phone", image: "/images/solutions/mobile-access.jpg", imagePos: "object-[center_35%]" },
 ];
@@ -120,12 +120,13 @@ export default function RealEstatePage() {
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {audiences.map((a) => (
-            <div key={a.who} className="rounded-3xl bg-navy-900 p-7 text-white shadow-card">
+            <Link key={a.who} href={a.href} className="group rounded-3xl bg-navy-900 p-7 text-white shadow-card transition-all hover:-translate-y-1 hover:shadow-lift">
               <span className="grid size-14 place-items-center rounded-2xl bg-accent text-navy-950"><a.icon className="size-7" aria-hidden /></span>
               <p className="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-white/60">{a.who}</p>
               <h3 className="mt-2 text-lg font-extrabold text-white">{a.title}</h3>
               <p className="mt-2 leading-relaxed text-white/80">{a.text}</p>
-            </div>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">Learn more <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></span>
+            </Link>
           ))}
         </div>
       </Section>

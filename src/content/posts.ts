@@ -1,7 +1,9 @@
 import type { PostCard } from "./types";
-import { articles } from "./articles";
+import { articles as newArticles } from "./articles";
+import { legacyArticles, legacyPosts } from "./legacy-articles";
 
-export { articles };
+// New guides first, then the posts moved from the old site.
+export const articles = [...newArticles, ...legacyArticles];
 
 export const posts: Record<string, PostCard> = {
   paid: {
@@ -37,6 +39,7 @@ export const posts: Record<string, PostCard> = {
     meta: "PayServe team · 9 min read",
     cover: { src: "/images/meters/ultrasonic-water-meter.jpg", alt: "Ultrasonic smart water meter" },
   },
+  ...legacyPosts,
 };
 
 export const plannedPosts: PostCard[] = [

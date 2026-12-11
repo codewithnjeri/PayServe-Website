@@ -9,7 +9,7 @@ import { faqs, insightBullets, ontimeBullets, site } from "@/lib/site";
 import { posts } from "@/content/posts";
 
 export const metadata: Metadata = {
-  title: "PayServe OnTime: invoicing, reminders and collections",
+  title: "Invoicing Software Kenya: eTIMS invoices, reminders and M-Pesa collections",
   description: "Send every invoice on time, follow up automatically, and choose whether PayServe collects for you.",
 };
 

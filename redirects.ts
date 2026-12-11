@@ -7,7 +7,7 @@ const map: Record<string, string> = {
   // Main pages
   "/payserve-products": "/real-estate",
   "/solutions": "/real-estate",
-  "/solutions/by-industry": "/invoicing/industries",
+  "/solutions/by-industry": "/real-estate", // held the "solutions by role" sections
   "/real-estate-developers": "/real-estate",
   "/about-payserve": "/about",
   "/career": "/about", // TODO: point to a careers page once one exists
@@ -69,22 +69,22 @@ const map: Record<string, string> = {
   "/category/property-management-sofware": "/blog",
   "/category/smart-meters": "/blog",
 
-  // Blog posts (old posts lived at the site root). Closest new page until each post is migrated.
-  "/smart-water-meters-kenya-buying-checklist": "/blog/smart-water-meters-apartments-kenya",
-  "/automate-utility-billing-with-saas-platforms-a-game-changer-for-property-managers": "/smart-meters",
-  "/how-iot-smart-meters-are-revolutionizing-utility-billing-for-landlords": "/smart-meters",
-  "/top-5-utility-management-software-solutions-for-property-managers-in-2025": "/smart-meters",
-  "/visitor-access-control-apartments-kenya-checklist": "/access-control/visitors",
-  "/altura-smart-power-meters-upper-hill-nairobi": "/stories/altura",
-  "/northlands-1024-smart-water-meters": "/stories/northlands-heights",
-  "/property-payment-reconciliation-kenya-checklist": "/invoicing/collections",
-  "/payment-integrations-kenya-daraja-banks": "/integrations",
-  "/property-maintenance-incident-management-apartments-kenya-checklist": "/real-estate/maintenance",
-  "/property-management-software-implementation-kenya-checklist": "/real-estate",
-  "/property-management-software-data-protection-kenya-checklist": "/real-estate",
-  "/rent-service-charge-arrears-management-kenya-checklist": "/real-estate/rent-collection",
-  "/property-expense-procurement-apartments-kenya-checklist": "/real-estate/expenses-and-procurement",
-  "/property-handover-apartments-kenya-checklist": "/real-estate/handover",
+  // Blog posts: the old site kept them at the site root; they now live under /blog with the same name.
+  "/altura-smart-power-meters-upper-hill-nairobi": "/blog/altura-smart-power-meters-upper-hill-nairobi",
+  "/automate-utility-billing-with-saas-platforms-a-game-changer-for-property-managers": "/blog/automate-utility-billing-with-saas-platforms-a-game-changer-for-property-managers",
+  "/how-iot-smart-meters-are-revolutionizing-utility-billing-for-landlords": "/blog/how-iot-smart-meters-are-revolutionizing-utility-billing-for-landlords",
+  "/northlands-1024-smart-water-meters": "/blog/northlands-1024-smart-water-meters",
+  "/payment-integrations-kenya-daraja-banks": "/blog/payment-integrations-kenya-daraja-banks",
+  "/property-expense-procurement-apartments-kenya-checklist": "/blog/property-expense-procurement-apartments-kenya-checklist",
+  "/property-handover-apartments-kenya-checklist": "/blog/property-handover-apartments-kenya-checklist",
+  "/property-maintenance-incident-management-apartments-kenya-checklist": "/blog/property-maintenance-incident-management-apartments-kenya-checklist",
+  "/property-management-software-data-protection-kenya-checklist": "/blog/property-management-software-data-protection-kenya-checklist",
+  "/property-management-software-implementation-kenya-checklist": "/blog/property-management-software-implementation-kenya-checklist",
+  "/property-payment-reconciliation-kenya-checklist": "/blog/property-payment-reconciliation-kenya-checklist",
+  "/rent-service-charge-arrears-management-kenya-checklist": "/blog/rent-service-charge-arrears-management-kenya-checklist",
+  "/smart-water-meters-kenya-buying-checklist": "/blog/smart-water-meters-kenya-buying-checklist",
+  "/top-5-utility-management-software-solutions-for-property-managers-in-2025": "/blog/top-5-utility-management-software-solutions-for-property-managers-in-2025",
+  "/visitor-access-control-apartments-kenya-checklist": "/blog/visitor-access-control-apartments-kenya-checklist",
 };
 
 export const legacyRedirects = [
