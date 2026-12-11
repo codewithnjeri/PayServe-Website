@@ -86,7 +86,7 @@ export default function Home() {
       {/* 01 · Hero */}
       <section className="relative overflow-hidden border-b border-line bg-white">
         <div className="relative">
-          <Container className="pb-20 pt-10 lg:pb-20 lg:pt-12">
+          <Container className="pb-24 pt-10 lg:pb-24 lg:pt-12">
             <div className="max-w-2xl lg:w-1/2 lg:max-w-[38rem]">
               <HeroSlider />
             </div>
@@ -95,7 +95,7 @@ export default function Home() {
 
         {/* Trust strip sits inside the first screen, so visitors see the logos without scrolling. */}
         <div className="relative border-t border-line bg-white">
-          <Container className="pb-5 pt-9">
+          <Container className="pb-5 pt-12">
             <p className="text-center font-display text-lg font-bold text-ink">Trusted by leading African companies</p>
             <div className="mt-4"><BankMarquee large /></div>
           </Container>
