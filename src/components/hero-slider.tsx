@@ -120,7 +120,8 @@ export function HeroSlider() {
             loading={index === 0 ? "eager" : "lazy"}
             className={cx(
               "object-cover motion-safe:transition-opacity motion-safe:duration-300",
-              slide.key === "invoicing" ? "object-[center_69%]" : "object-[center_15%]",
+              // Portrait slides are anchored to the top, so wide or zoomed-out screens crop the feet, never the head.
+              slide.key === "invoicing" ? "object-[center_69%]" : "object-top",
               index === i ? "opacity-100" : "opacity-0",
             )}
           />
