@@ -29,7 +29,7 @@ export default function SmartMetersPage() {
           <Button href="/book-demo?for=real-estate" variant="accent" className="min-h-14 px-8 text-base">Book a Demo</Button>
           <Button href="/real-estate#case" variant="outline" className="min-h-14 px-7 text-base">See customer stories</Button>
         </>}
-        stats={[{ value: "1,074", label: "smart water meters at Northlands Heights Apartments" }, { value: "500", label: "smart power meters at Altura, Upper Hill" }]}
+        stats={[{ value: "1,024", label: "smart water meters at Northlands Heights Apartments" }, { value: "500", label: "smart power meters at Altura, Upper Hill" }]}
         visual={<div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-center"><MeterTile kind="water" /><MeterTile kind="power" className="sm:mt-24" /></div>}
       />
 

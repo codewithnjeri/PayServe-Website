@@ -32,7 +32,7 @@ export default function HandoverPage() {
       proof={{
         eyebrow: "In practice",
         title: "Service charge from each owner's handover date",
-        text: "Northlands Heights Apartments runs 1,074 smart water meters on prepaid billing through PayServe, with service charge billed from each owner's handover date and every transaction posted to Zoho.",
+        text: "Northlands Heights Apartments runs 1,024 smart water meters on prepaid billing through PayServe, with service charge billed from each owner's handover date and every transaction posted to Zoho.",
         href: "/real-estate#projects",
         label: "See our projects",
       }}

@@ -39,7 +39,7 @@ export const stories: Story[] = [
     slug: "northlands-heights",
     org: "Northlands Heights",
     type: "1,000+ homes",
-    quote: "1,074 smart water meters on prepaid billing, service charge billed from each owner's handover date, and every transaction posted to Zoho.",
+    quote: "1,024 smart water meters on prepaid billing, service charge billed from each owner's handover date, and every transaction posted to Zoho.",
     photo: "/images/projects/northlands-heights.jpg",
     photoSize: [1200, 900],
   },
