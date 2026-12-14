@@ -10,6 +10,7 @@ import { cx } from "../ui";
 import { Logo } from "./Logo";
 import { loginTones } from "../login-tones";
 import { MiniHabitsChecklist } from "../visuals";
+import { SiteSearch } from "../site-search";
 
 type Menu = {
   groups: { title?: string; links: NavLink[] }[];
@@ -176,6 +177,7 @@ export function Header() {
           </nav>
 
           <div className="ml-auto flex items-center gap-3">
+            <SiteSearch />
             <ThemePicker />
             <Link href="/book-demo" className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-accent px-4 text-sm font-bold text-navy-950 transition-colors hover:bg-accent-600 sm:inline-flex">
               Book a Demo
