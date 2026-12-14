@@ -95,6 +95,8 @@ export const realEstateMenu = {
         { label: "Expenses and Procurement", href: "/real-estate/expenses-and-procurement" },
         { label: "Commercial Services (VAS)", href: "/real-estate/commercial-services" },
         { label: "Handover Management", href: "/real-estate/handover" },
+        { label: "Owner and Trust Accounting", href: "/real-estate/owner-accounting" },
+        { label: "Assets and Spare Parts", href: "/real-estate/assets" },
         { label: "Resident Portal and Mobile Access", href: "/real-estate/resident-portal" },
       ],
     },

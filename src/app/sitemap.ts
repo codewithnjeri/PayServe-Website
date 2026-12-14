@@ -11,7 +11,7 @@ const pages = [
   "/", "/about", "/book-demo", "/projects", "/media-coverage", "/integrations", "/blog", "/privacy", "/terms",
   "/invoicing", "/invoicing/industries", "/invoicing/billing", "/invoicing/ontime", "/invoicing/collections", "/invoicing/reporting",
   "/real-estate", "/real-estate/rent-collection", "/real-estate/maintenance", "/real-estate/bookings",
-  "/real-estate/expenses-and-procurement", "/real-estate/resident-portal", "/real-estate/handover", "/real-estate/commercial-services",
+  "/real-estate/expenses-and-procurement", "/real-estate/resident-portal", "/real-estate/handover", "/real-estate/owner-accounting", "/real-estate/assets", "/real-estate/commercial-services",
   "/smart-meters", "/smart-meters/water", "/smart-meters/power",
   "/access-control", "/access-control/visitors", "/access-control/parking",
   "/support-resources/tickets", "/support-resources/tickets/new",

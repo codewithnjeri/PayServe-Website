@@ -4,6 +4,7 @@ import { legacyRedirects } from "./redirects";
 
 // Fixed pages that sit next to a [slug] page (e.g. /real-estate/maintenance next to /real-estate/[type]).
 // src/proxy.ts reads this list so it never sends a 404 for them.
+// Read when the server starts: after adding a folder, restart `next dev` or it will 404 there.
 const staticChildRoutes = Object.fromEntries(
   ["blog", "stories", "for", "real-estate"].map((dir) => [
     dir,

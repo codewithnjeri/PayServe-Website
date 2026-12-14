@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  Building, Building2, CalendarCheck, Check, ClipboardList, Home, KeyRound, Minus, Receipt, ShoppingBag, Smartphone,
-  Sparkles, Store, UserRound, Users, Wrench, Zap, Factory, Hospital, Hotel, Layers,
-  type LucideIcon,
-} from "lucide-react";
+import { Building, Building2, CalendarCheck, Check, ClipboardList, Factory, Home, Hospital, Hotel, KeyRound, Layers, Minus, Package, Receipt, ShoppingBag, Smartphone, Sparkles, Store, UserRound, Users, Wallet, Wrench, Zap, type LucideIcon } from "lucide-react";
 import { Button, cx, Heading, Section, TextLink } from "@/components/ui";
 import { ImageSlot, MeterTile, PhoneReminder, QrPass, RentRoll } from "@/components/visuals";
 import { BlogStrip, CtaBand, Faq, PageHero } from "@/components/sections";
@@ -44,6 +40,8 @@ const operations: { icon: typeof Receipt; title: string; text: string; href: str
   { icon: ClipboardList, title: "Expenses and Procurement", href: "/real-estate/expenses-and-procurement", text: "Property spending and approvals under control", image: "/images/solutions/expenses.jpg" },
   { icon: Layers, title: "Landlord and Resident Portal", href: "/real-estate/resident-portal", text: "Bills, payments and requests in one app", image: "/images/solutions/resident-portal.jpg" },
   { icon: KeyRound, title: "Handover Management", href: "/real-estate/handover", text: "Track the handover of every unit", image: "/images/solutions/who-it-is-for.jpg" },
+  { icon: Wallet, title: "Owner and Trust Accounting", href: "/real-estate/owner-accounting", text: "Owner statements, fees and remittances, traced to each unit", image: "/images/solutions/owner-statement.jpg" },
+  { icon: Package, title: "Assets and Spare Parts", href: "/real-estate/assets", text: "Equipment history and the spare parts issued to each job", image: "/images/solutions/asset-generator.jpg" },
   { icon: Sparkles, title: "Commercial Services (VAS)", href: "/real-estate/commercial-services", text: "Extra services for residents, such as housekeeping, booked and managed", image: "/images/solutions/housekeeping.jpg" },
   { icon: Smartphone, title: "Mobile Access", href: "/real-estate/resident-portal", text: "Residents check bills, payments and requests from their phone", image: "/images/solutions/mobile-access.jpg", imagePos: "object-[center_35%]" },
 ];
@@ -164,7 +162,7 @@ export default function RealEstatePage() {
       {/* Operations */}
       <Section id="operations">
         <Heading eyebrow="Property operations" title="The daily running of your property" />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
           {operations.map((o) => (
             <Link key={o.title} href={o.href} className={cx("group relative isolate overflow-hidden rounded-2xl border p-6 transition-all hover:-translate-y-1 hover:border-navy-800 hover:shadow-card", o.image ? "border-transparent text-white" : "border-line")}>
               {o.image && (
