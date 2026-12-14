@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Container, Section } from "@/components/ui";
-import { blogCategories, plannedPosts, posts } from "@/content/posts";
+import { blogCategories, posts } from "@/content/posts";
 import { site } from "@/lib/site";
 import { BlogGrid } from "./BlogGrid";
 
 export const metadata: Metadata = {
   title: "Blog: guides to invoicing, getting paid and running property",
-  description: "Practical guides to invoicing, getting paid and running property in East Africa.",
+  description: "Explore PayServe’s guides to invoicing and property management in East Africa, plus news articles and company profiles from other publications.",
 };
 
 export default function BlogPage() {
@@ -19,12 +19,16 @@ export default function BlogPage() {
             Practical guides to invoicing, getting paid and running property in East Africa.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-body">
-            Written by the PayServe team, reviewed by the people who run billing for {site.unitsBilled} units, with every figure linked to its source.
+            Our team shares lessons from billing {site.unitsBilled} units. You can also read what other publications have written about PayServe.
           </p>
         </Container>
       </section>
       <Container className="relative -mt-32 pb-24">
-        <BlogGrid posts={Object.values(posts)} planned={plannedPosts} categories={blogCategories} />
+        <BlogGrid
+          posts={Object.values(posts)}
+          // Only topics that have at least one published guide.
+          categories={blogCategories.filter((c) => c === "All" || Object.values(posts).some((p) => p.category === c))}
+        />
       </Container>
       <Section tone="surface" className="py-14">
         <form className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between" action="#">

@@ -45,12 +45,12 @@ function Card({ className, children }: { className?: string; children: React.Rea
 /* WhatsApp reminder with Pay now button, and the M-Pesa prompt it opens */
 export function PhoneReminder({ className }: { className?: string }) {
   return (
-    <div className={cx("relative mx-auto w-[290px] text-ink", className)} aria-label="A PayServe OnTime reminder on WhatsApp with a Pay now button" role="img">
+    <div className={cx("light-island relative mx-auto w-[290px] text-ink", className)} aria-label="A PayServe OnTime reminder on WhatsApp with a Pay now button" role="img">
       <div className="rounded-[2.6rem] border-[10px] border-navy-950 bg-[#efeae2] shadow-lift">
         <div className="flex items-center gap-3 rounded-t-[1.9rem] bg-[#075e54] px-4 pb-3 pt-5 text-white">
           <div className="grid size-9 place-items-center rounded-full bg-white/20 text-xs font-bold">PS</div>
           <div className="leading-tight">
-            <p className="text-sm font-semibold">Altura Property</p>
+            <p className="text-sm font-semibold">PayServe</p>
             <p className="text-[11px] text-white/70">via PayServe OnTime</p>
           </div>
         </div>
@@ -58,7 +58,7 @@ export function PhoneReminder({ className }: { className?: string }) {
           <div className="max-w-[88%] rounded-xl rounded-tl-sm bg-white p-3 text-[13px] leading-snug shadow-sm">
             <p>Hi Wanjiru 👋 your invoice <b>INV-2048</b> for unit B-1204 is due on <b>5 Dec</b>.</p>
             <p className="mt-2 text-[22px] font-bold tracking-tight">KES 45,000</p>
-            <div className="mt-3 rounded-lg bg-[#25d366] py-2 text-center text-[13px] font-bold text-white">Pay now</div>
+            <div className="mt-3 rounded-lg bg-[#0b7d4f] py-2 text-center text-[13px] font-bold text-white">Pay now</div>
             <p className="mt-1.5 text-right text-[10px] text-muted">09:00 ✓✓</p>
           </div>
           <div className="ml-auto max-w-[70%] rounded-xl rounded-tr-sm bg-[#d9fdd3] p-3 text-[13px] shadow-sm">
@@ -76,6 +76,56 @@ export function PhoneReminder({ className }: { className?: string }) {
         <p className="mt-1 text-sm">Pay <b>KES 45,000</b> to PayServe acc. B1204?</p>
         <div className="mt-3 rounded-md bg-surface px-3 py-2 font-mono text-sm tracking-[0.4em] text-muted">••••</div>
       </Card>
+    </div>
+  );
+}
+
+/* Small phone for the Products menu: the same reminder as PhoneReminder, at menu size. */
+export function MiniPhoneReminder({ className }: { className?: string }) {
+  return (
+    <div className={cx("light-island w-[176px] text-ink", className)} aria-label="A PayServe OnTime reminder on WhatsApp with a Pay now button" role="img">
+      <div className="overflow-hidden rounded-[1.6rem] border-[6px] border-navy-950 bg-[#efeae2] shadow-lift">
+        <div className="flex items-center gap-2 bg-[#075e54] px-3 pb-2 pt-3 text-white">
+          <div className="grid size-6 place-items-center rounded-full bg-white/20 text-[9px] font-bold">PS</div>
+          <div className="leading-tight">
+            <p className="text-[11px] font-semibold">PayServe</p>
+            <p className="text-[9px] text-white/70">via PayServe OnTime</p>
+          </div>
+        </div>
+        <div className="px-2 pb-4 pt-2.5">
+          <div className="max-w-[94%] rounded-lg rounded-tl-sm bg-white p-2 text-[10px] leading-snug shadow-sm">
+            <p>Hi Wanjiru 👋 your invoice <b>INV-2048</b> for unit B-1204 is due on <b>5 Dec</b>.</p>
+            <p className="mt-1 text-[15px] font-bold tracking-tight">KES 45,000</p>
+            <div className="mt-1.5 rounded-md bg-[#0b7d4f] py-1 text-center text-[10px] font-bold text-white">Pay now</div>
+            <p className="mt-1 text-right text-[8px] text-muted">09:00 ✓✓</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* Small checklist for the Resources menu: habits from the "get paid on time" guide's own checklist. */
+export function MiniHabitsChecklist({ className }: { className?: string }) {
+  const habits = [
+    "One fixed billing day",
+    "Every invoice through KRA eTIMS",
+    "Reminders before the due date",
+    "A Pay now link in every reminder",
+  ];
+  return (
+    <div className={cx("w-full max-w-[200px] rotate-[-2deg] rounded-xl bg-white p-3.5 text-ink shadow-lift", className)} aria-label="Checklist from the guide: 7 habits to get paid on time" role="img">
+      <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-navy-700">Checklist</p>
+      <p className="mt-0.5 font-display text-[13px] font-bold leading-snug">7 habits to get paid on time</p>
+      <ul className="mt-2.5 space-y-1.5">
+        {habits.map((h) => (
+          <li key={h} className="flex items-start gap-1.5 text-[10.5px] leading-snug">
+            <CheckCircle2 className="mt-px size-3.5 shrink-0 text-success" aria-hidden />
+            {h}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 border-t border-line pt-1.5 text-[10px] font-semibold text-muted">+ 3 more habits</p>
     </div>
   );
 }
@@ -113,7 +163,7 @@ export function AgingDashboard({ className }: { className?: string }) {
           <div key={l.name} className="flex items-center justify-between py-2.5 text-sm">
             <span className="font-medium">{l.name}</span>
             <span className="flex items-center gap-2">
-              {l.tag && <span className="rounded bg-accent-50 px-1.5 py-0.5 text-[11px] font-bold text-accent-600">{l.tag}</span>}
+              {l.tag && <span className="rounded bg-accent-50 px-1.5 py-0.5 text-[11px] font-bold text-[#8a4f00]">{l.tag}</span>}
               <span className="text-muted">{l.days} days</span>
             </span>
           </div>
@@ -156,10 +206,14 @@ export function RentRoll({ className, rows: count = 5 }: { className?: string; r
         <p className="text-xs text-muted">Live</p>
       </div>
       <table className="w-full text-sm">
+        <caption className="sr-only">Rent roll for December</caption>
+        <thead className="sr-only">
+          <tr><th scope="col">Unit</th><th scope="col">Status</th><th scope="col">Amount</th></tr>
+        </thead>
         <tbody>
           {rows.slice(0, count).map(([u, s, a]) => (
             <tr key={u} className="border-b border-line last:border-0">
-              <td className="px-5 py-3 font-medium">{u}</td>
+              <th scope="row" className="px-5 py-3 text-left font-medium">{u}</th>
               <td className="px-2 py-3"><span className={cx("rounded-full px-2.5 py-1 text-xs font-bold", tone[s])}>{s}</span></td>
               <td className="px-5 py-3 text-right text-muted">{a}</td>
             </tr>
@@ -204,7 +258,7 @@ export function QrPass({ className }: { className?: string }) {
   const bits = qrBits();
   const finder = (r: number, c: number) => (r < 7 && c < 7) || (r < 7 && c > 13) || (r > 13 && c < 7);
   return (
-    <Card className={cx("w-60 text-center", className)}>
+    <Card className={cx("light-island w-60 text-center", className)}>
       <p className="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted"><KeyRound className="size-3.5" /> Guest pass</p>
       <svg viewBox="0 0 21 21" className="mx-auto mt-3 size-36" aria-hidden shapeRendering="crispEdges">
         {bits.map((b, i) => {

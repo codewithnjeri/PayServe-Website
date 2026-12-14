@@ -4,21 +4,38 @@ import { Header } from "@/components/layout/Header";
 import { ChatButton, Footer } from "@/components/layout/Footer";
 import { OfferBar } from "@/components/interactive";
 import { offer } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
+import { organization, website } from "@/lib/structured-data";
+import { Analytics } from "@/components/analytics";
 
 export const metadata: Metadata = {
   title: {
-    default: "PayServe: invoicing that gets you paid on time",
+    // Matches the old site's title, which Google already ranks for.
+    default: "Property Management Software & Smart Metering Kenya | PayServe",
     template: "%s · PayServe",
   },
   description:
-    "PayServe sends your invoices on time, reminds customers automatically, and collects and matches every payment through M-Pesa or your bank. Smart meters and access control for property.",
+    "PayServe is property management software for Kenya: rent and service charge billing, smart water and power metering, M-Pesa and bank collections, and visitor access control. Plus invoicing that gets any business paid on time.",
   metadataBase: new URL("https://payserve.co.ke"),
+  // Link previews: each page also has its own opengraph-image (title on a navy PayServe card).
+  openGraph: { siteName: "PayServe", locale: "en_KE", type: "website" },
+  twitter: { card: "summary_large_image", site: "@PayServeKE" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full">
+    <html lang="en" data-theme="light" className="h-full" suppressHydrationWarning>
+      <head>
+        {/* Applies the saved theme before first paint, so dark mode never flashes white. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="navy"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col">
+        <JsonLd data={[organization, website]} />
+        <Analytics />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
           Skip to content
         </a>

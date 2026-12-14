@@ -19,5 +19,8 @@ export type PostCard = {
   category: string;
   excerpt: string;
   meta: string;
+  /** Product photo on a white background, shown whole on the card. */
+  /** photo: fills the cover area edge to edge; otherwise shown whole on white (product shots). */
+  cover?: { src: string; alt: string; photo?: boolean };
   planned?: boolean;
 };

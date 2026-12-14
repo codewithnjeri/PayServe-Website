@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronDown, Link2, Share2, MessageCircle } from "lucide-react";
 import { articles, posts } from "@/content/posts";
-import { Button, Confirm, Container } from "@/components/ui";
+import { Button, Container } from "@/components/ui";
 import { ImageSlot } from "@/components/visuals";
 import { PostCardView } from "@/components/sections";
+import { JsonLd } from "@/components/json-ld";
+import { blogPosting, breadcrumbs, faqPage } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
@@ -25,11 +28,22 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
   const { slug } = await params;
   const a = articles.find((x) => x.slug === slug);
   if (!a) notFound();
-  const related = Object.values(posts).filter((p) => p.slug !== slug);
+  const cover = Object.values(posts).find((p) => p.slug === slug)?.cover;
+  // Up to four other posts, same category first.
+  const others = Object.values(posts).filter((p) => p.slug !== slug);
+  const related = [...others.filter((p) => p.category === a.category), ...others.filter((p) => p.category !== a.category)].slice(0, 4);
   const url = `https://payserve.co.ke/blog/${a.slug}/`;
+  const excerpt = Object.values(posts).find((p) => p.slug === slug)?.excerpt ?? a.cta.text;
 
   return (
     <>
+      <JsonLd
+        data={[
+          blogPosting({ title: a.title, description: excerpt, path: `/blog/${a.slug}`, updated: a.updated, image: cover?.src }),
+          breadcrumbs([{ name: "Blog", path: "/blog" }, { name: a.title, path: `/blog/${a.slug}` }]),
+          ...(a.faqs.length > 0 ? [faqPage(a.faqs)] : []),
+        ]}
+      />
       <section className="border-b border-line bg-white relative overflow-hidden">
         <Container className="relative max-w-4xl py-16 sm:py-20">
           <nav aria-label="Breadcrumb" className="text-sm text-body">
@@ -40,7 +54,10 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
             <div className="grid size-11 place-items-center rounded-full bg-navy-100 font-bold text-navy-800">PS</div>
             <div>
               <p className="font-semibold">PayServe team</p>
-              <p className="text-body">Reviewed by <Confirm>{a.reviewer}</Confirm> · Updated {a.updated} · {a.readTime}</p>
+              <p className="text-body">
+                {/* Placeholder reviewers like "[finance lead name, title]" are hidden until PayServe supplies a name. */}
+                {!a.reviewer.startsWith("[") && <>Reviewed by {a.reviewer} · </>}Updated {a.updated} · {a.readTime}
+              </p>
             </div>
             <div className="ml-auto flex items-center gap-2 text-body">
               <span>Share:</span>
@@ -54,7 +71,13 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
 
       <Container className="grid gap-12 py-14 lg:grid-cols-[1fr_280px]">
         <article className="min-w-0 max-w-3xl">
-          <ImageSlot label="Cover image" icon={a.category.includes("paid") ? "building" : "water"} className="aspect-[16/8]" />
+          {cover ? (
+            <div className={cover.photo ? "relative aspect-[16/8] overflow-hidden rounded-3xl" : "light-island relative aspect-[16/8] overflow-hidden rounded-3xl border border-line bg-white"}>
+              <Image src={cover.src} alt={cover.alt} fill preload sizes="(min-width: 1024px) 768px, 100vw" className={cover.photo ? "object-cover" : "scale-[1.04] object-contain p-1"} />
+            </div>
+          ) : (
+            <ImageSlot label="Cover image" icon={a.category.includes("paid") ? "building" : "water"} className="aspect-[16/8]" />
+          )}
           <div className="prose-ps mt-10" dangerouslySetInnerHTML={{ __html: a.bodyHtml }} />
 
           <div className="border border-line bg-white mt-12 rounded-3xl p-9">
@@ -66,6 +89,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
             </div>
           </div>
 
+          {a.faqs.length > 0 && <>
           <h2 className="mt-14 text-2xl font-extrabold">Frequently asked questions</h2>
           <div className="mt-5 divide-y divide-line rounded-2xl border border-line">
             {a.faqs.map((f, i) => (
@@ -77,12 +101,17 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
               </details>
             ))}
           </div>
+          </>}
 
-          <div className="mt-12 border-t border-line pt-6 text-sm text-body">
-            <p className="font-bold text-ink">Sources</p>
-            <ol className="mt-2 list-decimal space-y-1 pl-5">{a.sources.map((s) => <li key={s}>{s}</li>)}</ol>
-            {a.disclaimer && <p className="mt-5 text-muted">{a.disclaimer}</p>}
-          </div>
+          {(a.sources.length > 0 || a.disclaimer) && (
+            <div className="mt-12 border-t border-line pt-6 text-sm text-body">
+              {a.sources.length > 0 && <>
+                <p className="font-bold text-ink">Sources</p>
+                <ol className="mt-2 list-decimal space-y-1 pl-5">{a.sources.map((s) => <li key={s}>{s}</li>)}</ol>
+              </>}
+              {a.disclaimer && <p className="mt-5 text-muted">{a.disclaimer}</p>}
+            </div>
+          )}
         </article>
 
         <aside className="hidden lg:block">
