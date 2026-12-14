@@ -14,6 +14,8 @@ export type ProductDetailProps = {
   features: { title: string; text: string }[];
   steps: { title: string; text: string; photo?: string; photoAlt?: string }[];
   models?: { name: string; text: string; photo: string }[];
+  /** Technical data table, shown under the meter models (id="specifications"). */
+  specs?: { title: string; intro: string; rows: [string, string][]; note?: string };
   proof?: { eyebrow: string; title: string; text: string; href: string; label: string; photo?: string; photoAlt?: string };
   guide?: { href: string; label: string };
   faqs: { q: string; a: string }[];
@@ -27,7 +29,7 @@ export type ProductDetailProps = {
 };
 
 export function ProductDetail({
-  crumb, title, intro, visual, features, steps, models, proof, guide, faqs, cta,
+  crumb, title, intro, visual, features, steps, models, specs, proof, guide, faqs, cta,
   demoHref = "/book-demo?for=real-estate",
   featuresTitle = "Everything it does for your property",
   stepsTitle,
@@ -96,6 +98,30 @@ export function ProductDetail({
               </article>
             ))}
           </div>
+        </Section>
+      )}
+
+      {specs && (
+        <Section id="specifications">
+          <Heading eyebrow="Specifications" title={specs.title} intro={specs.intro} />
+          <div className="mt-10 overflow-hidden rounded-3xl border border-line">
+            <table className="w-full text-left text-[15px]">
+              <caption className="sr-only">{specs.title}</caption>
+              <tbody>
+                {specs.rows.map(([k, v], i) => (
+                  <tr key={k} className={cx("align-top", i > 0 && "border-t border-line")}>
+                    <th scope="row" className="w-1/3 bg-surface px-5 py-4 font-semibold text-ink sm:w-64 sm:px-6">{k}</th>
+                    <td className="px-5 py-4 leading-relaxed text-body sm:px-6">{v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {specs.note && (
+            <p className="mt-6 max-w-3xl rounded-2xl border-l-4 border-accent bg-surface px-5 py-4 leading-relaxed text-body">
+              <span className="font-semibold text-ink">At commissioning: </span>{specs.note}
+            </p>
+          )}
         </Section>
       )}
 

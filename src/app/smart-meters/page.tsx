@@ -48,7 +48,10 @@ export default function SmartMetersPage() {
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-navy-700">{m.title}</p>
                 <h3 className="mt-2 text-2xl font-extrabold">{m.head}</h3>
                 <CheckList items={m.items} className="mt-6" />
-                <TextLink href={`/smart-meters/${m.id}`} className="mt-7">{m.id === "water" ? "Explore smart water meters" : "Explore smart power meters"}</TextLink>
+                <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
+                  <TextLink href={`/smart-meters/${m.id}`}>{m.id === "water" ? "Explore smart water meters" : "Explore smart power meters"}</TextLink>
+                  <TextLink href={`/smart-meters/${m.id}#specifications`}>See full specifications</TextLink>
+                </div>
               </div>
             </article>
           ))}

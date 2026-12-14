@@ -37,6 +37,20 @@ export default function SmartWaterMetersPage() {
         { name: "LoRa smart water meter", text: "A PayServe meter that sends readings over LoRa radio, so nobody has to walk the building to read it.", photo: "/images/meters/lora-water-meter.jpg" },
         { name: "Ultrasonic water meter", text: "Measures flow with ultrasound and shows usage on a digital display, with LoRa connectivity built in.", photo: "/images/meters/ultrasonic-water-meter.jpg" },
       ]}
+      // From the PayServe water meter and gateway sheet (Quotation Master, page 3).
+      specs={{
+        title: "PayServe water meter range",
+        intro: "The meter sends its reading by radio to a concentrator, which carries it back to the unit's PayServe account.",
+        rows: [
+          ["Meter and valve", "DN15, DN20 and DN25 have threaded nylon bodies with a remote valve. The DN50 has a flanged cast-iron body without a valve."],
+          ["Nominal flow (Q3)", "4.0 m³/h for DN20, 6.3 m³/h for DN25 and 25 m³/h for DN50."],
+          ["Measuring range", "R100. Specified accuracy is ±2% between Q2 and Q3."],
+          ["Pressure and enclosure", "PN10–PN16 on threaded models. The DN50 is rated PN10. Meter enclosures are rated IP68."],
+          ["Battery and radio", "Replaceable 3.6 V ER26500 lithium cell. Two-way 868 MHz LoRa."],
+          ["Gateway backhaul", "Ethernet, Wi-Fi or 4G. The gateway stores up to 30 days of readings at 15-minute intervals."],
+        ],
+        note: "Match the serial number and opening reading to the unit. Confirm the meter diameter, pressure rating and gateway coverage for the property.",
+      }}
       proof={{
         eyebrow: "In practice",
         title: "Running at Northlands Heights",

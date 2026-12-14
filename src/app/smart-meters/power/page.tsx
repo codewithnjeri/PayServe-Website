@@ -37,6 +37,19 @@ export default function SmartPowerMetersPage() {
         { name: "Single-phase prepaid power meter", text: "For apartments and individual units. Residents buy credit by M-Pesa and it loads to the meter.", photo: "/images/meters/single-phase-power-meter-payserve.jpg" },
         { name: "Three-phase prepaid power meter", text: "For shops, offices and other larger loads, with the same prepaid billing as single-phase units.", photo: "/images/meters/three-phase-power-meter-payserve.jpg" },
       ]}
+      // From the PayServe power meter and gateway sheet (Quotation Master, page 5).
+      specs={{
+        title: "PayServe power meters and gateways",
+        intro: "RS-485 connects the meters to the local gateway. The gateway sends readings and receives control messages through MQTT over an encrypted connection.",
+        rows: [
+          ["Single-phase", "DDSY1352. Rated 220 V, 10(60) A, 1,600 imp/kWh."],
+          ["Three-phase", "DTSY1352. Rated 3 × 220/380 V, 3 × 10(80) A, 50 Hz, 400 imp/kWh."],
+          ["Readings", "Cumulative kWh, voltage, current and power factor, as supported by the model."],
+          ["Alerts and control", "Loss-of-communication and overload alerts, and authorised switching where the selected model supports it."],
+          ["Gateway", "Supports 32 or more meters, with local data storage and Ethernet or cellular backhaul."],
+        ],
+        note: "Check the nameplate against the circuit design. Match each meter to its unit, compare the local and remote kWh readings, and test a top-up on a commissioned account.",
+      }}
       proof={{
         eyebrow: "In practice",
         title: "500 smart power meters at Altura",
