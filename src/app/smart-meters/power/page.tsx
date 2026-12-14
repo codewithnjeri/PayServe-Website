@@ -5,7 +5,7 @@ import { ProductDetail } from "@/components/product-detail";
 
 export const metadata: Metadata = {
   title: "Smart Power Meters Kenya: single-phase and three-phase, prepaid or postpaid",
-  description: "Smart power meters with remote readings, each meter tied to the right account, and residents paying by M-Pesa.",
+  description: "Smart power meters for Kenyan apartments and commercial buildings: single-phase and three-phase, prepaid or postpaid, read remotely, with residents paying by M-Pesa.",
 };
 
 export default function SmartPowerMetersPage() {

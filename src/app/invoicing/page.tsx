@@ -10,7 +10,7 @@ import { posts } from "@/content/posts";
 
 export const metadata: Metadata = {
   title: "Invoicing Software Kenya: eTIMS invoices, reminders and M-Pesa collections",
-  description: "Send every invoice on time, follow up automatically, and choose whether PayServe collects for you.",
+  description: "Invoicing software for Kenyan businesses: KRA eTIMS invoices sent on time, automatic reminders by SMS, WhatsApp and email, and M-Pesa and bank payments matched for you.",
 };
 
 const tour = [

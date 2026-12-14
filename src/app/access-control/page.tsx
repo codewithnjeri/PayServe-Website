@@ -8,7 +8,7 @@ import { CtaBand, PageHero } from "@/components/sections";
 
 export const metadata: Metadata = {
   title: "Visitor and Access Control for Kenyan properties",
-  description: "Residents invite guests from their phone, guards verify them in seconds, and every entry is logged.",
+  description: "Visitor and access control for Kenyan apartments, estates and offices: residents invite guests by QR code or one-time PIN, guards verify them in seconds, and every entry is logged.",
 };
 
 const steps = [
