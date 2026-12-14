@@ -6,6 +6,7 @@ import { cx } from "@/components/ui";
 import { OfferDaysLeft } from "@/components/interactive";
 import { offer, site } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/app-icons";
+import { track } from "@/lib/track";
 
 const needs = [
   { value: "invoicing", title: "Invoicing for my business", sub: "PayServe OnTime" },
@@ -47,6 +48,7 @@ export function DemoForm() {
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     window.open(whatsappLink(data), "_blank", "noopener,noreferrer");
     setSent(data);
+    track("Demo requested", { interest: data.need ?? "" });
     // Also keep a copy in the server log; the visitor does not wait for it.
     fetch("/api/demo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) }).catch(() => {});
   }

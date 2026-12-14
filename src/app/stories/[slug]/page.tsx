@@ -7,6 +7,8 @@ import { Heading, Section, TextLink } from "@/components/ui";
 import { CtaBand } from "@/components/sections";
 import { StoryCard } from "@/components/story-card";
 import { Carousel } from "@/components/interactive";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbs } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return stories.map((s) => ({ slug: s.slug }));
@@ -35,6 +37,7 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
 
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Clients and Projects", path: "/projects" }, { name: s.org, path: `/stories/${s.slug}` }])} />
       {/* Photo on the left, the story on the right (photo above the words on phones) */}
       <Section>
         <div className={s.photo ? "grid items-start gap-10 lg:grid-cols-2 lg:gap-16" : "mx-auto max-w-3xl"}>

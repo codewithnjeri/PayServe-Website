@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 export default function RentCollectionPage() {
   return (
     <ProductDetail
+      path="/real-estate/rent-collection"
       crumb={<><Link href="/real-estate" className="hover:underline">Real Estate</Link> / Rent Collection</>}
       title={<>Rent, service charge and levies, <em className="font-serif italic text-accent-600">billed and collected.</em></>}
       intro="Bill rent, service charge and levies from each tenant's start date, remind tenants automatically with PayServe OnTime, and match every M-Pesa and bank payment to the right unit."

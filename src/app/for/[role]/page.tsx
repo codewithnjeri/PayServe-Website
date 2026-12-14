@@ -26,6 +26,8 @@ export default async function RolePage({ params }: PageProps<"/for/[role]">) {
 
   return (
     <ProductDetail
+      path={`/for/${r.slug}`}
+      name={`For ${r.label}`}
       crumb={<><Link href="/real-estate" className="hover:underline">Real Estate</Link> / For {r.label}</>}
       title={<>{r.titleLead} <em className="font-serif italic text-accent-600">{r.titleEm}</em></>}
       intro={r.intro}

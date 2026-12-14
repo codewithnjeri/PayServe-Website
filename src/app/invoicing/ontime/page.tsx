@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function OnTimePage() {
   return (
     <ProductDetail
+      path="/invoicing/ontime"
       crumb={<><Link href="/invoicing" className="hover:underline">Products</Link> / PayServe OnTime</>}
       title={<>Reminders your customers <em className="font-serif italic text-accent-600">actually see.</em></>}
       intro="PayServe OnTime follows every invoice by SMS, WhatsApp and email, before, on and after the due date, and makes paying a single tap. You stop chasing; it stops the moment they pay."

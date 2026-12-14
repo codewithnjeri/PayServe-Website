@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function ExpensesPage() {
   return (
     <ProductDetail
+      path="/real-estate/expenses-and-procurement"
       crumb={<><Link href="/real-estate" className="hover:underline">Real Estate</Link> / Expenses and Procurement</>}
       title={<>Property spending, <em className="font-serif italic text-accent-600">under control.</em></>}
       intro="Route requests for supplies and replacement parts for approval, and record every expense against the right property, so owners and committees see exactly where the money went."

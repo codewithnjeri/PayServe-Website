@@ -48,11 +48,14 @@ const INTERVAL = 6000;
 export function HeroSlider() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
+  // The first slide appears without fading in, so the headline shows at once; later slides fade in.
+  const [moved, setMoved] = useState(false);
+  const enter = moved ? "animate-rise" : "animate-lift";
 
   useEffect(() => {
     if (paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setTimeout(() => setI((n) => (n + 1) % slides.length), INTERVAL);
+    const t = setTimeout(() => { setMoved(true); setI((n) => (n + 1) % slides.length); }, INTERVAL);
     return () => clearTimeout(t);
   }, [i, paused]);
 
@@ -68,7 +71,7 @@ export function HeroSlider() {
       aria-label="What PayServe does"
     >
       {/* Names the slide that is showing; changes with the slides. */}
-      <p key={`label-${s.key}`} className="animate-rise mb-6 text-xs font-bold uppercase tracking-[0.24em] text-label sm:text-sm" aria-hidden>{s.tab}</p>
+      <p key={`label-${s.key}`} className={cx(enter, "mb-6 text-xs font-bold uppercase tracking-[0.24em] text-label sm:text-sm")} aria-hidden>{s.tab}</p>
 
       <div role="tablist" aria-label="Choose a product" className="flex flex-wrap gap-2">
         {slides.map((x, n) => (
@@ -79,7 +82,7 @@ export function HeroSlider() {
             id={`hero-tab-${x.key}`}
             aria-selected={n === i}
             aria-controls="hero-slide"
-            onClick={() => setI(n)}
+            onClick={() => { setMoved(true); setI(n); }}
             className={cx(
               "relative overflow-hidden rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
               n === i ? "border-accent bg-accent text-navy-950" : "border-line text-ink/80 hover:border-navy-800 hover:text-ink",
@@ -93,7 +96,7 @@ export function HeroSlider() {
         ))}
       </div>
 
-      <div id="hero-slide" role="tabpanel" aria-labelledby={`hero-tab-${s.key}`} aria-live={paused ? "polite" : "off"} key={s.key} className="@container animate-rise">
+      <div id="hero-slide" role="tabpanel" aria-labelledby={`hero-tab-${s.key}`} aria-live={paused ? "polite" : "off"} key={s.key} className={cx("@container", enter)}>
         <h1 className="mt-8 text-[min(4.1rem,8.5cqi)] font-extrabold leading-[1.08] text-ink">
           <span className="block whitespace-nowrap">{s.title[0]}</span>{" "}
           <em className="block whitespace-nowrap font-serif italic text-accent-600">{s.title[1]}</em>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Building, Building2, CalendarCheck, Check, ClipboardList, Factory, Home, Hospital, Hotel, KeyRound, Layers, Minus, Package, Receipt, ShoppingBag, Smartphone, Sparkles, Store, UserRound, Users, Wallet, Wrench, Zap, type LucideIcon } from "lucide-react";
+import { Building, Building2, CalendarCheck, Check, ClipboardList, Factory, Home, Hospital, Hotel, KeyRound, Layers, Minus, Package, Receipt, ShoppingBag, Smartphone, Sparkles, Store, UserRound, Users, Wallet, Wrench, type LucideIcon } from "lucide-react";
 import { Button, cx, Heading, Section, TextLink } from "@/components/ui";
 import { ImageSlot, MeterTile, PhoneReminder, QrPass, RentRoll } from "@/components/visuals";
 import { BlogStrip, CtaBand, Faq, PageHero } from "@/components/sections";
@@ -70,7 +70,7 @@ export default function RealEstatePage() {
     <>
       <PageHero
         crumb="Products / Real Estate"
-        title={<>Collect rent without <span className="text-accent">chasing tenants.</span></>}
+        title={<>Collect rent without <span className="text-accent-600">chasing tenants.</span></>}
         intro="PayServe bills every unit on the right day, reminds residents automatically with PayServe OnTime, collects through M-Pesa and your bank, and runs your meters, gate and maintenance on the same platform."
         actions={<>
           <Button href="/book-demo?for=real-estate" variant="accent" className="min-h-14 px-8 text-base">Book a Demo</Button>
@@ -218,7 +218,10 @@ export default function RealEstatePage() {
               &ldquo;Before PayServe, we only knew who had paid once our accountant finished reconciling. Now invoices go out on time, payments reach our account almost without effort, and we can see every unit&apos;s payment status as it happens.&rdquo;
             </blockquote>
             <p className="mt-4 text-sm text-muted">Altura, Upper Hill</p>
-            <p className="mt-6 flex items-center gap-2 text-sm font-semibold text-navy-800"><Zap className="size-4 text-accent" /> Full story coming soon</p>
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+              <TextLink href="/stories/altura">Read the Altura story</TextLink>
+              <TextLink href="/blog/altura-smart-power-meters-upper-hill-nairobi">Altura: 500 smart power meters</TextLink>
+            </div>
           </div>
         </div>
       </Section>

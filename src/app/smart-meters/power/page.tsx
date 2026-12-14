@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function SmartPowerMetersPage() {
   return (
     <ProductDetail
+      path="/smart-meters/power"
       crumb={<><Link href="/real-estate" className="hover:underline">Real Estate</Link> / <Link href="/smart-meters" className="hover:underline">Smart Meters</Link> / Smart Power Meters</>}
       title={<>Smart power meters that <em className="font-serif italic text-accent-600">bill every watt.</em></>}
       intro="Single-phase and three-phase power meters with remote readings, each meter tied to the right account, and residents paying by M-Pesa, prepaid or postpaid."

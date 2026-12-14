@@ -58,7 +58,7 @@ export function PhoneReminder({ className }: { className?: string }) {
           <div className="max-w-[88%] rounded-xl rounded-tl-sm bg-white p-3 text-[13px] leading-snug shadow-sm">
             <p>Hi Wanjiru 👋 your invoice <b>INV-2048</b> for unit B-1204 is due on <b>5 Dec</b>.</p>
             <p className="mt-2 text-[22px] font-bold tracking-tight">KES 45,000</p>
-            <div className="mt-3 rounded-lg bg-[#25d366] py-2 text-center text-[13px] font-bold text-white">Pay now</div>
+            <div className="mt-3 rounded-lg bg-[#0b7d4f] py-2 text-center text-[13px] font-bold text-white">Pay now</div>
             <p className="mt-1.5 text-right text-[10px] text-muted">09:00 ✓✓</p>
           </div>
           <div className="ml-auto max-w-[70%] rounded-xl rounded-tr-sm bg-[#d9fdd3] p-3 text-[13px] shadow-sm">
@@ -96,7 +96,7 @@ export function MiniPhoneReminder({ className }: { className?: string }) {
           <div className="max-w-[94%] rounded-lg rounded-tl-sm bg-white p-2 text-[10px] leading-snug shadow-sm">
             <p>Hi Wanjiru 👋 your invoice <b>INV-2048</b> for unit B-1204 is due on <b>5 Dec</b>.</p>
             <p className="mt-1 text-[15px] font-bold tracking-tight">KES 45,000</p>
-            <div className="mt-1.5 rounded-md bg-[#25d366] py-1 text-center text-[10px] font-bold text-white">Pay now</div>
+            <div className="mt-1.5 rounded-md bg-[#0b7d4f] py-1 text-center text-[10px] font-bold text-white">Pay now</div>
             <p className="mt-1 text-right text-[8px] text-muted">09:00 ✓✓</p>
           </div>
         </div>
@@ -163,7 +163,7 @@ export function AgingDashboard({ className }: { className?: string }) {
           <div key={l.name} className="flex items-center justify-between py-2.5 text-sm">
             <span className="font-medium">{l.name}</span>
             <span className="flex items-center gap-2">
-              {l.tag && <span className="rounded bg-accent-50 px-1.5 py-0.5 text-[11px] font-bold text-accent-600">{l.tag}</span>}
+              {l.tag && <span className="rounded bg-accent-50 px-1.5 py-0.5 text-[11px] font-bold text-[#8a4f00]">{l.tag}</span>}
               <span className="text-muted">{l.days} days</span>
             </span>
           </div>
@@ -206,10 +206,14 @@ export function RentRoll({ className, rows: count = 5 }: { className?: string; r
         <p className="text-xs text-muted">Live</p>
       </div>
       <table className="w-full text-sm">
+        <caption className="sr-only">Rent roll for December</caption>
+        <thead className="sr-only">
+          <tr><th scope="col">Unit</th><th scope="col">Status</th><th scope="col">Amount</th></tr>
+        </thead>
         <tbody>
           {rows.slice(0, count).map(([u, s, a]) => (
             <tr key={u} className="border-b border-line last:border-0">
-              <td className="px-5 py-3 font-medium">{u}</td>
+              <th scope="row" className="px-5 py-3 text-left font-medium">{u}</th>
               <td className="px-2 py-3"><span className={cx("rounded-full px-2.5 py-1 text-xs font-bold", tone[s])}>{s}</span></td>
               <td className="px-5 py-3 text-right text-muted">{a}</td>
             </tr>

@@ -8,6 +8,8 @@ import { projects } from "@/lib/site";
 import { Button, cx, Heading, Section, TextLink } from "@/components/ui";
 import { ImageSlot } from "@/components/visuals";
 import { CtaBand, PageHero, ProjectsCarousel } from "@/components/sections";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbs, service } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return propertyTypes.map((t) => ({ type: t.slug }));
@@ -32,6 +34,12 @@ export default async function PropertyTypePage({ params }: PageProps<"/real-esta
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbs([{ name: "Real Estate", path: "/real-estate" }, { name: t.title, path: `/real-estate/${t.slug}` }]),
+          service({ name: `Property management software for ${t.title.toLowerCase()}`, description: t.intro, path: `/real-estate/${t.slug}`, image: t.photo }),
+        ]}
+      />
       <PageHero
         crumb={<><Link href="/real-estate" className="hover:underline">Real Estate</Link> / <Link href="/real-estate#types" className="hover:underline">By property type</Link> / {t.title}</>}
         title={t.headline}

@@ -67,3 +67,8 @@ export function buildSearchIndex(): SearchEntry[] {
     ...articles.flatMap((a) => a.faqs.map((f): SearchEntry => ({ kind: "Question", title: f.q, text: f.a, href: `/blog/${a.slug}` }))),
   ];
 }
+
+/** The search title of a main page, e.g. "/real-estate/handover" → "Handover Management". */
+export function pageTitle(href: string) {
+  return pages.find((p) => p.href === href)?.title;
+}

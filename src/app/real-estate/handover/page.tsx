@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function HandoverPage() {
   return (
     <ProductDetail
+      path="/real-estate/handover"
       crumb={<><Link href="/real-estate" className="hover:underline">Real Estate</Link> / Handover Management</>}
       title={<>Hand over units <em className="font-serif italic text-accent-600">without billing gaps.</em></>}
       intro="Track the handover of every unit, and start service charge, levies and meters from each owner's own handover date, with deposits and prepayments handled from day one."

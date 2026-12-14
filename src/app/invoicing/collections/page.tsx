@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function CollectionsPage() {
   return (
     <ProductDetail
+      path="/invoicing/collections"
       crumb={<><Link href="/invoicing" className="hover:underline">Products</Link> / Payments and Collections</>}
       title={<>Every shilling, <em className="font-serif italic text-accent-600">matched.</em></>}
       intro="PayServe collects by M-Pesa and bank, matches each payment to its invoice and sends the receipt. No more reconciling statements by hand at month-end."

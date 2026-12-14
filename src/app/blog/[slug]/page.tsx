@@ -7,6 +7,8 @@ import { articles, posts } from "@/content/posts";
 import { Button, Container } from "@/components/ui";
 import { ImageSlot } from "@/components/visuals";
 import { PostCardView } from "@/components/sections";
+import { JsonLd } from "@/components/json-ld";
+import { blogPosting, breadcrumbs, faqPage } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
@@ -31,9 +33,17 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
   const others = Object.values(posts).filter((p) => p.slug !== slug);
   const related = [...others.filter((p) => p.category === a.category), ...others.filter((p) => p.category !== a.category)].slice(0, 4);
   const url = `https://payserve.co.ke/blog/${a.slug}/`;
+  const excerpt = Object.values(posts).find((p) => p.slug === slug)?.excerpt ?? a.cta.text;
 
   return (
     <>
+      <JsonLd
+        data={[
+          blogPosting({ title: a.title, description: excerpt, path: `/blog/${a.slug}`, updated: a.updated, image: cover?.src }),
+          breadcrumbs([{ name: "Blog", path: "/blog" }, { name: a.title, path: `/blog/${a.slug}` }]),
+          ...(a.faqs.length > 0 ? [faqPage(a.faqs)] : []),
+        ]}
+      />
       <section className="border-b border-line bg-white relative overflow-hidden">
         <Container className="relative max-w-4xl py-16 sm:py-20">
           <nav aria-label="Breadcrumb" className="text-sm text-body">

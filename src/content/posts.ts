@@ -42,41 +42,6 @@ export const posts: Record<string, PostCard> = {
   ...legacyPosts,
 };
 
-export const plannedPosts: PostCard[] = [
-  {
-    category: "Getting paid on time",
-    title: "PayServe or M-Pesa Bill Manager: which fits your business?",
-    excerpt: "What each does, and when you need more than M-Pesa bills.",
-    cover: { src: "/images/solutions/step-collect.jpg", alt: "PayServe collections on a tablet: M-Pesa and bank payments matched to invoices, with PayServe or your own Paybill", photo: true },
-    meta: "Coming soon",
-    planned: true,
-  },
-  {
-    category: "eTIMS and tax",
-    title: "eTIMS and invoicing explained for businesses",
-    excerpt: "Who must issue eTIMS invoices, and why it affects when you get paid.",
-    cover: { src: "/images/solutions/invoice-run-tablet.jpg", alt: "PayServe invoice run on a tablet: every invoice issued through KRA eTIMS", photo: true },
-    meta: "Coming soon",
-    planned: true,
-  },
-  {
-    category: "Real estate",
-    title: "How to collect rent with M-Pesa",
-    excerpt: "Paybill references, reminders and matching rent to the right unit.",
-    cover: { src: "/images/solutions/built-for-real-estate.jpg", alt: "Model house beside rising stacks of coins and a rent notebook", photo: true },
-    meta: "Coming soon",
-    planned: true,
-  },
-  {
-    category: "Customer stories",
-    title: "How Altura gets paid on time, every month",
-    excerpt: "From manual invoicing to payment status per unit as payments arrive.",
-    cover: { src: "/images/projects/altura.jpg", alt: "Altura tower, Upper Hill, at dusk", photo: true },
-    meta: "Coming soon",
-    planned: true,
-  },
-];
-
 export const blogCategories = [
   "All", "Getting paid on time", "eTIMS and tax", "Real estate", "Smart meters", "Water loss", "Customer stories",
 ];

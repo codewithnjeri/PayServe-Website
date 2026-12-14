@@ -33,7 +33,7 @@ export const stories: Story[] = [
     photoSize: [494, 619],
     focus: "object-[center_15%]",
     detail: "500 smart power meters billed every month, invoices out on time, every payment matched to its unit, and late payers spotted early.",
-    link: { href: "/real-estate#case", label: "Read the Altura case study" },
+    link: { href: "/blog/altura-smart-power-meters-upper-hill-nairobi", label: "Read the Altura case study" },
   },
   {
     slug: "northlands-heights",

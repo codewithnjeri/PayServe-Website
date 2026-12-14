@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import type { SearchEntry } from "@/lib/search-index";
 import { cx } from "./ui";
+import { track } from "@/lib/track";
 
 // Lower case, no accents; "M-Pesa" matches "mpesa" and "m pesa".
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -83,6 +84,7 @@ export function SiteSearch({ className }: { className?: string }) {
   }, [index, q]);
 
   const go = (href: string) => {
+    track("Search", { query: q.trim().slice(0, 60), result: href });
     close();
     router.push(href);
   };
@@ -151,7 +153,7 @@ export function SiteSearch({ className }: { className?: string }) {
                 <li key={`${r.kind}-${r.href}-${r.title}`} id={`site-search-${i}`} role="option" aria-selected={i === active}>
                   <Link
                     href={r.href}
-                    onClick={close}
+                    onClick={() => { track("Search", { query: q.trim().slice(0, 60), result: r.href }); close(); }}
                     onMouseMove={() => setActive(i)}
                     className={cx("group flex items-start gap-3 rounded-xl px-4 py-3", i === active && "bg-navy-50")}
                   >

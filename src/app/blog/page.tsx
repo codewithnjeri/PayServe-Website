@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Container, Section } from "@/components/ui";
-import { blogCategories, plannedPosts, posts } from "@/content/posts";
+import { blogCategories, posts } from "@/content/posts";
 import { site } from "@/lib/site";
 import { BlogGrid } from "./BlogGrid";
 
@@ -24,7 +24,11 @@ export default function BlogPage() {
         </Container>
       </section>
       <Container className="relative -mt-32 pb-24">
-        <BlogGrid posts={Object.values(posts)} planned={plannedPosts} categories={blogCategories} />
+        <BlogGrid
+          posts={Object.values(posts)}
+          // Only topics that have at least one published guide.
+          categories={blogCategories.filter((c) => c === "All" || Object.values(posts).some((p) => p.category === c))}
+        />
       </Container>
       <Section tone="surface" className="py-14">
         <form className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between" action="#">

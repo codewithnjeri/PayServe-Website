@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function SmartWaterMetersPage() {
   return (
     <ProductDetail
+      path="/smart-meters/water"
       crumb={<><Link href="/real-estate" className="hover:underline">Real Estate</Link> / <Link href="/smart-meters" className="hover:underline">Smart Meters</Link> / Smart Water Meters</>}
       title={<>Smart water meters that <em className="font-serif italic text-accent-600">bill every drop.</em></>}
       intro="Prepaid or postpaid water meters, read remotely and billed automatically, with every M-Pesa and bank payment matched to the right unit."

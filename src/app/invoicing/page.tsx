@@ -40,7 +40,7 @@ export default function InvoicingPage() {
     <>
       <PageHero
         crumb="Products · for every business"
-        title={<>Stop chasing invoices. <span className="text-accent">Start getting paid.</span></>}
+        title={<>Stop chasing invoices. <span className="text-accent-600">Start getting paid.</span></>}
         intro="Send every invoice on time, follow up automatically, and choose whether PayServe collects for you."
         actions={<>
           <Button href="/book-demo" variant="accent" className="min-h-14 px-8 text-base">Book a Demo</Button>

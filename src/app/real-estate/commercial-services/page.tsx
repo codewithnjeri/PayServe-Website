@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function CommercialServicesPage() {
   return (
     <ProductDetail
+      path="/real-estate/commercial-services"
       crumb={<><Link href="/real-estate" className="hover:underline">Real Estate</Link> / Commercial Services (VAS)</>}
       title={<>Extra services for residents, <em className="font-serif italic text-accent-600">booked and billed.</em></>}
       intro="Offer residents services such as housekeeping, booked from the resident portal, delivered by your team or partners, and billed to their account."

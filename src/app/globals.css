@@ -23,17 +23,17 @@
   --color-navy-50: #f2f5fd;
   --color-brand: #001858;
   --color-accent: #f09820;
-  --color-accent-600: #d9820c;
+  --color-accent-600: #b06308; /* text on white passes WCAG AA (4.5:1); was #d9820c */
   --color-accent-50: #fdf3e2;
   --color-label: #a36519;
   --color-sky: #4cc3ff;
   --color-ink: #162340;
   --color-body: #4a5568;
-  --color-muted: #6b7280;
+  --color-muted: #5f6672; /* 4.5:1 on white and on the cream surface; was #6b7280 */
   --color-line: #e2e5ea;
   --color-surface: #f8f6f1;
   --color-record: #ecf1f4;
-  --color-success: #16a34a;
+  --color-success: #166534; /* 4.5:1+ on white and on its own pale green badge; was #16a34a */
 
   /* gentler corners, closer to the document's flat panels */
   --radius-2xl: 0.75rem;
@@ -44,10 +44,16 @@
 
   --animate-marquee: marquee 50s linear infinite;
   --animate-rise: rise 0.7s ease both;
+  /* First paint: slide up without starting invisible, so the headline counts as shown at once (faster LCP). */
+  --animate-lift: lift 0.6s ease both;
 
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
+  }
+  @keyframes lift {
+    from { transform: translateY(12px); }
+    to { transform: none; }
   }
   @keyframes rise {
     from { opacity: 0; transform: translateY(16px); }
@@ -85,12 +91,15 @@ h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; letter-spacin
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .no-scrollbar { scrollbar-width: none; }
 
-/* Blend the left edge of the hero photo into the copy column. */
+/* Blend the hero photo into the copy column and the logo strip below. */
 @media (min-width: 64rem) {
   .hero-photo-fade {
     --fade: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.06) 4%, rgb(0 0 0 / 0.22) 8%, rgb(0 0 0 / 0.48) 12%, rgb(0 0 0 / 0.74) 16%, rgb(0 0 0 / 0.92) 20%, #000 23%);
-    -webkit-mask-image: var(--fade);
-    mask-image: var(--fade);
+    --bottom-fade: linear-gradient(to top, transparent, #000 4rem);
+    -webkit-mask-image: var(--fade), var(--bottom-fade);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--fade), var(--bottom-fade);
+    mask-composite: intersect;
   }
 
 }
@@ -139,6 +148,8 @@ h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; letter-spacin
 /* Blue theme: the whole site in PayServe blue (stored as data-theme="navy") */
 [data-theme="navy"] {
   color-scheme: dark;
+  --color-accent-600: #f6b25e;
+  --color-success: #4ade80;
   --page-bg: #0b2a80;
   --card-bg: #1a3c9e;
   --chrome-bg: #001858;
@@ -156,6 +167,8 @@ h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; letter-spacin
 /* Dark theme: near-black */
 [data-theme="dark"] {
   color-scheme: dark;
+  --color-accent-600: #f0a040;
+  --color-success: #4ade80;
   --page-bg: #070d1f;
   --card-bg: #0e1730;
   --chrome-bg: #050b22;
@@ -182,13 +195,15 @@ h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; letter-spacin
   --color-navy-50: #f2f5fd;
   --color-navy-100: #e6ecfa;
   --color-accent-50: #fff6e8;
+  --color-accent-600: #b06308;
+  --color-success: #166534;
 }
 
 :is([data-theme="dark"], [data-theme="navy"]) :is(.bg-white, .focus\:bg-white:focus):not(.light-island, .light-island *) { background-color: var(--card-bg); }
 /* full-width page sections take the page colour; cards and panels inside them keep the card colour */
 :is([data-theme="dark"], [data-theme="navy"]) section.bg-white:not(.light-island):not(.light-island *) { background-color: var(--page-bg); }
-:is([data-theme="dark"], [data-theme="navy"]) :is(.text-navy-900, .text-navy-800, .hover\:text-navy-900:hover):not(.light-island, .light-island *) { color: #a9bdf5; }
-:is([data-theme="dark"], [data-theme="navy"]) :is(.text-navy-700, .hover\:text-navy-700:hover):not(.light-island, .light-island *) { color: #c3d1fa; }
+:is([data-theme="dark"], [data-theme="navy"]) :is(.text-navy-900, .text-navy-800, .hover\:text-navy-900:hover):not(.light-island, .light-island *) { color: #c3d1fa; } /* 4.5:1 on the blue theme's cards */
+:is([data-theme="dark"], [data-theme="navy"]) :is(.text-navy-700, .hover\:text-navy-700:hover):not(.light-island, .light-island *) { color: #d2ddfb; }
 :is([data-theme="dark"], [data-theme="navy"]) :is(.border-navy-900, .border-navy-800, .hover\:border-navy-800:hover):not(.light-island, .light-island *) { border-color: #a9bdf5; }
 :is([data-theme="dark"], [data-theme="navy"]) :is(.hover\:bg-navy-900:hover, .bg-navy-900).text-navy-900 { color: #fff; }
 

@@ -7,6 +7,8 @@ import type { PostCard } from "@/content/types";
 import { Button, Container, cx, Heading, Section, TextLink } from "./ui";
 import { ImageSlot } from "./visuals";
 import { Carousel } from "./interactive";
+import { JsonLd } from "./json-ld";
+import { faqPage } from "@/lib/structured-data";
 
 /* Interior page hero, RealPage-style: dark gradient band with breadcrumb, headline, CTAs, visual. */
 export function PageHero({
@@ -15,7 +17,7 @@ export function PageHero({
   return (
     <section className="border-b border-line bg-white relative overflow-hidden">
       <Container className="relative grid items-center gap-12 py-20 lg:grid-cols-[1.05fr_1fr] lg:py-24">
-        <div className="animate-rise">
+        <div className="animate-lift">
           <p className="mb-5 text-xs font-bold uppercase tracking-[0.16em] text-navy-700">{crumb}</p>
           <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-6xl">{title}</h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-body">{intro}</p>
@@ -41,6 +43,8 @@ export function PageHero({
 export function Faq({ items, title = "Questions businesses ask us", id = "faq" }: { items: { q: string; a: ReactNode }[]; title?: string; id?: string }) {
   return (
     <Section id={id} tone="surface">
+      {/* FAQ markup for search engines, for answers that are plain text. */}
+      <JsonLd data={faqPage(items.filter((f): f is { q: string; a: string } => typeof f.a === "string"))} />
       <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
         <Heading eyebrow="Questions" title={title} intro={<>Can&apos;t find your answer? <Link className="font-semibold text-navy-800 underline underline-offset-4" href="/book-demo">Talk to our team</Link>.</>} />
         <div className="divide-y divide-line rounded-2xl border border-line bg-white">
@@ -127,7 +131,7 @@ export function ProjectsCarousel({ filter = "All" }: { filter?: string }) {
   return (
     <Carousel label="Latest projects">
       {list.map((p, i) => (
-        <article key={p.name} className="group w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[31%]">
+        <article key={p.name} data-tags={`|${p.tags.join("|")}|`} className="group w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[31%]">
           <ImageSlot label={p.image ? p.name : `Photo: ${p.name}`} src={p.image} icon="building" tone={i} className="aspect-[4/3]" />
           <h3 className="mt-4 text-lg font-bold">{p.name}</h3>
           <p className="mt-1 text-sm text-muted">{p.tags.join(" · ")}</p>

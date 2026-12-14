@@ -43,7 +43,7 @@ export default function NewTicketPage() {
             <p className="font-bold">How fast we reply</p>
             <dl className="mt-4 space-y-3 text-sm">
               {sla.map(([k, v, c]) => (
-                <div key={k} className="flex items-center gap-3"><span className={`size-2.5 rounded-full ${c}`} /><dt className="w-16 font-semibold">{k}</dt><dd className="text-body">{v}</dd></div>
+                <div key={k} className="flex items-center gap-3"><dt className="flex w-[5.25rem] items-center gap-3 font-semibold"><span aria-hidden className={`size-2.5 shrink-0 rounded-full ${c}`} />{k}</dt><dd className="text-body">{v}</dd></div>
               ))}
             </dl>
             {/* TODO: add business hours here once PayServe confirms them. */}

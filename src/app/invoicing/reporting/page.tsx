@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function ReportingPage() {
   return (
     <ProductDetail
+      path="/invoicing/reporting"
       crumb={<><Link href="/invoicing" className="hover:underline">Products</Link> / Reporting and Accounting Sync</>}
       title={<>Your books, <em className="font-serif italic text-accent-600">always current.</em></>}
       intro="Invoices and payments post to your accounting system as they happen, and reports show who owes what and for how long, so you can act before month-end."

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function ResidentPortalPage() {
   return (
     <ProductDetail
+      path="/real-estate/resident-portal"
       crumb={<><Link href="/real-estate" className="hover:underline">Real Estate</Link> / Resident Portal and Mobile Access</>}
       title={<>Bills, payments and requests, <em className="font-serif italic text-accent-600">in one app.</em></>}
       intro="Residents pay, see every charge and log requests from their phone. Landlords and owners track rent, service charge and arrears in real time."

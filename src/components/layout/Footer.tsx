@@ -17,7 +17,7 @@ export function Footer() {
             <ul className="mt-6 space-y-3 text-sm">
               <li><AddressMenu onDark /></li>
               <li><a href={`tel:${site.phone.replace(/\s/g, "")}`} aria-label={`Call PayServe on ${site.phone}`} className="flex items-center gap-3 hover:text-white"><PhoneAppIcon />{site.phone}</a></li>
-              <li><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat with PayServe on WhatsApp" className="flex items-center gap-3 hover:text-white"><WhatsAppIcon />WhatsApp us</a></li>
+              <li><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us: chat with PayServe on WhatsApp" className="flex items-center gap-3 hover:text-white"><WhatsAppIcon />WhatsApp us</a></li>
               <li><a href={`mailto:${site.email}`} aria-label={`Email PayServe at ${site.email}`} className="flex items-center gap-3 hover:text-white"><MailAppIcon />{site.email}</a></li>
             </ul>
           </div>

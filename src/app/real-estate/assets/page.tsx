@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 export default function AssetsPage() {
   return (
     <ProductDetail
+      path="/real-estate/assets"
       crumb={<><Link href="/real-estate" className="hover:underline">Real Estate</Link> / Assets and Spare Parts</>}
       title={<>Every pump, generator and lift, <em className="font-serif italic text-accent-600">with its history.</em></>}
       intro="Keep the history of a pump, generator or lift with the equipment itself. The next technician can find its last service before starting work."

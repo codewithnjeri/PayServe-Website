@@ -94,7 +94,7 @@ export default function Home() {
         </div>
 
         {/* Trust strip sits inside the first screen, so visitors see the logos without scrolling. */}
-        <div className="relative border-t border-line bg-white">
+        <div className="relative bg-white">
           <Container className="pb-5 pt-12">
             <p className="text-center font-display text-lg font-bold text-ink">Trusted by leading African companies</p>
             <div className="mt-4"><BankMarquee large /></div>

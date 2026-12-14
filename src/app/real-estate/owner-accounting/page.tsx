@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 export default function OwnerAccountingPage() {
   return (
     <ProductDetail
+      path="/real-estate/owner-accounting"
       crumb={<><Link href="/real-estate" className="hover:underline">Real Estate</Link> / Owner and Trust Accounting</>}
       title={<>Owner statements <em className="font-serif italic text-accent-600">every line can be traced.</em></>}
       intro="Show owners how collections, charges and deductions affect their statements. Finance can trace each line back to the property or unit."

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function BookingsPage() {
   return (
     <ProductDetail
+      path="/real-estate/bookings"
       crumb={<><Link href="/real-estate" className="hover:underline">Real Estate</Link> / Booking Management</>}
       title={<>Shared amenities, <em className="font-serif italic text-accent-600">booked and billed.</em></>}
       intro="Residents and tenants book halls, meeting rooms, courts and event spaces from the resident portal. No double bookings, and any hire charge goes straight to their account."

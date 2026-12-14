@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function BillingPage() {
   return (
     <ProductDetail
+      path="/invoicing/billing"
       crumb={<><Link href="/invoicing" className="hover:underline">Products</Link> / Invoicing and Billing</>}
       title={<>Send the right invoice, <em className="font-serif italic text-accent-600">on time, every time.</em></>}
       intro="Hundreds or thousands of recurring, scheduled or single invoices in one run, each issued through KRA eTIMS and sent to your customers the same morning."

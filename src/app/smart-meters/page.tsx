@@ -23,7 +23,7 @@ export default function SmartMetersPage() {
     <>
       <PageHero
         crumb="Smart Meters · real estate and utilities"
-        title={<>Smart meters that <span className="text-accent">bill themselves.</span></>}
+        title={<>Smart meters that <span className="text-accent-600">bill themselves.</span></>}
         intro="Water and power read remotely, billed automatically and paid by M-Pesa. Plus smart access control that keeps your gate secure."
         actions={<>
           <Button href="/book-demo?for=real-estate" variant="accent" className="min-h-14 px-8 text-base">Book a Demo</Button>

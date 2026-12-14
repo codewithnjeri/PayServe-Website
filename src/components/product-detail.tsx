@@ -4,6 +4,17 @@ import type { ReactNode } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Button, cx, Heading, Section, TextLink } from "./ui";
 import { CtaBand, Faq, PageHero } from "./sections";
+import { JsonLd } from "./json-ld";
+import { pageTitle } from "@/lib/search-index";
+import { breadcrumbs, service } from "@/lib/structured-data";
+
+const sections: Record<string, { name: string; path: string }> = {
+  "real-estate": { name: "Real Estate", path: "/real-estate" },
+  for: { name: "Real Estate", path: "/real-estate" },
+  invoicing: { name: "Invoicing", path: "/invoicing" },
+  "smart-meters": { name: "Smart Meters", path: "/smart-meters" },
+  "access-control": { name: "Access Control", path: "/access-control" },
+};
 
 /* Shared layout for single-product pages (meters, rent collection, invoicing and property operations modules). */
 export type ProductDetailProps = {
@@ -26,6 +37,10 @@ export type ProductDetailProps = {
   stepsTitle?: string;
   faqTitle?: string;
   related?: { title: string; text: string; href: string }[];
+  /** The page's own address, for the breadcrumb and service markup search engines read. */
+  path?: string;
+  /** Name in that markup; defaults to the page's title in site search. */
+  name?: string;
 };
 
 export function ProductDetail({
@@ -35,9 +50,21 @@ export function ProductDetail({
   stepsTitle,
   faqTitle = "Questions property teams ask",
   related,
+  path,
+  name,
 }: ProductDetailProps) {
+  const label = name ?? (path ? pageTitle(path) : undefined);
+  const section = path ? sections[path.split("/")[1]] : undefined;
   return (
     <>
+      {path && label && (
+        <JsonLd
+          data={[
+            breadcrumbs([...(section ? [section] : []), { name: label, path }]),
+            service({ name: label, description: intro, path }),
+          ]}
+        />
+      )}
       <PageHero
         crumb={crumb}
         title={title}

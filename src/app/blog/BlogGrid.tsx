@@ -9,11 +9,10 @@ import type { PostCard } from "@/content/types";
 
 const mediaCategory = "Media coverage";
 
-export function BlogGrid({ posts, planned, categories }: { posts: PostCard[]; planned: PostCard[]; categories: string[] }) {
+export function BlogGrid({ posts, categories }: { posts: PostCard[]; categories: string[] }) {
   const [cat, setCat] = useState("All");
   const match = (p: PostCard) => cat === "All" || p.category === cat || (cat === "Smart meters" && p.category === "Smart meters");
   const live = posts.filter(match);
-  const next = planned.filter(match);
   return (
     <>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
@@ -26,7 +25,7 @@ export function BlogGrid({ posts, planned, categories }: { posts: PostCard[]; pl
       </div>
       {cat !== mediaCategory && <div className="relative z-10 mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {live.map((p) => <PostCardView key={p.title} post={p} size="lg" />)}
-        {live.length === 0 && <p className="rounded-2xl border border-line bg-white p-8 text-body md:col-span-3">No published guides in this topic yet. See what is coming next below.</p>}
+        {live.length === 0 && <p className="rounded-2xl border border-line bg-white p-8 text-body md:col-span-3">No guides in this topic yet.</p>}
       </div>}
       {(cat === "All" || cat === mediaCategory) && (
         <section className="mt-16" aria-labelledby="blog-media-heading">
@@ -48,14 +47,6 @@ export function BlogGrid({ posts, planned, categories }: { posts: PostCard[]; pl
             )))}
           </ul>
         </section>
-      )}
-      {next.length > 0 && (
-        <div className="mt-20">
-          <h2 className="text-2xl font-extrabold text-ink">Coming next</h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {next.map((p) => <PostCardView key={p.title} post={p} />)}
-          </div>
-        </div>
       )}
     </>
   );

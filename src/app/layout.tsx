@@ -4,6 +4,9 @@ import { Header } from "@/components/layout/Header";
 import { ChatButton, Footer } from "@/components/layout/Footer";
 import { OfferBar } from "@/components/interactive";
 import { offer } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
+import { organization, website } from "@/lib/structured-data";
+import { Analytics } from "@/components/analytics";
 
 export const metadata: Metadata = {
   title: {
@@ -14,6 +17,9 @@ export const metadata: Metadata = {
   description:
     "PayServe is property management software for Kenya: rent and service charge billing, smart water and power metering, M-Pesa and bank collections, and visitor access control. Plus invoicing that gets any business paid on time.",
   metadataBase: new URL("https://payserve.co.ke"),
+  // Link previews: each page also has its own opengraph-image (title on a navy PayServe card).
+  openGraph: { siteName: "PayServe", locale: "en_KE", type: "website" },
+  twitter: { card: "summary_large_image", site: "@PayServeKE" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -28,6 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="flex min-h-full flex-col">
+        <JsonLd data={[organization, website]} />
+        <Analytics />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
           Skip to content
         </a>

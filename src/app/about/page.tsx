@@ -46,7 +46,7 @@ export default function AboutPage() {
         <ul className="mt-8 space-y-4 text-body">
           <li><AddressMenu below /></li>
           <li><a href={`tel:${site.phone.replace(/\s/g, "")}`} aria-label={`Call PayServe on ${site.phone}`} className="flex items-center gap-3 hover:text-navy-800"><PhoneAppIcon />{site.phone}</a></li>
-          <li><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat with PayServe on WhatsApp" className="flex items-center gap-3 hover:text-navy-800"><WhatsAppIcon />WhatsApp us</a></li>
+          <li><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us: chat with PayServe on WhatsApp" className="flex items-center gap-3 hover:text-navy-800"><WhatsAppIcon />WhatsApp us</a></li>
           <li><a href={`mailto:${site.salesEmail}`} aria-label={`Email PayServe sales at ${site.salesEmail}`} className="flex items-center gap-3 hover:text-navy-800"><MailAppIcon />{site.salesEmail}</a></li>
         </ul>
       </Section>

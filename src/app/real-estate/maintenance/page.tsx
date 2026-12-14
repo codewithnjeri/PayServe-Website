@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function MaintenancePage() {
   return (
     <ProductDetail
+      path="/real-estate/maintenance"
       crumb={<><Link href="/real-estate" className="hover:underline">Real Estate</Link> / Maintenance and Incidents</>}
       title={<>Every repair, <em className="font-serif italic text-accent-600">tracked to closure.</em></>}
       intro="Residents log requests from the resident portal. Your team assigns, tracks and closes each one from one dashboard, with every incident on record."
