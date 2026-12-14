@@ -9,6 +9,7 @@ export const site = {
   urgentLine: "+254 7XX XXX XXX", // TODO: confirm urgent support line
   email: "info@payserve.co.ke",
   salesEmail: "sales@payserve.co.ke",
+  supportEmail: "support@payserve.co.ke",
   address: ["6th Floor, Northern Tower", "Kenrail Towers, Ring Road", "Westlands, Nairobi"],
   social: {
     linkedin: "https://www.linkedin.com/company/payserve/",
