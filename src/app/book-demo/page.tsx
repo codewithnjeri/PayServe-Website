@@ -38,7 +38,7 @@ export default function BookDemoPage() {
           <div className="mt-10 border-t border-line pt-6">
             <p className="text-sm text-body">Trusted by property companies billing {site.unitsBilled} units across East Africa</p>
             <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2 font-display text-xl font-extrabold text-body">
-              {[["Northlands", "northlands-heights"], ["Altura", "altura"], ["Sarit Center", "sarit-center"]].map(([name, slug]) => (
+              {[["Northlands", "northlands-heights"], ["Altura", "altura"], ["Sarit Centre", "sarit-center"]].map(([name, slug]) => (
                 <Link key={slug} href={`/stories/${slug}`} className="underline-offset-4 transition-colors hover:text-navy-800 hover:underline">{name}</Link>
               ))}
             </div>

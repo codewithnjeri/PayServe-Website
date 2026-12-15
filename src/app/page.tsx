@@ -40,8 +40,8 @@ const stats = [
 // Client photo tiles under the proof numbers. Photos live in public/images/projects.
 const clients = [
   { name: "Altura", type: "Mixed-use", photo: "/images/projects/altura.jpg" },
-  { name: "Sarit Center", type: "Commercial", photo: "/images/projects/sarit-centre.jpg" },
-  { name: "Yaya Center", type: "Commercial", photo: "/images/projects/yaya-center.jpg" },
+  { name: "Sarit Centre", type: "Commercial", photo: "/images/projects/sarit-centre.jpg" },
+  { name: "Yaya Centre", type: "Commercial", photo: "/images/projects/yaya-center.jpg" },
   { name: "JJ Tower", type: "Mixed-use", photo: "/images/projects/jj-tower.jpg" },
   { name: "Mumwe Gardens", type: "Gated community", photo: "/images/projects/mumwe-gardens.jpg" },
 ];
@@ -194,7 +194,7 @@ export default function Home() {
         <Heading eyebrow="Latest projects" title="See our latest projects" />
         <div className="mt-2"><ProjectsCarousel /></div>
         <p className="mt-6 text-body">
-          {site.unitsBilled} units across East Africa, including Sarit Center, Yaya Center and Northlands Heights.{" "}
+          {site.unitsBilled} units across East Africa, including Sarit Centre, Yaya Centre and Northlands Heights.{" "}
           <TextLink href="/real-estate">Explore real estate solutions</TextLink>
         </p>
         <p className="mt-3">

@@ -75,7 +75,7 @@ export const propertyTypes: PropertyType[] = [
     headline: "Commercial property management software for Kenya.",
     intro: "Manage office and commercial property workflows with PayServe: tenant accounts, lease billing, utilities, maintenance and visitor access. Property teams can review charges and payments while running the daily services tenants rely on.",
     photo: "/images/projects/sarit-centre.jpg",
-    photoAlt: "Sarit Center, Westlands",
+    photoAlt: "Sarit Centre, Westlands",
     photoPos: "object-[70%_center]",
     features: [
       { title: "Lease management", text: "Lease alerts and renewals handled in one place." },
@@ -90,7 +90,7 @@ export const propertyTypes: PropertyType[] = [
     projectTag: "Commercial Buildings",
     links: [
       { label: "Access control", href: "/access-control" },
-      { label: "Sarit Center story", href: "/stories/sarit-center" },
+      { label: "Sarit Centre story", href: "/stories/sarit-center" },
     ],
   },
   {

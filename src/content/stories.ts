@@ -45,9 +45,9 @@ export const stories: Story[] = [
   },
   {
     slug: "sarit-center",
-    org: "Sarit Center",
-    type: "Commercial",
-    quote: "Rent, service charge and utilities billed to every shop on the same day each month, with payments matched to each tenant.",
+    org: "Sarit Centre",
+    type: "Shopping centre, Westlands",
+    quote: "At Sarit Centre in Westlands, PayServe supplied customer and loyalty management software. The project centres on the relationship between the mall and its shoppers.",
     photo: "/images/projects/sarit-centre.jpg",
     photoSize: [1200, 800],
   },

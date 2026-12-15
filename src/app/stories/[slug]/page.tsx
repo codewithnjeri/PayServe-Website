@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { describe } from "@/lib/seo";
+import { LongStoryView } from "@/components/story-long";
+import { storyLong } from "@/content/story-long";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { stories } from "@/content/stories";
-import { Heading, Section, TextLink } from "@/components/ui";
+import { Button, Heading, Section, TextLink } from "@/components/ui";
 import { CtaBand } from "@/components/sections";
 import { StoryCard } from "@/components/story-card";
 import { Carousel } from "@/components/interactive";
@@ -35,12 +37,14 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
   const s = stories[i];
   const others = stories.filter((x) => x.slug !== slug)
     .sort((a, b) => Number(b.type === s.type) - Number(a.type === s.type))
-    .slice(0, 3);
+    .slice(0, 6);
   const Summary = s.isQuote ? "blockquote" : "p";
+  const long = storyLong[s.slug];
 
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: "Clients and Projects", path: "/projects" }, { name: s.org, path: `/stories/${s.slug}` }])} />
+      {long ? <LongStoryView s={s} l={long} /> : <>
       {/* Photo on the left, the story on the right (photo above the words on phones) */}
       <Section>
         <div className={s.photo ? "grid items-start gap-10 lg:grid-cols-2 lg:gap-16" : "mx-auto max-w-3xl"}>
@@ -74,14 +78,25 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
           </div>
         </div>
       </Section>
+      </>}
 
       {/* Other stories */}
       <Section tone="surface">
-        <Heading eyebrow="Client stories" title="More client stories" />
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <Heading eyebrow="Client stories" title="More client stories" />
+          <Button href="/projects#directory" variant="outline">See all {stories.length} client stories</Button>
+        </div>
         <Carousel label="More client stories" className="mt-4">
           {others.map((o) => (
             <StoryCard key={o.slug} story={o} className="w-[88%] shrink-0 snap-start sm:w-[60%] lg:w-[46%]" />
           ))}
+          {/* Last card: the full, searchable list on the Clients and Projects page */}
+          <Link href="/projects#directory" className="group flex w-[88%] shrink-0 snap-start flex-col justify-center rounded-2xl border-2 border-dashed border-navy-800 p-8 text-center transition-colors hover:border-accent hover:bg-white sm:w-[60%] lg:w-[46%] dark:border-line dark:hover:bg-transparent">
+            <span className="font-display text-5xl font-bold text-accent-600">{stories.length}</span>
+            <span className="mt-2 text-xl font-bold text-ink">See all client stories</span>
+            <span className="mt-2 text-body">Search and filter every client and project by service and type.</span>
+            <span className="mt-5 inline-flex items-center justify-center gap-1.5 font-semibold text-navy-800 dark:text-ink">Browse all <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></span>
+          </Link>
         </Carousel>
       </Section>
 
