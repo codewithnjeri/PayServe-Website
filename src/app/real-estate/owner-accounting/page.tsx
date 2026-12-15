@@ -5,8 +5,9 @@ import { ProductDetail, ProductPhoto } from "@/components/product-detail";
 // Wording follows the "Owner and trust accounting" module in the PayServe Quotation Master (pages 14-15).
 
 export const metadata: Metadata = {
-  title: "Owner and Trust Accounting: owner statements and remittances",
-  description: "Show owners how collections, fees and deductions affect their statements, keep the landlord ledger separate from the operating account, and match every remittance.",
+  title: "Owner and Trust Accounting for Landlords",
+  description: "Owner statements that show collections, fees and deductions, a landlord ledger kept apart from the operating account, and every remittance matched.",
+  alternates: { canonical: "/real-estate/owner-accounting" },
 };
 
 export default function OwnerAccountingPage() {

@@ -5,8 +5,9 @@ import { ProductDetail } from "@/components/product-detail";
 
 // Copy follows this site's billing section and PayServe's published Lease and Levy Management page.
 export const metadata: Metadata = {
-  title: "Rent Collection: rent, service charge and levies, billed and collected",
+  title: "Rent Collection Software Kenya",
   description: "Bill rent, service charge and levies from each tenant's start date, remind tenants automatically, and match every M-Pesa and bank payment to the right unit.",
+  alternates: { canonical: "/real-estate/rent-collection" },
 };
 
 export default function RentCollectionPage() {

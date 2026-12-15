@@ -4,8 +4,9 @@ import { ProductDetail, ProductPhoto } from "@/components/product-detail";
 import { faqs } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Reporting and Accounting Sync: your books, always current",
+  title: "Reporting and Accounting Sync",
   description: "Invoices and payments post to QuickBooks, Sage, Xero, Zoho Books, Odoo and more, with reports on who owes what and for how long.",
+  alternates: { canonical: "/invoicing/reporting" },
 };
 
 export default function ReportingPage() {

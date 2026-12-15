@@ -7,8 +7,9 @@ import { CtaBand, Faq, PageHero, Testimonial } from "@/components/sections";
 import { faqs, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Built for businesses that send a lot of invoices",
+  title: "Invoicing for businesses with many customers",
   description: "PayServe automates invoicing, reminders and payment matching for real estate, distribution, logistics, security and professional services.",
+  alternates: { canonical: "/invoicing/industries" },
 };
 
 const fits = [

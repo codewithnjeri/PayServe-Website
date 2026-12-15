@@ -4,8 +4,9 @@ import Link from "next/link";
 import { ProductDetail } from "@/components/product-detail";
 
 export const metadata: Metadata = {
-  title: "Smart Water Meters Kenya: prepaid or postpaid, read remotely",
-  description: "Smart water meters for apartments and estates in Kenya: prepaid or postpaid, read remotely and billed automatically, with every M-Pesa payment matched to the right unit.",
+  title: "Smart Water Meters Kenya: prepaid or postpaid",
+  description: "Smart water meters for Kenyan apartments and estates: prepaid or postpaid, read remotely, billed automatically and every M-Pesa payment matched.",
+  alternates: { canonical: "/smart-meters/water" },
 };
 
 export default function SmartWaterMetersPage() {

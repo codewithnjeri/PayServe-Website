@@ -3,8 +3,9 @@ import Link from "next/link";
 import { ProductDetail, ProductPhoto } from "@/components/product-detail";
 
 export const metadata: Metadata = {
-  title: "Booking Management: shared amenities booked and billed",
+  title: "Amenity Booking Management for Properties",
   description: "Residents book gyms, halls, meeting rooms and event spaces from the resident portal, and any hire charge is billed to their account.",
+  alternates: { canonical: "/real-estate/bookings" },
 };
 
 export default function BookingsPage() {

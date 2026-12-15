@@ -71,7 +71,7 @@ export function HeroSlider() {
       aria-label="What PayServe does"
     >
       {/* Names the slide that is showing; changes with the slides. */}
-      <p key={`label-${s.key}`} className={cx(enter, "mb-6 text-xs font-bold uppercase tracking-[0.24em] text-label sm:text-sm")} aria-hidden>{s.tab}</p>
+      <p key={`label-${s.key}`} className={cx(enter, "mb-6 hidden text-xs font-bold uppercase tracking-[0.24em] text-label sm:block sm:text-sm")} aria-hidden>{s.tab}</p>
 
       <div role="tablist" aria-label="Choose a product" className="flex flex-wrap gap-2">
         {slides.map((x, n) => (
@@ -84,7 +84,7 @@ export function HeroSlider() {
             aria-controls="hero-slide"
             onClick={() => { setMoved(true); setI(n); }}
             className={cx(
-              "relative overflow-hidden rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
+              "relative overflow-hidden rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition-colors sm:px-4 sm:py-2 sm:text-sm",
               n === i ? "border-accent bg-accent text-navy-950" : "border-line text-ink/80 hover:border-navy-800 hover:text-ink",
             )}
           >
@@ -97,16 +97,16 @@ export function HeroSlider() {
       </div>
 
       <div id="hero-slide" role="tabpanel" aria-labelledby={`hero-tab-${s.key}`} aria-live={paused ? "polite" : "off"} key={s.key} className={cx("@container", enter)}>
-        <h1 className="mt-8 text-[min(4.1rem,8.5cqi)] font-extrabold leading-[1.08] text-ink">
+        <h1 className="mt-5 text-[min(4.1rem,8.5cqi,9svh)] sm:mt-8 font-extrabold leading-[1.08] text-ink">
           <span className="block whitespace-nowrap">{s.title[0]}</span>{" "}
           <em className="block whitespace-nowrap font-serif italic text-accent-600">{s.title[1]}</em>
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-body">
+        <p className="mt-3 max-w-xl text-base leading-relaxed text-body sm:mt-6 sm:text-lg">
           {typeof s.text === "string" ? s.text : <>{s.text[0]}<br />{s.text[1]}</>}
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Link href="/book-demo" className="inline-flex min-h-14 items-center justify-center rounded-full bg-accent px-8 text-base font-semibold text-navy-950 transition-colors hover:bg-accent-600">Book a Demo</Link>
-          <Link href={s.href} className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-full border-2 border-navy-900 px-7 text-base font-semibold text-navy-900 transition-colors hover:bg-navy-900 hover:text-white">
+        <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3">
+          <Link href="/book-demo" className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-5 text-[15px] font-semibold sm:min-h-14 sm:px-8 sm:text-base text-navy-950 transition-colors hover:bg-accent-600">Book a Demo</Link>
+          <Link href={s.href} className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-navy-900 px-5 text-[15px] font-semibold sm:min-h-14 sm:px-7 sm:text-base text-navy-900 transition-colors hover:bg-navy-900 hover:text-white">
             {s.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
           </Link>
         </div>

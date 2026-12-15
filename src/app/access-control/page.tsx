@@ -7,8 +7,9 @@ import { ImageSlot, QrPass } from "@/components/visuals";
 import { CtaBand, PageHero } from "@/components/sections";
 
 export const metadata: Metadata = {
-  title: "Visitor and Access Control for Kenyan properties",
-  description: "Visitor and access control for Kenyan apartments, estates and offices: residents invite guests by QR code or one-time PIN, guards verify them in seconds, and every entry is logged.",
+  title: "Visitor and Access Control Kenya",
+  description: "Visitor and access control for Kenyan apartments, estates and offices: guests invited by QR code or PIN, checked in seconds, every entry logged.",
+  alternates: { canonical: "/access-control" },
 };
 
 const steps = [

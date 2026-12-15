@@ -11,8 +11,9 @@ import { faqs, site } from "@/lib/site";
 import { posts } from "@/content/posts";
 
 export const metadata: Metadata = {
-  title: "Property Management Software Kenya: rent, service charge, meters and gate",
-  description: "Property management software for Kenyan developers, managers and estates: rent and service charge billing, smart water and power meters, gate access control and property operations on one platform.",
+  title: "Property Management Software Kenya",
+  description: "Property management software for Kenyan developers, managers and estates: rent and service charge billing, smart meters and gate access on one platform.",
+  alternates: { canonical: "/real-estate" },
 };
 
 const compare: [string, string, string][] = [

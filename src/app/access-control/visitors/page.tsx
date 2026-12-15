@@ -8,8 +8,9 @@ import { CtaBand, Faq, PageHero } from "@/components/sections";
 
 // Copy follows PayServe's published Visitor & Access Control Management page.
 export const metadata: Metadata = {
-  title: "Visitor Management: QR visitor access for properties",
+  title: "Visitor Management: QR access for properties",
   description: "Coordinate visitor registration, QR entry approvals and access records for apartments, gated communities and commercial buildings.",
+  alternates: { canonical: "/access-control/visitors" },
 };
 
 const features = [

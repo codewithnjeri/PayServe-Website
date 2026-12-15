@@ -9,8 +9,9 @@ import { faqs, insightBullets, ontimeBullets, site } from "@/lib/site";
 import { posts } from "@/content/posts";
 
 export const metadata: Metadata = {
-  title: "Invoicing Software Kenya: eTIMS invoices, reminders and M-Pesa collections",
-  description: "Invoicing software for Kenyan businesses: KRA eTIMS invoices sent on time, automatic reminders by SMS, WhatsApp and email, and M-Pesa and bank payments matched for you.",
+  title: "Invoicing Software Kenya: eTIMS and M-Pesa",
+  description: "Invoicing software for Kenyan businesses: KRA eTIMS invoices sent on time, reminders by SMS, WhatsApp and email, and M-Pesa payments matched for you.",
+  alternates: { canonical: "/invoicing" },
 };
 
 const tour = [

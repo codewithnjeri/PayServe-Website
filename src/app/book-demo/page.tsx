@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Book a Demo",
   description: "See PayServe with your own invoices. Three quick details and we will set up a demo around your business.",
+  alternates: { canonical: "/book-demo" },
 };
 
 export default function BookDemoPage() {

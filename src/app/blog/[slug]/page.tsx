@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { describe, shortTitle } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,7 +20,8 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const a = articles.find((x) => x.slug === slug);
   if (!a) return {};
   const card = Object.values(posts).find((p) => p.slug === slug);
-  return { title: a.title, description: card?.excerpt };
+  const path = `/blog/${a.slug}`;
+  return { title: shortTitle(path, a.title), description: describe(path, card?.excerpt ?? a.cta.text), alternates: { canonical: path } };
 }
 
 const route = (href: string) => (href.endsWith(".html") ? `/${href.replace(".html", "")}` : href);
@@ -32,7 +34,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
   // Up to four other posts, same category first.
   const others = Object.values(posts).filter((p) => p.slug !== slug);
   const related = [...others.filter((p) => p.category === a.category), ...others.filter((p) => p.category !== a.category)].slice(0, 4);
-  const url = `https://payserve.co.ke/blog/${a.slug}/`;
+  const url = `https://payserve.co.ke/blog/${a.slug}`;
   const excerpt = Object.values(posts).find((p) => p.slug === slug)?.excerpt ?? a.cta.text;
 
   return (

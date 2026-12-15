@@ -4,8 +4,9 @@ import { ProductDetail, ProductPhoto } from "@/components/product-detail";
 import { faqs } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "PayServe OnTime: automatic payment reminders by SMS, WhatsApp and email",
+  title: { absolute: "PayServe OnTime: automatic payment reminders" },
   description: "Reminders before, on and after every due date, with a Pay now link that opens an M-Pesa prompt. They stop the moment a customer pays.",
+  alternates: { canonical: "/invoicing/ontime" },
 };
 
 export default function OnTimePage() {

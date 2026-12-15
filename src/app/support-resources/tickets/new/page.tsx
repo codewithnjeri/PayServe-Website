@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "@/components/app-icons";
 import { RaiseTicket } from "./RaiseTicket";
 import { loginLinks } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Raise a support ticket" };
+export const metadata: Metadata = { title: "Raise a Support Ticket", description: "Report a problem to the PayServe support team, attach screenshots and choose a priority. Urgent issues get a response within one hour, 24/7.", alternates: { canonical: "/support-resources/tickets/new" } };
 
 const sla = [
   ["Urgent", "1 hour, 24/7", "bg-[#b42318]"],

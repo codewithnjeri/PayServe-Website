@@ -5,8 +5,9 @@ import { site } from "@/lib/site";
 import { BlogGrid } from "./BlogGrid";
 
 export const metadata: Metadata = {
-  title: "Blog: guides to invoicing, getting paid and running property",
+  title: "Blog: invoicing and property management guides",
   description: "Explore PayServe’s guides to invoicing and property management in East Africa, plus news articles and company profiles from other publications.",
+  alternates: { canonical: "/blog" },
 };
 
 export default function BlogPage() {

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s · PayServe",
   },
   description:
-    "PayServe is property management software for Kenya: rent and service charge billing, smart water and power metering, M-Pesa and bank collections, and visitor access control. Plus invoicing that gets any business paid on time.",
+    "PayServe is property management software for Kenya: rent and service charge billing, smart water and power meters, M-Pesa collections and gate access.",
   metadataBase: new URL("https://payserve.co.ke"),
   // Link previews: each page also has its own opengraph-image (title on a navy PayServe card).
   openGraph: { siteName: "PayServe", locale: "en_KE", type: "website" },

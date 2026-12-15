@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { describe } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,7 +19,9 @@ export async function generateMetadata({ params }: PageProps<"/stories/[slug]">)
   const { slug } = await params;
   const s = stories.find((x) => x.slug === slug);
   if (!s) return {};
-  return { title: `${s.org} · Client story`, description: s.quote };
+  const path = `/stories/${s.slug}`;
+  const title = `${s.org} · Client story`.length <= 49 ? `${s.org} · Client story` : s.org; // "· PayServe" is added after
+  return { title, description: describe(path, s.quote), alternates: { canonical: path } };
 }
 
 // The story pages are prerendered from generateStaticParams, so this route waits for its params

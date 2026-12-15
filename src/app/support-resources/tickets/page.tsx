@@ -5,7 +5,7 @@ import { Container } from "@/components/ui";
 import { site } from "@/lib/site";
 import { PortalSignIn } from "./PortalSignIn";
 
-export const metadata: Metadata = { title: "Support tickets" };
+export const metadata: Metadata = { title: "Your Support Tickets", description: "See the PayServe support tickets you have raised from this device, their status and their reference numbers, or raise a new ticket.", alternates: { canonical: "/support-resources/tickets" } };
 
 export default function TicketsPage() {
   return (

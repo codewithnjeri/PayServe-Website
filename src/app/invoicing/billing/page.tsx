@@ -4,8 +4,9 @@ import { ProductDetail, ProductPhoto } from "@/components/product-detail";
 import { faqs } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Invoicing and Billing: every invoice, on time, through KRA eTIMS",
+  title: "Billing Software Kenya: KRA eTIMS invoices",
   description: "Send hundreds or thousands of recurring, scheduled or single invoices in one run, each issued through KRA eTIMS with a Pay now link.",
+  alternates: { canonical: "/invoicing/billing" },
 };
 
 export default function BillingPage() {

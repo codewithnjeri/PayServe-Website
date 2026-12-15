@@ -8,8 +8,9 @@ import { clients } from "@/content/clients";
 
 // Content follows the PayServe Client and Project Portfolio (December 2026).
 export const metadata: Metadata = {
-  title: "Our clients and projects: the developments we power",
-  description: "Commercial buildings, residential estates, apartments and mixed-use developments that run on PayServe for property management, smart metering, access control and resident management.",
+  title: "Clients and Projects: developments we power",
+  description: "The commercial buildings, residential estates, apartments and mixed-use developments that run on PayServe for billing, smart metering and access control.",
+  alternates: { canonical: "/projects" },
 };
 
 const collage = [

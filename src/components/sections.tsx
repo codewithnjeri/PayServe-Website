@@ -172,7 +172,7 @@ export function ReminderSchedule() {
   );
 }
 
-export function BrandMark({ brand, large }: { brand: Brand; large?: boolean }) {
+export function BrandMark({ brand, large, hero }: { brand: Brand; large?: boolean; hero?: boolean }) {
   const { name, logo, width, height, wordmark } = brand;
   const Fallback = name.startsWith("Open API") ? Code2 : Landmark;
   return (
@@ -184,33 +184,35 @@ export function BrandMark({ brand, large }: { brand: Brand; large?: boolean }) {
           width={width}
           height={height}
           unoptimized
-          loading={large ? "eager" : undefined}
-          className={cx("w-auto rounded-md", large ? (wordmark ? "h-24" : "h-20") : wordmark ? "h-8" : "h-7")}
+          loading={large || hero ? "eager" : undefined}
+          className={cx("w-auto rounded-md", hero ? (wordmark ? "h-11 sm:h-14 lg:h-[clamp(2.75rem,7svh,4rem)]" : "h-9 sm:h-12 lg:h-[clamp(2.5rem,6svh,3.5rem)]") : large ? (wordmark ? "h-24" : "h-20") : wordmark ? "h-8" : "h-7")}
         />
       ) : (
-        <Fallback className={cx("text-navy-700", large ? "size-16" : "size-6")} aria-hidden />
+        <Fallback className={cx("text-navy-700", hero ? "size-9 sm:size-12" : large ? "size-16" : "size-6")} aria-hidden />
       )}
       {!wordmark && name}
     </>
   );
 }
 
-function BrandChip({ brand, large }: { brand: Brand; large?: boolean }) {
+function BrandChip({ brand, large, hero }: { brand: Brand; large?: boolean; hero?: boolean }) {
   return (
     <span className={cx("light-island inline-flex items-center whitespace-nowrap font-display font-bold text-navy-900",
-      large ? "h-32 gap-5 px-4 text-4xl dark:rounded-2xl dark:bg-white dark:px-6" : "h-14 gap-2.5 rounded-xl border border-line bg-white px-5 text-[15px]")}>
-      <BrandMark brand={brand} large={large} />
+      hero ? "h-14 gap-3 px-2 text-xl sm:h-20 sm:gap-4 sm:text-3xl lg:h-[clamp(4rem,10svh,6rem)] lg:text-4xl dark:rounded-2xl dark:bg-white dark:px-5"
+        : large ? "h-32 gap-5 px-4 text-4xl dark:rounded-2xl dark:bg-white dark:px-6" : "h-14 gap-2.5 rounded-xl border border-line bg-white px-5 text-[15px]")}>
+      <BrandMark brand={brand} large={large} hero={hero} />
     </span>
   );
 }
 
-function Marquee({ items, reverse, label, large }: { items: Brand[]; reverse?: boolean; label: string; large?: boolean }) {
+function Marquee({ items, reverse, label, large, hero }: { items: Brand[]; reverse?: boolean; label: string; large?: boolean; hero?: boolean }) {
+  const gap = hero ? "gap-10 sm:gap-16" : large ? "gap-20" : "gap-3";
   return (
     <div className="marquee marquee-mask overflow-hidden" aria-label={label}>
-      <div className={cx("marquee-track flex w-max animate-marquee", large ? "gap-20" : "gap-3")} style={reverse ? { animationDirection: "reverse" } : undefined}>
+      <div className={cx("marquee-track flex w-max animate-marquee", gap)} style={reverse ? { animationDirection: "reverse" } : undefined}>
         {[0, 1].map((k) => (
-          <div key={k} className={cx("flex", large ? "gap-20" : "gap-3")} aria-hidden={k === 1 ? true : undefined}>
-            {items.map((b) => <BrandChip key={b.name} brand={b} large={large} />)}
+          <div key={k} className={cx("flex", gap)} aria-hidden={k === 1 ? true : undefined}>
+            {items.map((b) => <BrandChip key={b.name} brand={b} large={large} hero={hero} />)}
           </div>
         ))}
       </div>
@@ -218,8 +220,9 @@ function Marquee({ items, reverse, label, large }: { items: Brand[]; reverse?: b
   );
 }
 
-export function BankMarquee({ large }: { large?: boolean }) {
-  return <Marquee items={banks} label="M-Pesa and Kenya's major banks" large={large} />;
+/** hero: logos sized to fit the first screen on every device (home page trust strip). */
+export function BankMarquee({ large, hero }: { large?: boolean; hero?: boolean }) {
+  return <Marquee items={banks} label="M-Pesa and Kenya's major banks" large={large} hero={hero} />;
 }
 
 /* Integration logos with one caption above and the "see all" link below.

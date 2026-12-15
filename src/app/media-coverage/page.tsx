@@ -4,8 +4,9 @@ import { Container } from "@/components/ui";
 import { companyProfiles, newsArticles } from "@/content/media-coverage";
 
 export const metadata: Metadata = {
-  title: "Media Coverage",
+  title: { absolute: "PayServe in the Media" },
   description: "Read news articles and company profiles about PayServe’s work in property management, billing and smart metering in Kenya.",
+  alternates: { canonical: "/media-coverage" },
 };
 
 export default function MediaCoveragePage() {

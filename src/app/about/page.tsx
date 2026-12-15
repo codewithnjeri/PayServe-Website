@@ -8,6 +8,7 @@ import { AddressMenu } from "@/components/layout/AddressMenu";
 export const metadata: Metadata = {
   title: "About PayServe",
   description: "Invoicing, reminders and collections for businesses that send a lot of invoices, plus smart meters and access control for property.",
+  alternates: { canonical: "/about" },
 };
 
 // Uses only copy that already appears elsewhere on the site.

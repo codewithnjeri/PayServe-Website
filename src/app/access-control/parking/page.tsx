@@ -9,8 +9,9 @@ import { CtaBand, Faq, PageHero } from "@/components/sections";
 // barrier automatically for registered vehicles. The guard handles visitors and unreadable plates (quotation PDF).
 // TODO: add other parking features (e.g. parking fees, slot allocation) only once PayServe confirms them.
 export const metadata: Metadata = {
-  title: "Parking Management: connect parking to gate access",
-  description: "Number-plate cameras open the barrier automatically for registered cars, and pre-registered visitors get in by QR code or PIN. Every entry is logged with your gate access.",
+  title: "Parking Management: number-plate gate access",
+  description: "Number-plate cameras open the barrier for registered cars, and expected visitors get in by QR code or PIN. Every entry is logged with your gate access.",
+  alternates: { canonical: "/access-control/parking" },
 };
 
 const points = [

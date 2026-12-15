@@ -3,8 +3,9 @@ import Link from "next/link";
 import { ProductDetail, ProductPhoto } from "@/components/product-detail";
 
 export const metadata: Metadata = {
-  title: "Commercial Services (VAS): extra services for residents, booked and billed",
+  title: "Commercial Services: resident extras billed",
   description: "Offer residents housekeeping, laundry, cleaning and other services, booked from the resident portal and billed to their account.",
+  alternates: { canonical: "/real-estate/commercial-services" },
 };
 
 export default function CommercialServicesPage() {

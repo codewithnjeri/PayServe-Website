@@ -3,8 +3,9 @@ import Link from "next/link";
 import { ProductDetail, ProductPhoto } from "@/components/product-detail";
 
 export const metadata: Metadata = {
-  title: "Handover Management: track the handover of every unit",
+  title: "Unit Handover Management for Developers",
   description: "Track each unit from sale to keys, and start service charge, levies and meters from each owner's own handover date.",
+  alternates: { canonical: "/real-estate/handover" },
 };
 
 export default function HandoverPage() {

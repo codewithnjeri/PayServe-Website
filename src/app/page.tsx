@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import loraWaterMeter from "../../public/images/meters/lora-water-meter.jpg";
 import Link from "next/link";
 import { StoryCard } from "@/components/story-card";
 import { HeroSlider } from "@/components/hero-slider";
@@ -17,8 +19,11 @@ import { posts } from "@/content/posts";
 import { newsArticles } from "@/content/media-coverage";
 import { clients as clientDirectory } from "@/content/clients";
 
+// Title and description come from the root layout (the old site's wording, which Google already ranks).
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
 const realEstateSolutions = [
-  { group: "Metering and billing", title: "Smart Water Meters", head: "Bill every drop.", text: "Prepaid or postpaid water meters, read remotely and billed automatically. Common areas and irrigation are metered separately, and bulk supply is checked against metered use, so losses show up.", proof: "1,024 meters at Northlands Heights Apartments", href: "/smart-meters/water", cta: "Smart water meters", icon: "water" as const, backdrop: "/images/meters/lora-water-meter.jpg" },
+  { group: "Metering and billing", title: "Smart Water Meters", head: "Bill every drop.", text: "Prepaid or postpaid water meters, read remotely and billed automatically. Common areas and irrigation are metered separately, and bulk supply is checked against metered use, so losses show up.", proof: "1,024 meters at Northlands Heights Apartments", href: "/smart-meters/water", cta: "Smart water meters", icon: "water" as const, backdrop: loraWaterMeter },
   { group: "Metering and billing", title: "Smart Power Meters", head: "Bill every watt.", text: "Smart power meters with remote readings, each one tied to the right account. Residents pay by phone and get clear bills.", proof: "500 meters at Altura, Upper Hill", href: "/smart-meters/power", cta: "Smart power meters", icon: "power" as const, backdrop: "/images/meters/single-phase-power-meter-payserve.jpg" },
   { group: "Metering and billing", title: "Rent Collection", head: "Bill every tenant.", text: "Bill rent and service charge from each tenant's start date, remind tenants automatically with PayServe OnTime, and match every M-Pesa and bank payment to the right unit.", proof: "Service charge billed from each owner's handover date at Northlands Heights", href: "/real-estate/rent-collection", cta: "Rent and service charge billing", icon: "building" as const, image: "/images/solutions/rent-collection.jpg", focus: "object-[center_45%]" },
   { group: "Security", title: "Access Control", head: "Secure every gate.", text: "Residents register guests from their phone, guests enter with a QR code or one-time PIN, passes expire after the visit, and every entry is logged.", proof: "QR visitor access at Northlands Heights", href: "/access-control", cta: "Access control", icon: "gate" as const, image: "/images/solutions/access-control.jpg" },
@@ -84,20 +89,20 @@ export default function Home() {
   return (
     <>
       {/* 01 · Hero */}
-      <section className="relative overflow-hidden border-b border-line bg-white">
-        <div className="relative">
-          <Container className="pb-24 pt-10 lg:pb-24 lg:pt-12">
+      {/* One screen tall (less the 73px header), with the trust strip pinned to the bottom so the logos show on every device. */}
+      <section className="relative flex min-h-[calc(100svh-73px)] flex-col overflow-hidden border-b border-line bg-white">
+        <div className="relative flex flex-1 items-center">
+          <Container className="pb-6 pt-6 sm:pb-10 sm:pt-10 lg:py-[clamp(1rem,4svh,2.5rem)]">
             <div className="max-w-2xl lg:w-1/2 lg:max-w-[38rem]">
               <HeroSlider />
             </div>
           </Container>
         </div>
 
-        {/* Trust strip sits inside the first screen, so visitors see the logos without scrolling. */}
         <div className="relative bg-white">
-          <Container className="pb-5 pt-12">
-            <p className="text-center font-display text-lg font-bold text-ink">Trusted by leading African companies</p>
-            <div className="mt-4"><BankMarquee large /></div>
+          <Container className="pb-3 pt-2 sm:pb-5 sm:pt-4">
+            <p className="text-center font-display text-base font-bold text-ink sm:text-lg">Trusted by leading African companies</p>
+            <div className="mt-1 sm:mt-3"><BankMarquee hero /></div>
           </Container>
         </div>
       </section>
@@ -151,7 +156,16 @@ export default function Home() {
                       <SolutionVisual i={i} />
                     </div>
                     <div className="relative h-full overflow-hidden">
-                      <Image src={s.backdrop} alt={s.title} fill sizes="(min-width: 768px) 22vw, 44vw" className="scale-[1.04] object-contain transition-transform duration-500 group-hover:scale-[1.07]" />
+                      <Image
+                        src={s.backdrop}
+                        alt={s.title}
+                        fill
+                        sizes="(min-width: 768px) 22vw, 44vw"
+                        className={cx(
+                          "object-contain",
+                          s.icon === "power" && "scale-[1.04] transition-transform duration-500 group-hover:scale-[1.07]",
+                        )}
+                      />
                     </div>
                   </div>
                 ) : (

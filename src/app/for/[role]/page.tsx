@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { describe } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductDetail, ProductPhoto } from "@/components/product-detail";
@@ -15,7 +16,8 @@ export async function generateMetadata({ params }: PageProps<"/for/[role]">): Pr
   const { role } = await params;
   const r = roles.find((x) => x.slug === role);
   if (!r) return {};
-  return { title: `PayServe for ${r.label}: property management software in Kenya`, description: r.intro };
+  const path = `/for/${r.slug}`;
+  return { title: { absolute: `PayServe for ${r.label} in Kenya` }, description: describe(path, r.intro), alternates: { canonical: path } };
 }
 
 export default async function RolePage({ params }: PageProps<"/for/[role]">) {

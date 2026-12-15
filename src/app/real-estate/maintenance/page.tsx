@@ -3,8 +3,9 @@ import Link from "next/link";
 import { ProductDetail, ProductPhoto } from "@/components/product-detail";
 
 export const metadata: Metadata = {
-  title: "Maintenance and Incidents: every repair tracked to closure",
+  title: "Property Maintenance and Incident Tracking",
   description: "Residents log requests from the resident portal. Your team assigns, tracks and closes each one, with every incident on record.",
+  alternates: { canonical: "/real-estate/maintenance" },
 };
 
 export default function MaintenancePage() {

@@ -3,8 +3,9 @@ import Link from "next/link";
 import { ProductDetail, ProductPhoto } from "@/components/product-detail";
 
 export const metadata: Metadata = {
-  title: "Landlord and Resident Portal: bills, payments and requests in one app",
+  title: "Landlord and Resident Portal",
   description: "Residents pay by M-Pesa or bank, get instant receipts, view bills and usage, and log requests. Landlords track rent, service charge and arrears in real time.",
+  alternates: { canonical: "/real-estate/resident-portal" },
 };
 
 export default function ResidentPortalPage() {

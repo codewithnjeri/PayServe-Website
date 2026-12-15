@@ -3,8 +3,9 @@ import Link from "next/link";
 import { ProductDetail, ProductPhoto } from "@/components/product-detail";
 
 export const metadata: Metadata = {
-  title: "Expenses and Procurement: property spending under control",
+  title: "Property Expenses and Procurement",
   description: "Route requests for supplies and replacement parts for approval, and record every expense against the right property.",
+  alternates: { canonical: "/real-estate/expenses-and-procurement" },
 };
 
 export default function ExpensesPage() {

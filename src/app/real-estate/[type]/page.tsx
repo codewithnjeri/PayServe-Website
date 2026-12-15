@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { describe } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,7 +23,8 @@ export async function generateMetadata({ params }: PageProps<"/real-estate/[type
   const { type } = await params;
   const t = propertyTypes.find((x) => x.slug === type);
   if (!t) return {};
-  return { title: `${t.title}: property management software in Kenya`, description: t.intro };
+  const path = `/real-estate/${t.slug}`;
+  return { title: { absolute: `${t.title}: Property Management Kenya` }, description: describe(path, t.intro), alternates: { canonical: path } };
 }
 
 export default async function PropertyTypePage({ params }: PageProps<"/real-estate/[type]">) {

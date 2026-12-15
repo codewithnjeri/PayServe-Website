@@ -5,8 +5,9 @@ import { BrandMark, CtaBand, Faq, PageHero } from "@/components/sections";
 import { banks, faqs, integrations, type Brand } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Integrations",
-  description: "PayServe works with M-Pesa, Kenya's major banks, and the accounting and CRM tools you already use. Anything else connects through our API or a spreadsheet upload.",
+  title: "Integrations: M-Pesa, banks and accounting",
+  description: "PayServe works with M-Pesa, Kenya's major banks and the accounting and CRM tools you already use. Anything else connects by API or spreadsheet.",
+  alternates: { canonical: "/integrations" },
 };
 
 const crmNames = ["Salesforce", "HubSpot", "Zoho CRM", "Dynamics 365 Sales"];

@@ -5,8 +5,9 @@ import { ProductDetail, ProductPhoto } from "@/components/product-detail";
 // Wording follows the "Assets and spare parts" module in the PayServe Quotation Master (pages 18-19).
 
 export const metadata: Metadata = {
-  title: "Assets and Spare Parts: equipment history and stock for every property",
+  title: "Assets and Spare Parts Management",
   description: "Keep the service history of every pump, generator and lift with the equipment, link repairs to it, and track the spare parts issued to each job.",
+  alternates: { canonical: "/real-estate/assets" },
 };
 
 export default function AssetsPage() {

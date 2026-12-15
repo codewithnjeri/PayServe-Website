@@ -4,8 +4,9 @@ import { ProductDetail, ProductPhoto } from "@/components/product-detail";
 import { faqs } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Payments and Collections: M-Pesa and bank, matched and receipted",
+  title: "Payments and Collections: M-Pesa and bank",
   description: "PayServe collects by M-Pesa and bank, matches each payment to its invoice and sends the receipt. Optional: keep your own Paybill if you prefer.",
+  alternates: { canonical: "/invoicing/collections" },
 };
 
 export default function CollectionsPage() {
