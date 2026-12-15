@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Code2, Landmark, Quote } from "lucide-react";
 import type { ReactNode } from "react";
-import { banks, integrations, projects, reminderSchedule, site, type Brand } from "@/lib/site";
+import { banks, integrations, projects, reminderSchedule, site, trustedBy, type Brand } from "@/lib/site";
 import type { PostCard } from "@/content/types";
 import { Button, Container, cx, Heading, Section, TextLink } from "./ui";
 import { ImageSlot } from "./visuals";
@@ -173,7 +173,7 @@ export function ReminderSchedule() {
 }
 
 export function BrandMark({ brand, large, hero }: { brand: Brand; large?: boolean; hero?: boolean }) {
-  const { name, logo, width, height, wordmark } = brand;
+  const { name, logo, width, height, wordmark, big } = brand;
   const Fallback = name.startsWith("Open API") ? Code2 : Landmark;
   return (
     <>
@@ -185,7 +185,7 @@ export function BrandMark({ brand, large, hero }: { brand: Brand; large?: boolea
           height={height}
           unoptimized
           loading={large || hero ? "eager" : undefined}
-          className={cx("w-auto rounded-md", hero ? (wordmark ? "h-11 sm:h-14 lg:h-[clamp(2.75rem,7svh,4rem)]" : "h-9 sm:h-12 lg:h-[clamp(2.5rem,6svh,3.5rem)]") : large ? (wordmark ? "h-24" : "h-20") : wordmark ? "h-8" : "h-7")}
+          className={cx("w-auto rounded-md", hero ? (big ? "h-12 sm:h-[4.5rem] lg:h-[clamp(3.5rem,9svh,5.5rem)]" : wordmark ? "h-11 sm:h-14 lg:h-[clamp(2.75rem,7svh,4rem)]" : "h-9 sm:h-12 lg:h-[clamp(2.5rem,6svh,3.5rem)]") : large ? (wordmark ? "h-24 max-w-full object-contain" : "h-20") : wordmark ? "h-8" : "h-7")}
         />
       ) : (
         <Fallback className={cx("text-navy-700", hero ? "size-9 sm:size-12" : large ? "size-16" : "size-6")} aria-hidden />
@@ -220,7 +220,12 @@ function Marquee({ items, reverse, label, large, hero }: { items: Brand[]; rever
   );
 }
 
-/** hero: logos sized to fit the first screen on every device (home page trust strip). */
+/** Home page trust strip: client logos and banks, sized to fit the first screen on every device. */
+export function TrustMarquee() {
+  return <Marquee items={trustedBy} label="PayServe clients, M-Pesa and Kenya's major banks" hero />;
+}
+
+/** hero: logos sized to fit the first screen on every device. */
 export function BankMarquee({ large, hero }: { large?: boolean; hero?: boolean }) {
   return <Marquee items={banks} label="M-Pesa and Kenya's major banks" large={large} hero={hero} />;
 }

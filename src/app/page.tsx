@@ -11,7 +11,7 @@ import {
 import { Button, CheckList, Container, cx, Heading, Section, TextLink } from "@/components/ui";
 import { AgingDashboard, ImageSlot, MeterTile, QrPass, RentRoll } from "@/components/visuals";
 import {
-  BankMarquee, BlogStrip, CtaBand, Faq, IntegrationsMarquee, ProjectsCarousel, ReminderSchedule,
+  BlogStrip, CtaBand, Faq, IntegrationsMarquee, ProjectsCarousel, ReminderSchedule, TrustMarquee,
 } from "@/components/sections";
 import { Carousel } from "@/components/interactive";
 import { faqs, insightBullets, ontimeBullets, site } from "@/lib/site";
@@ -102,7 +102,7 @@ export default function Home() {
         <div className="relative bg-white">
           <Container className="pb-3 pt-2 sm:pb-5 sm:pt-4">
             <p className="text-center font-display text-base font-bold text-ink sm:text-lg">Trusted by leading African companies</p>
-            <div className="mt-1 sm:mt-3"><BankMarquee hero /></div>
+            <div className="mt-1 sm:mt-3"><TrustMarquee /></div>
           </Container>
         </div>
       </section>
@@ -113,14 +113,14 @@ export default function Home() {
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">What do you need?</p>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
             {[
-              { tag: "For property", title: "PayServe for Real Estate", text: "Rent, service charge, smart meters and access control.", href: "/real-estate", cta: "Explore Real Estate" },
-              { tag: "Business", title: "PayServe OnTime", text: "Invoices out on time, automatic reminders, payments matched.", href: "/invoicing", cta: "Explore PayServe OnTime" },
+              { tag: "For property", title: "PayServe for Real Estate", text: "Rent, service charge, smart meters and access control.", href: "/real-estate", cta: "Explore Real Estate", dark: true },
+              { tag: "Business", title: "PayServe OnTime", text: "Invoices out on time, automatic reminders, payments matched.", href: "/invoicing", cta: "Explore PayServe OnTime", dark: false },
             ].map((c) => (
-              <Link key={c.title} href={c.href} className="group rounded-2xl border border-line bg-white p-5 shadow-card transition-colors hover:border-accent">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-label">{c.tag}</span>
-                <span className="mt-1.5 block font-display text-lg font-bold text-ink">{c.title}</span>
-                <span className="mt-1 block text-sm text-body">{c.text}</span>
-                <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-navy-800">{c.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
+              <Link key={c.title} href={c.href} className={cx("group rounded-2xl p-5 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift", c.dark ? "bg-navy-900 text-white hover:bg-navy-800 dark:border dark:border-line dark:bg-surface" : "bg-accent text-navy-950 hover:brightness-105")}>
+                <span className={cx("text-[11px] font-bold uppercase tracking-[0.14em]", c.dark ? "text-accent" : "text-navy-950/75")}>{c.tag}</span>
+                <span className={cx("mt-1.5 block font-display text-lg font-bold", c.dark ? "text-white" : "text-navy-950")}>{c.title}</span>
+                <span className={cx("mt-1 block text-sm", c.dark ? "text-white/80" : "text-navy-950/85")}>{c.text}</span>
+                <span className={cx("mt-3 inline-flex items-center gap-1 text-sm font-semibold underline-offset-4 group-hover:underline", c.dark ? "text-accent" : "text-navy-950")}>{c.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
               </Link>
             ))}
           </div>

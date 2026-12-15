@@ -235,7 +235,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   },
 ];
 
-export type Brand = { name: string; logo?: string; width?: number; height?: number; wordmark?: boolean };
+export type Brand = { name: string; logo?: string; width?: number; height?: number; wordmark?: boolean; /** Full-height logo with small text inside (client logos) */ big?: boolean };
 
 export const banks: Brand[] = [
   { name: "M-Pesa", logo: "mpesa", width: 240, height: 89, wordmark: true },
@@ -255,6 +255,30 @@ export const banks: Brand[] = [
   { name: "Bank of Africa", logo: "boa", width: 54, height: 54 },
   { name: "HFC" },
 ];
+
+/* Client logos for the home page trust strip (from PayServe's own client files). Files in public/logos/clients. */
+export const clientLogos: Brand[] = [
+  { name: "Sarit Centre", logo: "clients/sarit", width: 233, height: 232, wordmark: true, big: true },
+  { name: "Northlands Heights", logo: "clients/northlands", width: 432, height: 240, wordmark: true, big: true },
+  { name: "Takow Real Estate", logo: "clients/takow", width: 143, height: 170, wordmark: true, big: true },
+  { name: "Yaya Centre", logo: "clients/yaya", width: 233, height: 233, wordmark: true, big: true },
+  { name: "Swan Facilities", logo: "clients/swan", width: 230, height: 104, wordmark: true, big: true },
+  { name: "Two Rivers", logo: "clients/two-rivers", width: 120, height: 141, wordmark: true, big: true },
+  { name: "Fairdeal Properties", logo: "clients/fairdeal", width: 215, height: 82, wordmark: true, big: true },
+  { name: "Huduma Realters", logo: "clients/huduma", width: 501, height: 248, wordmark: true, big: true },
+  { name: "Mirah Heights", logo: "clients/mirah-heights", width: 119, height: 171, wordmark: true, big: true },
+  { name: "Megna Homes", logo: "clients/megna-homes", width: 229, height: 108, wordmark: true, big: true },
+  { name: "Qwako Suites", logo: "clients/qwako", width: 594, height: 200, wordmark: true },
+  { name: "Cyka Holdings", logo: "clients/cyka", width: 377, height: 199, wordmark: true, big: true },
+];
+
+/** "Trusted by leading African companies": clients and banks mixed evenly along the whole row. */
+export const trustedBy: Brand[] = [
+  ...clientLogos.map((b, i) => ({ b, at: (i + 0.25) / clientLogos.length })),
+  ...banks.map((b, i) => ({ b, at: (i + 0.75) / banks.length })),
+]
+  .sort((x, y) => x.at - y.at)
+  .map(({ b }) => b);
 export const integrations: Brand[] = [
   { name: "QuickBooks", logo: "quickbooks", width: 96, height: 96 },
   { name: "Sage", logo: "sage", width: 171, height: 96, wordmark: true },

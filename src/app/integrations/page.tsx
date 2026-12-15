@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Code2, FileSpreadsheet } from "lucide-react";
 import { Button, Container, Heading, Section } from "@/components/ui";
 import { BrandMark, CtaBand, Faq, PageHero } from "@/components/sections";
-import { banks, faqs, integrations, type Brand } from "@/lib/site";
+import { banks, clientLogos, faqs, integrations, type Brand } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Integrations: M-Pesa, banks and accounting",
@@ -14,9 +14,18 @@ const crmNames = ["Salesforce", "HubSpot", "Zoho CRM", "Dynamics 365 Sales"];
 const accounting = integrations.filter((b) => b.logo && !crmNames.includes(b.name));
 const crm = integrations.filter((b) => crmNames.includes(b.name));
 
-function LogoGrid({ items }: { items: Brand[] }) {
+// Client logos, grouped by the kind of business
+const clientGroups: [string, string[]][] = [
+  ["Shopping centres", ["Sarit Centre", "Yaya Centre", "Two Rivers"]],
+  ["Developers", ["Takow Real Estate", "Fairdeal Properties", "Megna Homes"]],
+  ["Residential properties", ["Northlands Heights", "Mirah Heights", "Qwako Suites"]],
+  ["Property and facility managers", ["Huduma Realters", "Swan Facilities", "Cyka Holdings"]],
+];
+const clientsIn = (names: string[]) => clientLogos.filter((b) => names.includes(b.name));
+
+function LogoGrid({ items, className = "mt-10" }: { items: Brand[]; className?: string }) {
   return (
-    <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+    <ul className={`${className} grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4`}>
       {items.map((b) => (
         <li
           key={b.name}
@@ -69,6 +78,20 @@ export default function IntegrationsPage() {
         <LogoGrid items={crm} />
       </Section>
 
+      <Section id="clients" tone="surface">
+        <Heading
+          eyebrow="Clients"
+          title="Trusted by property businesses across Kenya"
+          intro="Shopping centres, developers, residential buildings and property managers use PayServe for billing, collections, metering and access."
+        />
+        {clientGroups.map(([group, names]) => (
+          <div key={group} className="mt-10">
+            <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-label">{group}</h3>
+            <LogoGrid items={clientsIn(names)} className="mt-4" />
+          </div>
+        ))}
+      </Section>
+
       {/* Anything else: a bold navy band so the fallback options stand out */}
       <section id="other" className="bg-hero scroll-mt-28 py-20 text-white sm:py-24">
         <Container>
@@ -81,7 +104,7 @@ export default function IntegrationsPage() {
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <div className="flex flex-col rounded-3xl border border-white/15 bg-white/[0.06] p-8 backdrop-blur">
+            <div className="flex min-w-0 flex-col rounded-3xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur sm:p-8">
               <span className="grid size-14 place-items-center rounded-2xl bg-accent text-navy-950"><Code2 className="size-7" aria-hidden /></span>
               <h3 className="mt-6 text-2xl font-bold">Open API</h3>
               <p className="mt-2 text-lg leading-relaxed text-white/80">Your developers or ours connect PayServe to any system that can send or receive data.</p>
@@ -94,11 +117,11 @@ export default function IntegrationsPage() {
 }`}</code></pre>
             </div>
 
-            <div className="flex flex-col rounded-3xl border border-white/15 bg-white/[0.06] p-8 backdrop-blur">
+            <div className="flex min-w-0 flex-col rounded-3xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur sm:p-8">
               <span className="grid size-14 place-items-center rounded-2xl bg-accent text-navy-950"><FileSpreadsheet className="size-7" aria-hidden /></span>
               <h3 className="mt-6 text-2xl font-bold">Spreadsheet upload</h3>
               <p className="mt-2 text-lg leading-relaxed text-white/80">No technical work needed. Import customers and export payments as a CSV file.</p>
-              <div className="light-island mt-6 overflow-hidden rounded-2xl bg-white text-sm text-ink">
+              <div className="light-island mt-6 overflow-x-auto rounded-2xl bg-white text-sm text-ink">
                 <table className="w-full text-left" aria-label="Example of a payments export">
                   <thead className="bg-navy-50 text-xs font-bold uppercase tracking-wider text-navy-800">
                     <tr><th className="px-4 py-3">Invoice</th><th className="px-4 py-3">Customer</th><th className="px-4 py-3 text-right">KES</th><th className="px-4 py-3">Status</th></tr>
