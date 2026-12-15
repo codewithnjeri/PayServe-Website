@@ -19,7 +19,7 @@ const clientGroups: [string, string[]][] = [
   ["Shopping centres", ["Sarit Centre", "Yaya Centre", "Two Rivers"]],
   ["Developers", ["Takow Real Estate", "Fairdeal Properties", "Megna Homes"]],
   ["Residential properties", ["Northlands Heights", "Mirah Heights", "Qwako Suites"]],
-  ["Property and facility managers", ["Huduma Realters", "Swan Facilities", "Cyka Holdings"]],
+  ["Property and facility managers", ["Huduma Realters", "Swan Facilities", "Cyka Holdings", "AAD Consulting"]],
 ];
 const clientsIn = (names: string[]) => clientLogos.filter((b) => names.includes(b.name));
 

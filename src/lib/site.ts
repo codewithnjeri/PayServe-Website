@@ -270,6 +270,7 @@ export const clientLogos: Brand[] = [
   { name: "Megna Homes", logo: "clients/megna-homes", width: 229, height: 108, wordmark: true, big: true },
   { name: "Qwako Suites", logo: "clients/qwako", width: 594, height: 200, wordmark: true },
   { name: "Cyka Holdings", logo: "clients/cyka", width: 377, height: 199, wordmark: true, big: true },
+  { name: "AAD Consulting", logo: "clients/aad-consulting", width: 250, height: 107, wordmark: true, big: true },
 ];
 
 /** "Trusted by leading African companies": clients and banks mixed evenly along the whole row. */
