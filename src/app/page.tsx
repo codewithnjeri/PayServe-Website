@@ -109,7 +109,7 @@ export default function Home() {
 
       {/* What do you need? */}
       <section className="bg-white">
-        <Container className="py-12">
+        <Container className="pb-4 pt-12">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">What do you need?</p>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
             {[
@@ -133,7 +133,7 @@ export default function Home() {
       </section>
 
       {/* 02 · Real estate solutions: RealPage-style pillar cards */}
-      <Section id="real-estate">
+      <Section id="real-estate" className="pt-10! sm:pt-12!">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Heading
             eyebrow="Real estate solutions"
