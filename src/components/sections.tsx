@@ -184,7 +184,6 @@ export function BrandMark({ brand, large, hero }: { brand: Brand; large?: boolea
           width={width}
           height={height}
           unoptimized
-          loading={large || hero ? "eager" : undefined}
           className={cx("w-auto rounded-md", hero ? (big ? "h-12 sm:h-[4.5rem] lg:h-[clamp(3.5rem,9svh,5.5rem)]" : wordmark ? "h-11 sm:h-14 lg:h-[clamp(2.75rem,7svh,4rem)]" : "h-9 sm:h-12 lg:h-[clamp(2.5rem,6svh,3.5rem)]") : large ? (wordmark ? "h-24 max-w-full object-contain" : "h-20") : wordmark ? "h-8" : "h-7")}
         />
       ) : (

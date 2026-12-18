@@ -110,10 +110,12 @@ export default function Home() {
       {/* What do you need? */}
       <section className="bg-white">
         <Container className="pb-4 pt-12">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">What do you need?</p>
+          <h2 className="text-2xl font-bold">The Operating Layer for Real Estate Revenue Assurance</h2>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
             {[
               { tag: "For property", title: "PayServe for Real Estate", text: "Rent, service charge, smart meters and access control.", href: "/real-estate", cta: "Explore Real Estate", dark: true },
+              { tag: "Collections", title: "PayServe Collect", text: "Match M-Pesa and bank payments to open invoices.", href: "/invoicing/collections", cta: "Explore PayServe Collect", dark: false },
+              { tag: "Revenue assurance", title: "Property billing and reconciliation", text: "Trace charges and receipts from handover to the owner statement.", href: "/revenue-assurance", cta: "Explore revenue assurance", dark: true },
               { tag: "Business", title: "PayServe OnTime", text: "Invoices out on time, automatic reminders, payments matched.", href: "/invoicing", cta: "Explore PayServe OnTime", dark: false },
             ].map((c) => (
               <Link key={c.title} href={c.href} className={cx("group rounded-2xl p-5 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift", c.dark ? "bg-navy-900 text-white hover:bg-navy-800 dark:border dark:border-line dark:bg-surface" : "bg-accent text-navy-950 hover:brightness-105")}>

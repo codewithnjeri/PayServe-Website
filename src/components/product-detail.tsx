@@ -6,7 +6,7 @@ import { Button, cx, Heading, Section, TextLink } from "./ui";
 import { CtaBand, Faq, PageHero } from "./sections";
 import { JsonLd } from "./json-ld";
 import { pageTitle } from "@/lib/search-index";
-import { breadcrumbs, service } from "@/lib/structured-data";
+import { breadcrumbs, service, siteUrl } from "@/lib/structured-data";
 
 const sections: Record<string, { name: string; path: string }> = {
   "real-estate": { name: "Real Estate", path: "/real-estate" },
@@ -61,6 +61,7 @@ export function ProductDetail({
         <JsonLd
           data={[
             breadcrumbs([...(section ? [section] : []), { name: label, path }]),
+            ...(models ?? []).map((m) => ({ "@context": "https://schema.org", "@type": "Product", name: m.name, description: m.text, image: siteUrl + m.photo })),
             service({ name: label, description: intro, path }),
           ]}
         />

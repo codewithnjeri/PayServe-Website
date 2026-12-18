@@ -11,7 +11,7 @@ import { CtaBand } from "@/components/sections";
 import { StoryCard } from "@/components/story-card";
 import { Carousel } from "@/components/interactive";
 import { JsonLd } from "@/components/json-ld";
-import { breadcrumbs } from "@/lib/structured-data";
+import { breadcrumbs, siteUrl, organization } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return stories.map((s) => ({ slug: s.slug }));
@@ -43,7 +43,7 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
 
   return (
     <>
-      <JsonLd data={breadcrumbs([{ name: "Clients and Projects", path: "/projects" }, { name: s.org, path: `/stories/${s.slug}` }])} />
+      <JsonLd data={[{ "@context": "https://schema.org", "@type": "Article", headline: long?.headline ?? s.org, description: s.quote, mainEntityOfPage: siteUrl + "/stories/" + s.slug, author: { "@id": organization["@id"] }, ...(s.photo ? { image: siteUrl + s.photo } : {}) }, breadcrumbs([{ name: "Clients and Projects", path: "/projects" }, { name: s.org, path: `/stories/${s.slug}` }])]} />
       {long ? <LongStoryView s={s} l={long} /> : <>
       {/* Photo on the left, the story on the right (photo above the words on phones) */}
       <Section>

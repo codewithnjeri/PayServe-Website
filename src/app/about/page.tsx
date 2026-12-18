@@ -19,7 +19,7 @@ export default function AboutPage() {
       <PageHero
         crumb="Company · About"
         title="About PayServe"
-        intro="PayServe sends your invoices on time, reminds customers automatically, and collects and matches every payment through M-Pesa or your bank. Smart meters and access control for property."
+        intro="PayServe Limited provides property management software, smart metering and revenue assurance in Kenya. PayServe Real Estate connects property operations with billing. PayServe Collect matches incoming bank and M-Pesa payments to invoices."
         actions={<Button href="/book-demo" variant="accent" className="min-h-14 px-8 text-base">Book a Demo</Button>}
         stats={[{ value: site.unitsBilled, label: "units already billed on PayServe across East Africa" }]}
       />

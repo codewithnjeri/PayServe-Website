@@ -5,7 +5,7 @@ Work through this in order on launch day. The automated checks are in `scripts/c
 ## Before launch day
 
 - [ ] **Hosting.** The new host must run the site as a Node.js server (`npm run build` then `npm start`, or Vercel).
-      A static export will not work: the 72 old-address redirects, real 404s (`src/proxy.ts`), demo emails and support tickets all need a server.
+      A static export will not work: the WordPress redirects, real 404s (`src/proxy.ts`), demo emails and support tickets all need a server.
 - [ ] **Environment variables** on the new host (same names as on Vercel):
   - [ ] `RESEND_API_KEY`: emails demo requests to sales@ and tickets to support@
   - [ ] `DEMO_FROM_EMAIL` and `TICKETS_FROM_EMAIL` (optional): senders on payserve.co.ke, which must be verified in Resend
@@ -28,7 +28,7 @@ Work through this in order on launch day. The automated checks are in `scripts/c
 
 ## Google Search Console (same day)
 
-- [ ] Open Search Console for payserve.co.ke (the old site's property, if it exists, keeps its history).
+- [ ] Open Search Console and Bing Webmaster Tools for payserve.co.ke (the old site's property, if it exists, keeps its history).
 - [ ] Sitemaps → submit `https://payserve.co.ke/sitemap.xml`.
 - [ ] URL Inspection → request indexing for the home page, `/real-estate`, `/smart-meters`, `/invoicing` and `/blog`.
 - [ ] Test a few pages in the Rich Results Test (https://search.google.com/test/rich-results): FAQ, breadcrumbs, organization.
@@ -48,6 +48,33 @@ The site supports either; set one variable and rebuild.
 | Variable | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN=payserve.co.ke` | `NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX` |
 | Cost | Paid (from about $9 a month) | Free |
 | Cookies | None, so no consent banner | Yes: under Kenya's Data Protection Act, add a consent banner |
-| Events sent | Demo requested, Search, WhatsApp click, Phone click, Email click | Same, as demo_requested, search, whatsapp_click, … |
+| Events sent | Sales contact started, generate_lead, Search and contact clicks | sales_contact_started, generate_lead, search and contact clicks |
 
 In Plausible, add each event name under Goals so it shows on the dashboard.
+
+## Migration evidence and remaining launch gates
+
+The 18 December 2026 snapshot in [legacy-urls.csv](legacy-urls.csv) maps all 71 unique paths in the five [WordPress sitemaps](https://payserve.co.ke/sitemap_index.xml). It includes 15 articles and the blog index. Before cutover, refresh the snapshot and supplement it with landing pages from Search Console, Bing, analytics and backlink reports. Search Console account data and rankings have yet to be verified.
+
+Run `npm run check-site -- https://<deployment>` against the candidate and again on the production domain after cutover. It checks the sitemap pages, canonicals, host indexing header, H1s, titles, legacy destinations, 404s and sharing image. The apex domain permits indexing. Other hosts serve a noindex header and allow crawlers to read it. Keep the www-to-apex redirect in the host configuration.
+
+Set `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` before building if using HTML tag verification, or retain the existing verified DNS records. Submit the apex sitemap in both webmaster tools when cutover checks pass.
+
+| Commercial intent | Canonical destination |
+| --- | --- |
+| Property management software, Kenya | /real-estate |
+| Smart metering, water meters, electricity meters | /smart-meters, /smart-meters/water, /smart-meters/power |
+| Prepaid water and electricity | /prepaid-water-meters, /prepaid-electricity-meters |
+| Utility billing and service charge | /utility-billing-software, /service-charge-management |
+| Estate management | /real-estate/gated-communities |
+| Visitors and vehicle number plate recognition | /access-control/visitors, /access-control/parking |
+| Facility maintenance | /real-estate/maintenance |
+| Payment reconciliation and rent collection | /payment-reconciliation, /real-estate/rent-collection |
+| Uganda property software enquiries | /uganda/property-management-software |
+| Revenue assurance and bank integrations | /revenue-assurance, /integrations |
+
+- Run mobile and desktop Lighthouse on the homepage, one meter page and the demo form. Record performance, accessibility, SEO, LCP and CLS. Check field LCP, INP and CLS at the 75th percentile when traffic data is available.
+- Inspect Organization/LocalBusiness, WebSite, software, meter Product, Service, case study Article, BlogPosting, breadcrumb and FAQ markup on representative deployed URLs. Compare visible content with the schema. Use the Schema Markup Validator for vocabulary and Rich Results Test for supported Google features.
+- Confirm inbox delivery and analytics in a controlled demo, quotation and sales enquiry. The form sends `generate_lead` after the email provider accepts a request. `sales_contact_started` measures form submission, including WhatsApp handoff. Mark the former as a GA4 key event and report it by acquisition channel. Confirm sales qualification and closed business against CRM outcomes.
+- Obtain approved project briefs and photos for Tilisi and Laser Properties before adding stories. Verify regional availability before expanding Uganda claims. Current copy invites enquiries and identifies Credit as upcoming.
+- Record pre-launch clicks, impressions, queries, landing pages and leads. Review the same pages and queries weekly for the first month alongside 404s and redirect errors.

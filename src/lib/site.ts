@@ -40,7 +40,7 @@ export const productsMenu = {
       links: [
         { label: "Invoicing and Billing", href: "/invoicing/billing", description: "Bulk, recurring and single invoices" },
         { label: "PayServe OnTime", href: "/invoicing/ontime", description: "Automatic reminders" },
-        { label: "Payments and Collections", href: "/invoicing/collections", description: "M-Pesa and bank, matched and receipted", badge: "optional" },
+        { label: "PayServe Collect", href: "/invoicing/collections", description: "M-Pesa and bank, matched and receipted", badge: "optional" },
         { label: "Reporting and Accounting Sync", href: "/invoicing/reporting", description: "Your books, always current" },
       ],
     },
@@ -134,7 +134,8 @@ export const resourcesMenu = {
       title: "Learn",
       links: [
         { label: "Blog", href: "/blog" },
-        { label: "Case Studies", href: "/#stories" },
+        { label: "Case Studies", href: "/projects" },
+      { label: "Revenue assurance", href: "/revenue-assurance" },
         { label: "Media Coverage", href: "/media-coverage" },
         { label: "Clients and Projects", href: "/projects" },
       ],
@@ -185,7 +186,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Invoicing and Billing", href: "/invoicing/billing" },
       { label: "PayServe OnTime", href: "/invoicing/ontime" },
-      { label: "Payments and Collections", href: "/invoicing/collections" },
+      { label: "PayServe Collect", href: "/invoicing/collections" },
       { label: "Reporting and Accounting Sync", href: "/invoicing/reporting" },
       { label: "Plans", href: "/book-demo" },
     ],
@@ -216,7 +217,8 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     title: "Resources",
     links: [
       { label: "Blog", href: "/blog" },
-      { label: "Case Studies", href: "/#stories" },
+      { label: "Case Studies", href: "/projects" },
+      { label: "Revenue assurance", href: "/revenue-assurance" },
       { label: "Media Coverage", href: "/media-coverage" },
       { label: "FAQs", href: "/#faq" },
       { label: "Support Tickets", href: "/support-resources/tickets" },

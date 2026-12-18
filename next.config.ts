@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   env: { STATIC_CHILD_ROUTES: JSON.stringify(staticChildRoutes) },
+  async headers() {
+    return [{ source: "/:path*", missing: [{ type: "host", value: "payserve\\.co\\.ke" }], headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] }];
+  },
   // Old payserve.co.ke addresses → new pages (see redirects.ts).
   async redirects() {
     return legacyRedirects;

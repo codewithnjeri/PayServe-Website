@@ -70,8 +70,7 @@ export function HeroSlider() {
       aria-roledescription="carousel"
       aria-label="What PayServe does"
     >
-      {/* Names the slide that is showing; changes with the slides. */}
-      <p key={`label-${s.key}`} className={cx(enter, "mb-6 hidden text-xs font-bold uppercase tracking-[0.24em] text-label sm:block sm:text-sm")} aria-hidden>{s.tab}</p>
+      <h1 className="mb-5 max-w-lg text-lg font-bold leading-tight text-ink sm:text-2xl">Property Management Software, Smart Metering and Revenue Assurance in Kenya</h1>
 
       <div role="tablist" aria-label="Choose a product" className="flex flex-wrap gap-2">
         {slides.map((x, n) => (
@@ -97,10 +96,10 @@ export function HeroSlider() {
       </div>
 
       <div id="hero-slide" role="tabpanel" aria-labelledby={`hero-tab-${s.key}`} aria-live={paused ? "polite" : "off"} key={s.key} className={cx("@container", enter)}>
-        <h1 className="mt-5 text-[min(4.1rem,8.5cqi,9svh)] sm:mt-8 font-extrabold leading-[1.08] text-ink">
+        <h2 className="mt-5 text-[min(4.1rem,8.5cqi,9svh)] sm:mt-8 font-extrabold leading-[1.08] text-ink">
           <span className="block whitespace-nowrap">{s.title[0]}</span>{" "}
           <em className="block whitespace-nowrap font-serif italic text-accent-600">{s.title[1]}</em>
-        </h1>
+        </h2>
         <p className="mt-3 max-w-xl text-base leading-relaxed text-body sm:mt-6 sm:text-lg">
           {typeof s.text === "string" ? s.text : <>{s.text[0]}<br />{s.text[1]}</>}
         </p>

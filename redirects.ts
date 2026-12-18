@@ -1,4 +1,4 @@
-// Permanent (308) redirects from every address on the old WordPress site (payserve.co.ke)
+// Permanent redirects from every address on the old WordPress site (payserve.co.ke)
 // to its page on this site, so search rankings and saved links carry over.
 // Source list: the old site's Yoast sitemaps (page, project, post, category and project-category), December 2026.
 // These live in next.config, so they work on any host, not only Vercel.
@@ -8,7 +8,9 @@ const map: Record<string, string> = {
   "/payserve-products": "/real-estate",
   "/solutions": "/real-estate",
   "/solutions/by-industry": "/real-estate", // held the "solutions by role" sections
-  "/real-estate-developers": "/real-estate",
+  "/real-estate-developers": "/for/developers",
+  "/about-us": "/about",
+  "/products": "/real-estate",
   "/about-payserve": "/about",
   "/career": "/about", // TODO: point to a careers page once one exists
   "/contact-us": "/book-demo",
@@ -89,7 +91,7 @@ const map: Record<string, string> = {
 
 export const legacyRedirects = [
   // Old addresses end in "/". Next.js first drops the slash (308), then applies these, so each old link takes two permanent hops.
-  ...Object.entries(map).map(([source, destination]) => ({ source, destination, permanent: true })),
+  ...Object.entries(map).map(([source, destination]) => ({ source, destination, statusCode: 301 })),
   // WordPress leftovers: paged category lists, feeds and sitemaps.
   { source: "/category/:name/page/:n", destination: "/blog", permanent: true },
   { source: "/feed", destination: "/blog", permanent: true },

@@ -6,6 +6,7 @@ import { cx } from "@/components/ui";
 import { OfferDaysLeft } from "@/components/interactive";
 import { offer, site } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/app-icons";
+import { requestKind, requestLabels } from "@/lib/sales-request";
 import { track } from "@/lib/track";
 
 const needs = [
@@ -21,7 +22,7 @@ const needLabel: Record<string, string> = { invoicing: "Invoicing for my busines
 // Opens WhatsApp to PayServe's number with the demo request already typed, so the visitor only has to press send.
 function whatsappLink(d: Record<string, string>) {
   const lines = [
-    "Hi PayServe, I just booked a demo on your website.",
+    `Hi PayServe, I am contacting you about a ${requestLabels[requestKind(d.request)].toLowerCase()}.`,
     `Name: ${d.name ?? ""}`,
     `Phone: ${d.phone ?? ""}`,
     `Email: ${d.email ?? ""}`,
@@ -31,11 +32,13 @@ function whatsappLink(d: Record<string, string>) {
 }
 
 export function DemoForm() {
+  const [kind, setKind] = useState<keyof typeof requestLabels>("demo");
   const [need, setNeed] = useState(initialNeed);
   const [sent, setSent] = useState<Record<string, string> | null>(null);
 
   // Pre-select from ?for=real-estate, or from the page the visitor came from.
   useEffect(() => {
+    queueMicrotask(() => setKind(requestKind(new URLSearchParams(window.location.search).get("request"))));
     const p = new URLSearchParams(window.location.search).get("for");
     const fromProperty = p === "real-estate" || (!p && /real-estate|smart-meters|access-control/.test(document.referrer));
     if (fromProperty) queueMicrotask(() => setNeed("real-estate"));
@@ -48,9 +51,15 @@ export function DemoForm() {
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     window.open(whatsappLink(data), "_blank", "noopener,noreferrer");
     setSent(data);
-    track("Demo requested", { interest: data.need ?? "" });
-    // Also keep a copy in the server log; the visitor does not wait for it.
-    fetch("/api/demo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) }).catch(() => {});
+    if (kind === "demo") track("Demo requested", { interest: data.need });
+    track("Sales contact started", { request_type: kind, interest: data.need });
+    // Count delivery separately from opening WhatsApp.
+    fetch("/api/demo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data), keepalive: true })
+      .then(async (response) => {
+        if (response.ok && (await response.json()).emailed) {
+          track("generate_lead", { request_type: kind, interest: data.need });
+        }
+      }).catch(() => {});
   }
 
   if (sent) {
@@ -58,7 +67,7 @@ export function DemoForm() {
       <div className="rounded-3xl border border-line bg-white p-8 shadow-lift sm:p-10" aria-live="polite">
         <CheckCircle2 className="size-12 text-success" />
         <h2 className="mt-4 text-2xl font-extrabold">Almost done. Press send in WhatsApp.</h2>
-        <p className="mt-2 text-body">We opened WhatsApp with your demo request to PayServe. Press send there, and suggest a time if you like. We reply within one working day.</p>
+        <p className="mt-2 text-body">We opened WhatsApp with your request to PayServe. Press send there, and suggest a time if you like. We reply within one working day.</p>
         <a
           href={whatsappLink(sent)}
           target="_blank"
@@ -73,6 +82,11 @@ export function DemoForm() {
 
   return (
     <form onSubmit={submit} className="rounded-3xl border border-line bg-white p-7 shadow-lift sm:p-10">
+      <label className="mb-5 block text-sm font-semibold">Reason for contacting sales
+        <select name="request" value={kind} onChange={(e) => setKind(requestKind(e.target.value))} className={cx(input, "mt-2")}>
+          {Object.entries(requestLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select>
+      </label>
       <fieldset>
         <legend className="text-sm font-semibold">What do you need?</legend>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -96,7 +110,7 @@ export function DemoForm() {
         </p>
       )}
       <button type="submit" className="mt-6 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-accent text-lg font-bold text-navy-950 transition-colors hover:bg-accent-600">
-        Book my demo
+        {kind === "quote" ? "Request my quotation" : kind === "enquiry" ? "Send my enquiry" : "Request my demo"}
       </button>
       <p className="mt-4 text-sm leading-relaxed text-muted">Opens WhatsApp with your details ready to send to PayServe. We reply within one working day. Invoice volumes, payment methods and the rest, we cover on the call.</p>
     </form>

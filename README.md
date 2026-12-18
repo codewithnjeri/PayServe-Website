@@ -96,7 +96,7 @@ A few switches in `src/lib/site.ts`:
 
 Content to confirm or supply:
 
-- **Northlands meter count:** this site says 1,074 smart water meters, but payserve.co.ke says 1,024. It appears in five places.
+- **Northlands meter count:** the published case study records 1,024 water meters. Verify any revised quantity against the project record before publication.
 - **Contact email:** this site uses `info@payserve.co.ke`, while payserve.co.ke uses `sales@payserve.co.ke`.
 - **Hotels & Resorts and Hospitals & Medical Facilities:** the wording needs PayServe to confirm it, and each page needs a photo (`src/content/property-types.ts`).
 - **Parking Management:** PayServe's confirmed parking features (`src/app/access-control/parking/page.tsx`).
@@ -111,4 +111,4 @@ Systems still to connect:
 
 - **Demo requests:** send them to the sales inbox or CRM (`src/app/api/demo/route.ts`).
 - **Support tickets:** store them in a queue the support team can manage (new, read and solved). The plan is a Neon Postgres database on Vercel, with a password-protected `/support-team` page.
-- **Moving to payserve.co.ke:** when this site replaces the current one, forward the old addresses (`/payserve-products/...`, `/solutions/...`, `/project/...` and blog posts) to the new pages, and add a sitemap, `robots.txt` and a social sharing image, so search rankings carry over.
+- **Moving to payserve.co.ke:** follow the [launch checklist](docs/LAUNCH.md) and validate the [WordPress URL inventory](docs/legacy-urls.csv) against the candidate deployment.

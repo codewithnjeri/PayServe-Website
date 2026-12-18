@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
+import { requestKind, requestLabels } from "@/lib/sales-request";
 import { site } from "@/lib/site";
 
 // Demo requests from /book-demo, emailed to the sales inbox through Resend.
 // The form also opens WhatsApp with the same details, so sales can match the chat to the request.
 //
 // Env:
-//   RESEND_API_KEY   Resend key (requests are emailed only when set; otherwise they are only logged)
+//   RESEND_API_KEY   Resend key (requests are emailed only when set; otherwise WhatsApp remains available)
 //   DEMO_FROM_EMAIL  sender on a domain verified in Resend, e.g. "PayServe Demos <demos@payserve.co.ke>"
 //   DEMO_TO_EMAIL    optional, overrides the inbox (defaults to sales@payserve.co.ke)
 
@@ -26,31 +27,32 @@ export async function POST(req: Request) {
   const need = clean(b.need, 40);
   if (!name || !phone || !email) return NextResponse.json({ ok: false, error: "Missing fields" }, { status: 422 });
 
-  console.log("[demo request]", { name, phone, email, need });
-  const emailed = await emailSales({ name, phone, email, need: needLabel[need] ?? need });
+  const reason = requestLabels[requestKind(b.request)];
+  const emailed = await emailSales({ reason, name, phone, email, need: needLabel[need] ?? need });
   return NextResponse.json({ ok: true, emailed });
 }
 
-async function emailSales(d: { name: string; phone: string; email: string; need: string }) {
+async function emailSales(d: { reason: string; name: string; phone: string; email: string; need: string }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    console.warn("[demo request] RESEND_API_KEY is not set, request not emailed");
+    console.warn("[sales request] Email delivery is not configured");
     return false;
   }
 
   const rows: [string, string][] = [
+    ["Request", d.reason],
     ["Name", d.name],
     ["Phone / WhatsApp", d.phone],
     ["Email", d.email],
     ["Interested in", d.need || "Not given"],
   ];
   const html = `
-    <h2 style="font-family:sans-serif">New demo request: ${escape(d.name)}</h2>
+    <h2 style="font-family:sans-serif">${d.reason}: ${escape(d.name)}</h2>
     <table style="font-family:sans-serif;font-size:14px;border-collapse:collapse">
       ${rows.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#667"><b>${escape(k)}</b></td><td style="padding:4px 0">${escape(v)}</td></tr>`).join("")}
     </table>
     <p style="font-family:sans-serif;font-size:14px">Reply to this email to answer ${escape(d.name)} directly.</p>`;
-  const plain = ["New demo request", "", ...rows.map(([k, v]) => `${k}: ${v}`)].join("\n");
+  const plain = [d.reason, "", ...rows.map(([k, v]) => `${k}: ${v}`)].join("\n");
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
@@ -60,7 +62,7 @@ async function emailSales(d: { name: string; phone: string; email: string; need:
         from: process.env.DEMO_FROM_EMAIL || "PayServe Demos <demos@payserve.co.ke>",
         to: [process.env.DEMO_TO_EMAIL || site.salesEmail],
         reply_to: d.email,
-        subject: `Demo request: ${d.name}${d.need ? ` (${d.need})` : ""}`,
+        subject: `${d.reason}: ${d.name}${d.need ? ` (${d.need})` : ""}`,
         html,
         text: plain,
       }),

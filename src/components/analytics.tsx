@@ -21,7 +21,7 @@ export function Analytics() {
       if (!a) return;
       const href = a.getAttribute("href") ?? "";
       const page = window.location.pathname;
-      if (href.startsWith("https://wa.me")) track("WhatsApp click", { page });
+      if (href.startsWith("https://wa.me/254733902550")) track("WhatsApp click", { page });
       else if (href.startsWith("tel:")) track("Phone click", { page });
       else if (href.startsWith("mailto:")) track("Email click", { page });
     };

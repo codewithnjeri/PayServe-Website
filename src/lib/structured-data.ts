@@ -13,6 +13,7 @@ export const organization = {
   "@id": orgId,
   name: site.name,
   url: siteUrl,
+  legalName: "PayServe Limited",
   logo: abs("/payserve-logo.png"),
   image: abs("/payserve-logo.png"),
   description:
@@ -33,6 +34,10 @@ export const organization = {
   ],
   sameAs: Object.values(site.social),
 };
+
+export function software(name: string, description: string, path: string) {
+  return { "@context": "https://schema.org", "@type": "SoftwareApplication", name, description, url: abs(path), applicationCategory: "BusinessApplication", publisher: { "@id": orgId } };
+}
 
 export const website = {
   "@context": "https://schema.org",

@@ -1,5 +1,6 @@
 // Everything the site search box can find. Built once at deploy time and served as /search-index.json,
 // so the browser only downloads it when someone opens search.
+import { solutions } from "@/content/solutions";
 import { clients } from "@/content/clients";
 import { articles, posts } from "@/content/posts";
 import { propertyTypes } from "@/content/property-types";
@@ -32,7 +33,7 @@ const pages: SearchEntry[] = [
   { kind: "Product", title: "Invoicing", text: "Invoicing software for Kenyan businesses: eTIMS invoices, automatic reminders and M-Pesa collections.", href: "/invoicing", keywords: "invoicing software billing" },
   { kind: "Product", title: "Invoicing and Billing", text: "Recurring, scheduled or single invoices, sent on time through KRA eTIMS.", href: "/invoicing/billing", keywords: "etims kra invoice recurring" },
   { kind: "Product", title: "PayServe OnTime", text: "Automatic payment reminders by SMS, WhatsApp and email, with a Pay now link.", href: "/invoicing/ontime", keywords: "reminders late payers whatsapp sms dunning" },
-  { kind: "Product", title: "Payments and Collections", text: "M-Pesa and bank payments matched to each invoice and receipted.", href: "/invoicing/collections", keywords: "mpesa paybill bank reconciliation collections" },
+  { kind: "Product", title: "PayServe Collect", text: "M-Pesa and bank payments matched to each invoice and receipted.", href: "/invoicing/collections", keywords: "mpesa paybill bank reconciliation collections" },
   { kind: "Product", title: "Reporting and Accounting Sync", text: "Invoices and payments post to QuickBooks, Sage, Xero, Zoho Books, Odoo and more.", href: "/invoicing/reporting", keywords: "reports accounting quickbooks sage xero zoho odoo" },
   { kind: "Page", title: "Industries", text: "Distribution, logistics, security services and professional services that send a lot of invoices.", href: "/invoicing/industries", keywords: "distribution wholesale logistics freight security b2b" },
   { kind: "Page", title: "Integrations", text: "M-Pesa, Kenya's major banks, and accounting and CRM systems.", href: "/integrations", keywords: "mpesa daraja equity kcb ncba coop absa quickbooks crm" },
@@ -54,6 +55,7 @@ export function buildSearchIndex(): SearchEntry[] {
 
   return [
     ...pages,
+    ...Object.entries(solutions).map(([href, s]): SearchEntry => ({ kind: "Product", href, title: s.title, text: s.description })),
     ...propertyTypes.map((t): SearchEntry => ({ kind: "Property type", title: t.title, text: t.summary || t.intro, href: `/real-estate/${t.slug}` })),
     ...roles.map((r): SearchEntry => ({ kind: "For you", title: `For ${r.label}`, text: r.intro, href: `/for/${r.slug}`, keywords: r.iAm })),
     ...articles.map((a): SearchEntry => ({ kind: "Blog", title: a.title, text: excerpt(a.slug) || a.cta.text, href: `/blog/${a.slug}`, keywords: a.category })),

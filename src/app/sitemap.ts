@@ -4,6 +4,8 @@ import { stories } from "@/content/stories";
 import { propertyTypes } from "@/content/property-types";
 import { roles } from "@/content/roles";
 
+import { solutions } from "@/content/solutions";
+
 const base = "https://payserve.co.ke";
 
 // Every public page. Ticket and API routes are left out.
@@ -20,6 +22,7 @@ const pages = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const urls = [
     ...pages,
+    ...Object.keys(solutions),
     ...propertyTypes.map((t) => `/real-estate/${t.slug}`),
     ...roles.map((r) => `/for/${r.slug}`),
     ...articles.map((a) => `/blog/${a.slug}`),

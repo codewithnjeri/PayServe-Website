@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/json-ld";
+import { software } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -69,9 +71,10 @@ function Cell({ v }: { v: string }) {
 export default function RealEstatePage() {
   return (
     <>
+      <JsonLd data={software("PayServe Real Estate", metadata.description!, "/real-estate")} />
       <PageHero
         crumb="Products / Real Estate"
-        title={<>Collect rent without <span className="text-accent-600">chasing tenants.</span></>}
+        title="Property management software for Kenya"
         intro="PayServe bills every unit on the right day, reminds residents automatically with PayServe OnTime, collects through M-Pesa and your bank, and runs your meters, gate and maintenance on the same platform."
         actions={<>
           <Button href="/book-demo?for=real-estate" variant="accent" className="min-h-14 px-8 text-base">Book a Demo</Button>

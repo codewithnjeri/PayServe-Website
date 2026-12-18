@@ -18,7 +18,7 @@ export default function BookDemoPage() {
         <div className="text-ink">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-navy-700">Book a Demo</p>
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] sm:text-5xl">See PayServe with your own invoices.</h1>
-          <p className="mt-5 text-lg text-body">Three quick details and we will set up a demo around your business. No long forms.</p>
+          <p className="mt-5 text-lg text-body">Request a demo, ask for a quotation or send a question to the sales team.</p>
           <div className="mt-10 space-y-4">
             <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="flex gap-4 rounded-2xl border border-line bg-white p-5 hover:bg-navy-50">
               <WhatsAppIcon className="size-9 shrink-0" />
