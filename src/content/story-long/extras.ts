@@ -364,7 +364,7 @@ export const extras: Record<string, Block[]> = {
       items: [
         ["Who has paid this month?", "Payment status per unit updates as M-Pesa and bank payments arrive and are matched."],
         ["What is this property earning?", "Collections, arrears and statements per property, with owners able to see them in real time."],
-        ["Does it reach our accounts?", "Invoices and payments can post to accounting systems including QuickBooks, Sage, Xero, Zoho Books and Odoo."],
+        ["Does it reach our accounts?", "Invoices and payments can post to accounting systems including QuickBooks Online, Sage, Zoho Books, SAP and Odoo."],
       ],
     },
   ],

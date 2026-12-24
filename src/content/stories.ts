@@ -25,9 +25,7 @@ export const stories: Story[] = [
     slug: "altura",
     org: "Altura",
     type: "Mixed-use, Upper Hill",
-    quote:
-      "Before PayServe, we invoiced by hand and only knew who had paid once our accountant finished reconciling. By then it was too late to chase anyone. Now invoices go out on time every month, payments reach our account almost without effort, we spot late payers early, and we can see every unit's payment status as it happens.",
-    isQuote: true,
+    quote: "500 smart power meters on prepaid billing, plus parking, biometric visitor access and maintenance, all set up before the building opened.",
     who: "Altura, Upper Hill",
     photo: "/images/projects/altura-day.jpg",
     photoSize: [494, 619],

@@ -6,19 +6,19 @@ import { ProductDetail, ProductPhoto } from "@/components/product-detail";
 import { faqs } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "PayServe Collect | M-Pesa and bank collections",
-  description: "PayServe collects by M-Pesa and bank, matches each payment to its invoice and sends the receipt. Optional: keep your own Paybill if you prefer.",
+  title: "M-Pesa Payment Collection and Reconciliation System Kenya",
+  description: "Collect by M-Pesa STK push, Paybill, Till and Kenya’s banks. Every payment matched to its invoice, receipted and posted to your books.",
   alternates: { canonical: "/invoicing/collections" },
 };
 
 export default function CollectionsPage() {
   return (
     <>
-      <JsonLd data={software("PayServe Collect", metadata.description!, "/invoicing/collections")} />
+      <JsonLd data={software("PayServe Payments and Collections", metadata.description!, "/invoicing/collections")} />
       <ProductDetail
         path="/invoicing/collections"
         crumb={<><Link href="/invoicing" className="hover:underline">Products</Link> / Payments and Collections</>}
-        title="PayServe Collect"
+        title="Every shilling, matched."
         intro="PayServe collects by M-Pesa and bank, matches each payment to its invoice and sends the receipt. No more reconciling statements by hand at month-end."
         visual={<ProductPhoto src="/images/solutions/step-collect.jpg" alt="Payments matched to their invoices in PayServe" />}
         demoHref="/book-demo"
@@ -29,7 +29,7 @@ export default function CollectionsPage() {
           { title: "M-Pesa and bank", text: "Customers pay the way they prefer. Payments come in through M-Pesa and the banks you already use." },
           { title: "Matched to the invoice", text: "Each payment is matched to the right invoice and customer as it arrives, including part payments." },
           { title: "Receipts sent for you", text: "Customers get a receipt by SMS as soon as their payment is matched." },
-          { title: "Reminders stop on their own", text: "Once an invoice is paid, PayServe OnTime stops reminding that customer." },
+          { title: "Reminders stop on their own", text: "Once an invoice is paid, PayServe Collect stops reminding that customer." },
           { title: "Optional", text: "Prefer your own Paybill or bank? Use PayServe for invoicing and reminders only, and add collections when you are ready." },
           { title: "Posted to your books", text: "Every payment is posted to your accounting system, so the books stay current." },
         ]}
@@ -41,7 +41,7 @@ export default function CollectionsPage() {
         ]}
         related={[
           { title: "Invoicing and Billing", text: "Every invoice issued through KRA eTIMS, with a Pay now link.", href: "/invoicing/billing" },
-          { title: "PayServe OnTime", text: "Reminders that stop the moment a payment is matched.", href: "/invoicing/ontime" },
+          { title: "PayServe Collect", text: "Reminders that stop the moment a payment is matched.", href: "/invoicing/collect" },
           { title: "Payment reconciliation", text: "Review receipts, resolve unmatched payments and check settlements.", href: "/payment-reconciliation" },
           { title: "Reporting and Accounting Sync", text: "See collections as they happen, with your books always current.", href: "/invoicing/reporting" },
         ]}

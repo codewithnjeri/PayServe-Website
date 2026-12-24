@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { ChatButton, Footer } from "@/components/layout/Footer";
-import { OfferBar } from "@/components/interactive";
-import { offer } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
 import { organization, website } from "@/lib/structured-data";
 import { Analytics } from "@/components/analytics";
@@ -40,7 +38,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
           Skip to content
         </a>
-        {offer.enabled && <OfferBar headline={offer.headline} detail={offer.detail} endsAt={offer.endsAt} href="/book-demo" />}
         <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />

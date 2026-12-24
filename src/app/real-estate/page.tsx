@@ -75,12 +75,12 @@ export default function RealEstatePage() {
       <PageHero
         crumb="Products / Real Estate"
         title="Property management software for Kenya"
-        intro="PayServe bills every unit on the right day, reminds residents automatically with PayServe OnTime, collects through M-Pesa and your bank, and runs your meters, gate and maintenance on the same platform."
+        intro="PayServe bills every unit on the right day, reminds residents automatically with PayServe Collect, collects through M-Pesa and your bank, and runs your meters, gate and maintenance on the same platform."
         actions={<>
           <Button href="/book-demo?for=real-estate" variant="accent" className="min-h-14 px-8 text-base">Book a Demo</Button>
           <Button href="#case" variant="outline" className="min-h-14 px-7 text-base">See customer stories</Button>
         </>}
-        stats={[{ value: site.unitsBilled, label: "units on one platform across East Africa" }, { value: "500", label: "smart power meters at Altura, Upper Hill" }]}
+        stats={[{ value: site.unitsBilled, label: "units on one platform in Kenya" }, { value: "500", label: "smart power meters at Altura, Upper Hill" }]}
         visual={
           <div className="relative mx-auto max-w-md">
             <RentRoll />
@@ -137,7 +137,7 @@ export default function RealEstatePage() {
       <Section id="billing">
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div>
-            <Heading eyebrow="Billing and collections" title="Rent and service charge that pay on time" intro="Lease and levy billing from each owner's start date, automatic PayServe OnTime reminders for every unit, and M-Pesa and bank payments matched to the right account. See each unit's payment status as payments arrive, and spot late payers while there is still time to act." />
+            <Heading eyebrow="Billing and collections" title="Rent and service charge that pay on time" intro="Lease and levy billing from each owner's start date, automatic PayServe Collect reminders for every unit, and M-Pesa and bank payments matched to the right account. See each unit's payment status as payments arrive, and spot late payers while there is still time to act." />
             <TextLink href="/real-estate/rent-collection" className="mt-7">Explore rent collection</TextLink>
           </div>
           <div className="relative flex justify-center rounded-[2rem] bg-surface p-8 sm:p-12">
@@ -218,10 +218,6 @@ export default function RealEstatePage() {
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-600">Case study</p>
             <h2 className="mt-3 text-3xl font-extrabold">How Altura gets paid on time, every month</h2>
             <p className="mt-4 text-lg leading-relaxed text-body">500 smart power meters billed every month, invoices out on time, every payment matched to its unit, and late payers spotted early.</p>
-            <blockquote className="mt-7 border-l-4 border-accent pl-5 font-display text-lg font-semibold leading-relaxed text-ink">
-              &ldquo;Before PayServe, we only knew who had paid once our accountant finished reconciling. Now invoices go out on time, payments reach our account almost without effort, and we can see every unit&apos;s payment status as it happens.&rdquo;
-            </blockquote>
-            <p className="mt-4 text-sm text-muted">Altura, Upper Hill</p>
             <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
               <TextLink href="/stories/altura">Read the Altura story</TextLink>
               <TextLink href="/blog/altura-smart-power-meters-upper-hill-nairobi">Altura: 500 smart power meters</TextLink>

@@ -6,7 +6,7 @@ import { BlogGrid } from "./BlogGrid";
 
 export const metadata: Metadata = {
   title: "Blog: invoicing and property management guides",
-  description: "Explore PayServe’s guides to invoicing and property management in East Africa, plus news articles and company profiles from other publications.",
+  description: "Explore PayServe’s guides to invoicing and property management in Kenya, plus news articles and company profiles from other publications.",
   alternates: { canonical: "/blog" },
 };
 
@@ -17,7 +17,7 @@ export default function BlogPage() {
         <Container className="relative pt-20">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-navy-700">Blog</p>
           <h1 className="mt-4 max-w-4xl text-4xl font-extrabold leading-[1.08] sm:text-[3.4rem]">
-            Practical guides to invoicing, getting paid and running property in East Africa.
+            Practical guides to invoicing, getting paid and running property in Kenya.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-body">
             Our team shares lessons from billing {site.unitsBilled} units. You can also read what other publications have written about PayServe.

@@ -45,13 +45,13 @@ function Card({ className, children }: { className?: string; children: React.Rea
 /* WhatsApp reminder with Pay now button, and the M-Pesa prompt it opens */
 export function PhoneReminder({ className }: { className?: string }) {
   return (
-    <div className={cx("light-island relative mx-auto w-[290px] text-ink", className)} aria-label="A PayServe OnTime reminder on WhatsApp with a Pay now button" role="img">
+    <div className={cx("light-island relative mx-auto w-[290px] text-ink", className)} aria-label="A PayServe Collect reminder on WhatsApp with a Pay now button" role="img">
       <div className="rounded-[2.6rem] border-[10px] border-navy-950 bg-[#efeae2] shadow-lift">
         <div className="flex items-center gap-3 rounded-t-[1.9rem] bg-[#075e54] px-4 pb-3 pt-5 text-white">
           <div className="grid size-9 place-items-center rounded-full bg-white/20 text-xs font-bold">PS</div>
           <div className="leading-tight">
             <p className="text-sm font-semibold">PayServe</p>
-            <p className="text-[11px] text-white/70">via PayServe OnTime</p>
+            <p className="text-[11px] text-white/70">via PayServe Collect</p>
           </div>
         </div>
         <div className="space-y-3 px-3 pb-6 pt-4">
@@ -83,13 +83,13 @@ export function PhoneReminder({ className }: { className?: string }) {
 /* Small phone for the Products menu: the same reminder as PhoneReminder, at menu size. */
 export function MiniPhoneReminder({ className }: { className?: string }) {
   return (
-    <div className={cx("light-island w-[176px] text-ink", className)} aria-label="A PayServe OnTime reminder on WhatsApp with a Pay now button" role="img">
+    <div className={cx("light-island w-[176px] text-ink", className)} aria-label="A PayServe Collect reminder on WhatsApp with a Pay now button" role="img">
       <div className="overflow-hidden rounded-[1.6rem] border-[6px] border-navy-950 bg-[#efeae2] shadow-lift">
         <div className="flex items-center gap-2 bg-[#075e54] px-3 pb-2 pt-3 text-white">
           <div className="grid size-6 place-items-center rounded-full bg-white/20 text-[9px] font-bold">PS</div>
           <div className="leading-tight">
             <p className="text-[11px] font-semibold">PayServe</p>
-            <p className="text-[9px] text-white/70">via PayServe OnTime</p>
+            <p className="text-[9px] text-white/70">via PayServe Collect</p>
           </div>
         </div>
         <div className="px-2 pb-4 pt-2.5">
@@ -147,7 +147,7 @@ export function AgingDashboard({ className }: { className?: string }) {
     <Card className={cx("w-full max-w-md", className)}>
       <div className="flex items-center justify-between">
         <p className="font-display text-sm font-bold">Overdue by age</p>
-        <span className="rounded-full bg-success/10 px-2.5 py-1 text-xs font-bold text-success">92% on time</span>
+        <span className="rounded-full bg-success/10 px-2.5 py-1 text-xs font-bold text-success">95% on time</span>
       </div>
       <div className="mt-5 flex h-36 items-end gap-3" aria-hidden>
         {buckets.map((b, i) => (
@@ -178,7 +178,7 @@ export function InvoiceRun({ className }: { className?: string }) {
   return (
     <Card className={cx("w-full max-w-sm", className)}>
       <p className="text-xs font-bold uppercase tracking-wider text-muted">Invoice run · 1 Dec</p>
-      <p className="mt-2 font-display text-3xl font-extrabold">7,500 <span className="text-base font-semibold text-muted">invoices</span></p>
+      <p className="mt-2 font-display text-3xl font-extrabold">10,000+ <span className="text-base font-semibold text-muted">invoices</span></p>
       <div className="mt-4 h-2 overflow-hidden rounded-full bg-surface"><div className="h-full w-[86%] rounded-full bg-navy-700" /></div>
       <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
         <div className="rounded-lg bg-surface p-2"><p className="font-bold text-ink">6,450</p><p className="text-muted">Sent</p></div>

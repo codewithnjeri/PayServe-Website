@@ -3,12 +3,12 @@ import Image from "next/image";
 import { BarChart3, Bell, FileText, HandCoins, RefreshCcw, ToggleRight } from "lucide-react";
 import { Button, cx, Heading, Section, TextLink } from "@/components/ui";
 import { ImageSlot, InvoiceRun } from "@/components/visuals";
-import { CtaBand, Faq, PageHero, Testimonial } from "@/components/sections";
+import { CtaBand, Faq, PageHero } from "@/components/sections";
 import { faqs, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Invoicing for businesses with many customers",
-  description: "PayServe automates invoicing, reminders and payment matching for real estate, distribution, logistics, security and professional services.",
+  description: "PayServe automates invoicing, reminders and payment matching for real estate, distribution, logistics, security services, professional services and insurance.",
   alternates: { canonical: "/invoicing/industries" },
 };
 
@@ -25,11 +25,12 @@ const sectors = [
   { id: "logistics", title: "Logistics and Freight", head: "Every shipment invoiced, every recharge recovered", text: "Invoice each shipment and recharge costs to importers, with automatic reminders and payments matched to the right job.", photo: "Photo: container yard or truck fleet", icon: "camera" as const, image: "/images/solutions/built-for-logistics.jpg", imageAlt: "Toy delivery truck following a red route to a map pin" },
   { id: "security", title: "Security Services", head: "Monthly contracts, billed on time", text: "Bill every client site each month, remind clients automatically and match each payment to the right contract.", photo: "Photo: guard at a client site", icon: "gate" as const, image: "/images/solutions/built-for-security.jpg", imageAlt: "Signed contract with a wax seal and stamp on an office desk" },
   { id: "professional", title: "Professional and B2B Services", head: "Retainers and project fees, followed up", text: "Recurring invoices for retainers, milestone billing for projects and reminders that keep clients current.", photo: "Photo: office team", icon: "camera" as const, image: "/images/solutions/built-for-professional.jpg", imageAlt: "Business people on stacked crates under a rising growth arrow" },
+  { id: "insurance", title: "Insurance", head: "Premiums collected before renewal", text: "Invoice premiums and instalments, remind policyholders before renewal and match each M-Pesa payment to the right policy.", photo: "Photo: insurance broker with a client", icon: "camera" as const },
 ];
 
 const platform = [
   { icon: FileText, title: "Invoicing", text: "Bulk, recurring and single invoices with your branding" },
-  { icon: Bell, title: "PayServe OnTime", text: "Automatic reminders and revenue assurance" },
+  { icon: Bell, title: "PayServe Collect", text: "Automatic reminders and revenue assurance" },
   { icon: HandCoins, title: "Collections (optional)", text: "M-Pesa and bank collection, matched and receipted" },
   { icon: BarChart3, title: "Reporting", text: "Overdue accounts, collections and billed versus collected" },
   { icon: RefreshCcw, title: "Accounting sync", text: "Invoices and payments posted to your books" },
@@ -60,7 +61,7 @@ export default function IndustriesPage() {
       />
 
       <Section>
-        <Heading eyebrow="Built for" title="One engine, five kinds of business" />
+        <Heading eyebrow="Built for" title="One engine, six kinds of business" />
         <div className="mt-12 space-y-6">
           {sectors.map((s, i) => (
             <article id={s.id} key={s.id} className={cx("grid scroll-mt-32 items-stretch overflow-hidden rounded-3xl border border-line bg-white md:grid-cols-2", i % 2 === 1 && "md:[&>*:first-child]:order-2")}>
@@ -97,14 +98,15 @@ export default function IndustriesPage() {
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <Heading eyebrow="Proven at scale" title="Proven at scale" intro={`PayServe already bills ${site.unitsBilled} units across East Africa. The same engine runs invoicing for your business, whatever you sell.`} />
+            <Heading eyebrow="Proven at scale" title="Proven at scale" intro={`PayServe already bills ${site.unitsBilled} units in Kenya. The same engine runs invoicing for your business, whatever you sell.`} />
             <div className="mt-8"><InvoiceRun /></div>
           </div>
-          <Testimonial
-            quote="Manual invoicing meant late payments and slow reconciliation. With PayServe we spot late payers early and act fast, and our collections now arrive on time month after month."
-            who="Altura, Upper Hill"
-            link={{ href: "/real-estate#case", label: "Read the Altura story" }}
-          />
+          {/* No client quotes until clients approve them (17 December handoff). */}
+          <div className="rounded-3xl bg-navy-900 p-10 text-white sm:p-12">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">Altura, Upper Hill</p>
+            <p className="mt-4 font-display text-xl font-semibold leading-relaxed sm:text-2xl">500 smart power meters on prepaid billing, plus parking, visitor access and maintenance, all on PayServe.</p>
+            <TextLink href="/stories/altura" className="mt-6 text-accent">Read the Altura story</TextLink>
+          </div>
         </div>
       </Section>
 
@@ -112,7 +114,7 @@ export default function IndustriesPage() {
         title="Questions"
         items={[
           faqs.billManager,
-          { q: "Do I need to be in real estate to use PayServe?", a: "No. Invoicing, PayServe OnTime reminders, collections and reporting work for any business. Smart meters, access control and property operations are built for real estate and utility providers." },
+          { q: "Do I need to be in real estate to use PayServe?", a: "No. Invoicing, PayServe Collect reminders, collections and reporting work for any business. Smart meters, access control and property operations are built for real estate and utility providers." },
           { q: "Can I use PayServe for invoicing only?", a: "Yes. Send invoices and automatic reminders through PayServe, and keep collecting through your own Paybill or bank. Add collections whenever you want." },
           { q: "Can my customers keep paying the way they do now?", a: "Yes. PayServe works with M-Pesa and Kenya's major banks, and matches payments automatically." },
           { ...faqs.integrations, q: "Will it work with my accounting system?" },

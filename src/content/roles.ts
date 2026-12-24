@@ -64,11 +64,11 @@ export const roles: Role[] = [
     photoAlt: "PayServe on a tablet, with every invoice issued in one run",
     features: [
       { title: "Billing and collections", text: "Rent, service charge, levies and utilities billed on time, with M-Pesa and bank payments matched to each unit." },
-      { title: "Automatic reminders", text: "PayServe OnTime follows up late payers by SMS, WhatsApp and email, so your team doesn't have to." },
+      { title: "Automatic reminders", text: "PayServe Collect follows up late payers by SMS, WhatsApp and email, so your team doesn't have to." },
       { title: "Reports owners trust", text: "Collections, arrears and statements per property, ready for owners, committees and your finance team." },
       { title: "Expenses and procurement", text: "Requests for supplies and repairs go through approval, and every cost is recorded against its property." },
       { title: "Maintenance with vendors", text: "Log, assign and track every repair, whether your own team or a contractor does the work." },
-      { title: "Your accounting system", text: "Invoices and payments post to QuickBooks, Sage, Xero, Zoho Books, Odoo and more." },
+      { title: "Your accounting system", text: "Invoices and payments post to QuickBooks Online, Sage, Zoho Books, SAP and Odoo." },
     ],
     steps: [
       { title: "Bill", text: "Every unit is billed on the same day, across every property." },

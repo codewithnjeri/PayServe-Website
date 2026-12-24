@@ -3,14 +3,13 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { cx } from "@/components/ui";
-import { OfferDaysLeft } from "@/components/interactive";
-import { offer, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/app-icons";
 import { requestKind, requestLabels } from "@/lib/sales-request";
 import { track } from "@/lib/track";
 
 const needs = [
-  { value: "invoicing", title: "Invoicing for my business", sub: "PayServe OnTime" },
+  { value: "invoicing", title: "Invoicing for my business", sub: "PayServe Collect" },
   { value: "real-estate", title: "Billing, meters or gate for a property", sub: "PayServe for Real Estate" },
 ];
 
@@ -103,12 +102,6 @@ export function DemoForm() {
         <label className="block text-sm font-semibold">Phone or WhatsApp<input required name="phone" type="tel" autoComplete="tel" placeholder="+254" className={cx(input, "mt-2")} /></label>
         <label className="block text-sm font-semibold">Work email<input required name="email" type="email" autoComplete="email" className={cx(input, "mt-2")} /></label>
       </div>
-      {offer.enabled && (
-        <p className="mt-6 flex items-center gap-2 rounded-xl bg-success/10 px-4 py-3 text-[15px] font-semibold text-[#14672f]">
-          <CheckCircle2 className="size-5" /> 15% special offer applied
-          <span className="font-normal"><OfferDaysLeft endsAt={offer.endsAt} /></span>
-        </p>
-      )}
       <button type="submit" className="mt-6 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-accent text-lg font-bold text-navy-950 transition-colors hover:bg-accent-600">
         {kind === "quote" ? "Request my quotation" : kind === "enquiry" ? "Send my enquiry" : "Request my demo"}
       </button>

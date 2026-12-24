@@ -236,12 +236,12 @@ export function IntegrationsMarquee({ withBanks }: { withBanks?: boolean }) {
     <div>
       <p className="mb-6 text-sm text-muted">
         {withBanks
-          ? "Works with M-Pesa, Kenya's major banks, and the accounting and CRM tools you already use. Using something else? We can connect it through our API or a simple spreadsheet upload."
-          : "Works with the accounting and CRM tools you already use. Using something else? We can connect it through our API or a simple spreadsheet upload."}
+          ? "Works with M-Pesa, Kenya's major banks, and the accounting software and ERPs you already use. Using something else? We can connect it through our open API or a simple spreadsheet upload."
+          : "Live today with QuickBooks Online, Sage, Zoho Books, SAP and Odoo. Anything else connects through our open API or a simple spreadsheet upload."}
       </p>
       <div className="space-y-4">
         {withBanks && <Marquee items={banks} large label="M-Pesa and Kenya's major banks" />}
-        <Marquee items={integrations} reverse large label="Finance and CRM integrations" />
+        <Marquee items={integrations} reverse large label="Accounting and ERP integrations" />
       </div>
       <TextLink href="/integrations" className="mt-6">See all integrations</TextLink>
     </div>

@@ -5,7 +5,7 @@ import { faqs } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Reporting and Accounting Sync",
-  description: "Invoices and payments post to QuickBooks, Sage, Xero, Zoho Books, Odoo and more, with reports on who owes what and for how long.",
+  description: "Invoices and payments post to QuickBooks Online, Sage, Zoho Books, SAP and Odoo, with reports on who owes what and for how long.",
   alternates: { canonical: "/invoicing/reporting" },
 };
 
@@ -26,7 +26,7 @@ export default function ReportingPage() {
         { title: "Repeat late payers", text: "Customers who are often late are highlighted, so you can call before it becomes a habit." },
         { title: "Collection rate", text: "Your collection rate and how long customers take to pay, month by month." },
         { title: "Reports for finance", text: "Reports ready for your finance team, with no spreadsheet needed." },
-        { title: "Accounting sync", text: "Invoices and payments post to QuickBooks, Sage, Xero, Zoho Books, Odoo, Microsoft Dynamics 365 and more." },
+        { title: "Accounting sync", text: "Invoices and payments post to QuickBooks Online, Sage, Zoho Books, SAP and Odoo, and to other systems through our open API." },
         { title: "One set of numbers", text: "Finance, operations and management all see the same figures, with no spreadsheet copies." },
       ]}
       steps={[

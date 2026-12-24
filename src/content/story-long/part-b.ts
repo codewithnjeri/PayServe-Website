@@ -118,7 +118,7 @@ export const partB: Record<string, StoryLong> = {
           ["Which properties owe money right now?", "PayServe shows payment status per unit as payments arrive, so the team sees who is late while there is still time to act."],
           ["Did this payment reach the right account?", "M-Pesa and bank payments are matched to the right unit automatically, and a receipt goes out."],
           ["Can the owner see how their property is doing?", "Owners can be given statements and collections per property, and PayServe's owner portal shows rent, service charge and arrears in real time."],
-          ["Does it work with our accounts?", "Invoices and payments can post to accounting systems including QuickBooks, Sage, Xero, Zoho Books and Odoo."],
+          ["Does it work with our accounts?", "Invoices and payments can post to accounting systems including QuickBooks Online, Sage, Zoho Books, SAP and Odoo."],
         ],
       },
       {

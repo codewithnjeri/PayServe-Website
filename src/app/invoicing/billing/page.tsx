@@ -36,7 +36,7 @@ export default function BillingPage() {
         { title: "Send and track", text: "Invoices go out by SMS, WhatsApp and email, and you see each one until it is paid." },
       ]}
       related={[
-        { title: "PayServe OnTime", text: "Automatic reminders that follow every invoice until it is paid.", href: "/invoicing/ontime" },
+        { title: "PayServe Collect", text: "Automatic reminders that follow every invoice until it is paid.", href: "/invoicing/collect" },
         { title: "Payments and Collections", text: "M-Pesa and bank payments, matched to invoices and receipted.", href: "/invoicing/collections" },
         { title: "Reporting and Accounting Sync", text: "Invoices and payments posted to your accounting system.", href: "/invoicing/reporting" },
       ]}

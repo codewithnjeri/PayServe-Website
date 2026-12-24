@@ -10,7 +10,7 @@ const articles = [
   { title: "How to buy water tokens by M-Pesa", area: "Smart water meters", words: ["water", "token", "credit", "meter", "prepaid"] },
   { title: "Why is my invoice showing a balance after I paid?", area: "Payments", words: ["paid", "balance", "invoice", "mpesa", "m-pesa", "payment"] },
   { title: "Resetting a resident's gate access PIN", area: "Access control", words: ["gate", "pin", "qr", "access", "guest"] },
-  { title: "Changing your reminder schedule", area: "PayServe OnTime", words: ["reminder", "schedule", "sms", "whatsapp"] },
+  { title: "Changing your reminder schedule", area: "PayServe Collect", words: ["reminder", "schedule", "sms", "whatsapp"] },
 ];
 
 const input = "mt-2 min-h-12 w-full rounded-xl border border-[#c9cfdb] bg-white px-4 text-base font-normal text-ink outline-none transition focus:border-navy-800 focus:ring-4 focus:ring-navy-100";

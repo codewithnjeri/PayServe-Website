@@ -19,16 +19,7 @@ export const site = {
   },
   // Kenrail Towers on OpenStreetMap; used for the Google Maps and Uber direction links.
   location: { name: "Kenrail Towers", lat: -1.2610509, lng: 36.8042602 },
-  unitsBilled: "5,878",
-};
-
-// One source of truth for the offer bar and the Book a Demo confirmation.
-// Turned off: the special offer bar is removed from the site. Set to true to bring both back.
-export const offer = {
-  enabled: false,
-  headline: "15% off all PayServe services.",
-  detail: "Sign up within 30 days.",
-  endsAt: "2026-12-05T23:59:59+03:00",
+  unitsBilled: "10,000+",
 };
 
 export type NavLink = { label: string; href: string; description?: string; badge?: string };
@@ -39,8 +30,8 @@ export const productsMenu = {
       title: "What you get",
       links: [
         { label: "Invoicing and Billing", href: "/invoicing/billing", description: "Bulk, recurring and single invoices" },
-        { label: "PayServe OnTime", href: "/invoicing/ontime", description: "Automatic reminders" },
-        { label: "PayServe Collect", href: "/invoicing/collections", description: "M-Pesa and bank, matched and receipted", badge: "optional" },
+        { label: "PayServe Collect", href: "/invoicing/collect", description: "Automatic reminders" },
+        { label: "Payments and Collections", href: "/invoicing/collections", description: "M-Pesa and bank, matched and receipted", badge: "optional" },
         { label: "Reporting and Accounting Sync", href: "/invoicing/reporting", description: "Your books, always current" },
       ],
     },
@@ -52,18 +43,20 @@ export const productsMenu = {
         { label: "Logistics and Freight", href: "/invoicing/industries#logistics", description: "Every shipment and recharge" },
         { label: "Security Services", href: "/invoicing/industries#security", description: "Monthly invoices for every client site" },
         { label: "Professional and B2B Services", href: "/invoicing/industries#professional", description: "Retainers and project fees" },
+        { label: "Insurance", href: "/invoicing/industries#insurance", description: "Premiums and instalments, before renewal" },
       ],
     },
   ],
   feature: {
     eyebrow: "Featured",
     title: "Reminders your customers actually see",
-    href: "/invoicing/ontime",
-    cta: "See PayServe OnTime",
-    image: { src: "/images/solutions/ontime-phone.jpg", alt: "A PayServe OnTime reminder on WhatsApp with a Pay now button, on a phone in a customer's hand" },
+    href: "/invoicing/collect",
+    cta: "See PayServe Collect",
+    image: { src: "/images/solutions/ontime-phone.jpg", alt: "A PayServe Collect reminder on WhatsApp with a Pay now button, on a phone in a customer's hand" },
   },
   footerLinks: [
     { label: "Every business we work with", href: "/invoicing/industries" },
+    { label: "Integrations", href: "/integrations" },
     { label: "Plans", href: "/book-demo" },
     { label: "All products", href: "/invoicing" },
   ],
@@ -121,10 +114,16 @@ export const realEstateMenu = {
     cta: "Read the story",
     image: { src: "/images/projects/altura-day.jpg", alt: "Altura tower, Upper Hill" },
   },
+  latestProjects: [
+    { label: "Northlands Heights", href: "/stories/northlands-heights" },
+    { label: "Altura", href: "/stories/altura" },
+    { label: "JJ Tower Nairobi", href: "/stories/jj-towers" },
+    { label: "Sarit Center", href: "/stories/sarit-center" },
+  ],
   footerLinks: [
     { label: "PayServe for Real Estate", href: "/real-estate" },
     { label: "Smart Meters overview", href: "/smart-meters" },
-    { label: "All 42 projects", href: "/projects" },
+    { label: "All projects", href: "/projects" },
   ],
 };
 
@@ -185,9 +184,10 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     title: "Products",
     links: [
       { label: "Invoicing and Billing", href: "/invoicing/billing" },
-      { label: "PayServe OnTime", href: "/invoicing/ontime" },
-      { label: "PayServe Collect", href: "/invoicing/collections" },
+      { label: "PayServe Collect", href: "/invoicing/collect" },
+      { label: "Payments and Collections", href: "/invoicing/collections" },
       { label: "Reporting and Accounting Sync", href: "/invoicing/reporting" },
+      { label: "Integrations", href: "/integrations" },
       { label: "Plans", href: "/book-demo" },
     ],
   },
@@ -211,6 +211,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
       { label: "Logistics and Freight", href: "/invoicing/industries#logistics" },
       { label: "Security Services", href: "/invoicing/industries#security" },
       { label: "Professional and B2B Services", href: "/invoicing/industries#professional" },
+      { label: "Insurance", href: "/invoicing/industries#insurance" },
     ],
   },
   {
@@ -239,23 +240,14 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
 
 export type Brand = { name: string; logo?: string; width?: number; height?: number; wordmark?: boolean; /** Full-height logo with small text inside (client logos) */ big?: boolean };
 
+/** M-Pesa and the banks PayServe is live with (17 December handoff). */
 export const banks: Brand[] = [
   { name: "M-Pesa", logo: "mpesa", width: 240, height: 89, wordmark: true },
-  { name: "Equity", logo: "equity", width: 148, height: 96, wordmark: true },
-  { name: "KCB", logo: "kcb", width: 48, height: 48 },
+  { name: "Absa", logo: "absa", width: 96, height: 96, wordmark: true },
   { name: "Co-op Bank", logo: "coop", width: 64, height: 94 },
   { name: "NCBA", logo: "ncba", width: 40, height: 42 },
-  { name: "Absa", logo: "absa", width: 96, height: 96, wordmark: true },
-  { name: "Standard Chartered", logo: "stanchart", width: 62, height: 96 },
-  { name: "Stanbic", logo: "stanbic", width: 82, height: 96 },
-  { name: "I&M Bank", logo: "im", width: 96, height: 96 },
-  { name: "DTB", logo: "dtb", width: 240, height: 43, wordmark: true },
-  { name: "Family Bank", logo: "family", width: 78, height: 96 },
-  { name: "National Bank", logo: "national", width: 97, height: 96 },
-  { name: "Citibank", logo: "citi", width: 43, height: 26, wordmark: true },
-  { name: "Prime Bank", logo: "prime", width: 240, height: 52, wordmark: true },
-  { name: "Bank of Africa", logo: "boa", width: 54, height: 54 },
-  { name: "HFC" },
+  { name: "Equity Bank", logo: "equity", width: 148, height: 96, wordmark: true },
+  { name: "KCB", logo: "kcb", width: 48, height: 48 },
 ];
 
 /* Client logos for the home page trust strip (from PayServe's own client files). Files in public/logos/clients. */
@@ -282,19 +274,13 @@ export const trustedBy: Brand[] = [
 ]
   .sort((x, y) => x.at - y.at)
   .map(({ b }) => b);
+/** Live today: accounting software and ERPs (17 December handoff). Other systems connect through the open API. CRMs are left off for now. */
 export const integrations: Brand[] = [
-  { name: "QuickBooks", logo: "quickbooks", width: 96, height: 96 },
+  { name: "QuickBooks Online", logo: "quickbooks", width: 96, height: 96 },
   { name: "Sage", logo: "sage", width: 171, height: 96, wordmark: true },
-  { name: "Xero", logo: "xero", width: 96, height: 96 },
   { name: "Zoho Books", logo: "zoho", width: 226, height: 96 },
-  { name: "Odoo", logo: "odoo", width: 240, height: 77, wordmark: true },
-  { name: "Microsoft Dynamics 365", logo: "microsoft", width: 96, height: 96 },
   { name: "SAP", logo: "sap", width: 193, height: 96, wordmark: true },
-  { name: "Oracle NetSuite", logo: "oracle", width: 32, height: 22 },
-  { name: "Salesforce", logo: "salesforce", width: 31, height: 24 },
-  { name: "HubSpot", logo: "hubspot", width: 92, height: 96 },
-  { name: "Zoho CRM", logo: "zoho", width: 226, height: 96 },
-  { name: "Dynamics 365 Sales", logo: "microsoft", width: 96, height: 96 },
+  { name: "Odoo", logo: "odoo", width: 240, height: 77, wordmark: true },
   { name: "Open API + CSV import" },
 ];
 
@@ -349,7 +335,7 @@ export const reminderSchedule = [
   { when: "7 days late", channel: "Email + call task for your team", tone: "Final notice" },
 ];
 
-export const ontimeBullets = [
+export const collectBullets = [
   "Reminders by SMS, WhatsApp and email, before, on and after every due date",
   "Tone moves from friendly to firm, and stops the moment a customer pays",
   "A Pay now link in every invoice and reminder: one tap opens an M-Pesa prompt",
@@ -365,21 +351,21 @@ export const insightBullets = [
 ];
 
 const integrationsAnswer =
-  "Yes. PayServe connects to QuickBooks, Sage, Xero, Zoho Books, Odoo, Microsoft Dynamics, SAP Business One, Oracle NetSuite and leading CRMs such as Salesforce, HubSpot and Zoho CRM, or to your own system through our API. Invoices and payments post automatically.";
+  "Yes. PayServe connects to QuickBooks Online, Sage, Zoho Books, SAP and Odoo today, and to other systems through our open API. Invoices and payments post automatically.";
 
 export const faqs = {
   billManager: {
     q: "We already use M-Pesa Bill Manager. Why PayServe?",
-    a: "Bill Manager is a good start for M-Pesa bills. PayServe adds bank payments alongside M-Pesa, reminders by WhatsApp and email as well as SMS, eTIMS invoices, a live view of who is late and by how long, and sync to your finance system or CRM. For property, it also runs your smart meters and your gate.",
+    a: "Bill Manager is a good start for M-Pesa bills. PayServe adds bank payments alongside M-Pesa, reminders by WhatsApp and email as well as SMS, eTIMS invoices, a live view of who is late and by how long, and sync to your finance system. For property, it also runs your smart meters and your gate.",
   },
   collect: {
     q: "Do we have to let PayServe collect our payments?",
     a: "No. Use it for invoicing and reminders only and keep your own Paybill or bank. Add collections whenever you are ready.",
   },
-  integrations: { q: "Will it work with our accounting system or CRM?", a: integrationsAnswer },
+  integrations: { q: "Will it work with our accounting system or ERP?", a: integrationsAnswer },
   start: {
     q: "How long does it take to get started?",
-    a: "Most businesses are live in 14 days. We import your customers and open invoices for you, and train your team.",
+    a: "Most businesses are live in 7 days. We import your customers and open invoices for you, and train your team.",
   },
   pricing: {
     q: "How is PayServe priced?",

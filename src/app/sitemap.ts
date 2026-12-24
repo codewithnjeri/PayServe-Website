@@ -10,8 +10,8 @@ const base = "https://payserve.co.ke";
 
 // Every public page. Ticket and API routes are left out.
 const pages = [
-  "/", "/about", "/book-demo", "/projects", "/media-coverage", "/integrations", "/blog", "/privacy", "/terms",
-  "/invoicing", "/invoicing/industries", "/invoicing/billing", "/invoicing/ontime", "/invoicing/collections", "/invoicing/reporting",
+  "/", "/about", "/book-demo", "/projects", "/media-coverage", "/integrations", "/blog",
+  "/invoicing", "/invoicing/industries", "/invoicing/billing", "/invoicing/collect", "/invoicing/collections", "/invoicing/reporting",
   "/real-estate", "/real-estate/rent-collection", "/real-estate/maintenance", "/real-estate/bookings",
   "/real-estate/expenses-and-procurement", "/real-estate/resident-portal", "/real-estate/handover", "/real-estate/owner-accounting", "/real-estate/assets", "/real-estate/commercial-services",
   "/smart-meters", "/smart-meters/water", "/smart-meters/power",

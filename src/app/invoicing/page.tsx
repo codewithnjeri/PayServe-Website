@@ -5,7 +5,7 @@ import { Button, CheckList, cx, Heading, Section, TextLink } from "@/components/
 import { AgingDashboard, InvoiceRun, PhoneReminder } from "@/components/visuals";
 import { BlogStrip, CtaBand, Faq, IntegrationsMarquee, PageHero, ReminderSchedule } from "@/components/sections";
 import { Carousel } from "@/components/interactive";
-import { faqs, insightBullets, ontimeBullets, site } from "@/lib/site";
+import { faqs, insightBullets, collectBullets, site } from "@/lib/site";
 import { posts } from "@/content/posts";
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const tour = [
   { step: 1, title: "Send every invoice on the same day", text: "Upload or sync your customers, and PayServe issues every invoice through KRA eTIMS in one run.", visual: <InvoiceRun />, photo: { src: "/images/solutions/invoice-run-tablet.jpg", alt: "PayServe invoice run on a tablet: 1,248 customers uploaded or synced, every invoice issued through KRA eTIMS and sent the same morning" } },
-  { step: 2, title: "PayServe OnTime reminds for you", text: "Reminders go out by SMS, WhatsApp and email on your schedule.", visual: <div className="scale-[0.72]"><ReminderSchedule /></div>, photo: { contain: true, src: "/images/solutions/ontime-reminders.jpg", alt: "PayServe OnTime reminders for one invoice by SMS, WhatsApp and email, from 3 days before the due date to 7 days late" } },
+  { step: 2, title: "PayServe Collect reminds for you", text: "Reminders go out by SMS, WhatsApp and email on your schedule.", visual: <div className="scale-[0.72]"><ReminderSchedule /></div>, photo: { contain: true, src: "/images/solutions/ontime-reminders.jpg", alt: "PayServe Collect reminders for one invoice by SMS, WhatsApp and email, from 3 days before the due date to 7 days late" } },
   { step: 3, title: "Your customer pays in one tap", text: "The Pay now link opens an M-Pesa prompt on their phone. Bank transfers work too.", visual: <div className="origin-top scale-[0.62]"><PhoneReminder /></div> },
   { step: 4, title: "Payment matched, receipt sent", text: "PayServe matches the payment to the invoice and stops the reminders.", visual: (
     <div className="w-72 rounded-2xl border border-line bg-white p-5 shadow-lift">
@@ -31,7 +31,7 @@ const tour = [
 
 const parts = [
   { id: "invoicing", href: "/invoicing/billing", icon: FileText, tag: "Invoicing and Billing", title: "Send the right invoice, on time, every time", text: "Hundreds or thousands of recurring, scheduled or single invoices in one run, issued through KRA eTIMS." },
-  { id: "ontime-part", href: "/invoicing/ontime", icon: Bell, tag: "PayServe OnTime", title: "Every invoice, followed through", text: "Reminders by SMS, WhatsApp and email run on their own, each with a Pay now link, and every shilling billed is tracked until it is paid." },
+  { id: "ontime-part", href: "/invoicing/collect", icon: Bell, tag: "PayServe Collect", title: "Every invoice, followed through", text: "Reminders by SMS, WhatsApp and email run on their own, each with a Pay now link, and every shilling billed is tracked until it is paid." },
   { id: "collections", href: "/invoicing/collections", icon: HandCoins, tag: "Payments and Collections · optional", title: "Every shilling, matched", text: "PayServe collects by M-Pesa and bank, matches each payment to its invoice and sends the receipt." },
   { id: "sync", href: "/invoicing/reporting", icon: BarChart3, tag: "Reporting and Accounting Sync", title: "Your books, always current", text: "Invoices and payments post to your accounting system, with reports your finance team will use." },
 ];
@@ -47,7 +47,7 @@ export default function InvoicingPage() {
           <Button href="/book-demo" variant="accent" className="min-h-14 px-8 text-base">Book a Demo</Button>
           {/* TODO: add a "Watch a 2-minute tour" button here once the tour video exists. */}
         </>}
-        stats={[{ value: "14 days", label: "to go live, with your customers imported for you" }, { value: site.unitsBilled, label: "units already billed on PayServe" }]}
+        stats={[{ value: "7 days", label: "to go live, with your customers imported for you" }, { value: site.unitsBilled, label: "units already billed on PayServe" }]}
         visual={<div className="flex justify-center"><PhoneReminder /></div>}
       />
 
@@ -87,7 +87,7 @@ export default function InvoicingPage() {
         <Heading center eyebrow="Two ways to use PayServe" title="Start with invoicing. Add collections when you are ready." />
         <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
           {[
-            { name: "Invoicing", who: "You already collect through your own Paybill or bank", items: ["Invoicing and Billing", "PayServe OnTime reminders", "Reporting and Accounting Sync"], featured: false },
+            { name: "Invoicing", who: "You already collect through your own Paybill or bank", items: ["Invoicing and Billing", "PayServe Collect reminders", "Reporting and Accounting Sync"], featured: false },
             { name: "Invoicing and Collections", who: "You want every payment matched and receipted automatically", items: ["Everything in Invoicing", "Payments and Collections through M-Pesa and banks", "Automatic matching and receipts"], featured: true },
           ].map((p) => (
             <div key={p.name} className={cx("relative flex flex-col rounded-3xl p-9", p.featured ? "bg-navy-900 text-white shadow-lift" : "border border-line bg-white")}>
@@ -117,12 +117,12 @@ export default function InvoicingPage() {
         </div>
       </Section>
 
-      {/* OnTime */}
+      {/* PayServe Collect */}
       <section id="ontime" className="border-y border-line bg-white scroll-mt-28 py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2">
           <div>
-            <Heading eyebrow="PayServe OnTime" title="Reminders your customers actually see." intro="PayServe OnTime reaches customers on the channels they read, and makes paying a single tap." />
-            <CheckList items={ontimeBullets} className="mt-8" />
+            <Heading eyebrow="PayServe Collect" title="Reminders your customers actually see." intro="PayServe Collect reaches customers on the channels they read, and makes paying a single tap." />
+            <CheckList items={collectBullets} className="mt-8" />
           </div>
           <ReminderSchedule />
         </div>
@@ -143,7 +143,7 @@ export default function InvoicingPage() {
       <Section tone="surface">
         <div className="grid items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <Heading eyebrow="Built for volume" title="Made for businesses that send a lot of invoices" intro={`If you send hundreds or thousands of invoices a month, manual invoicing and chasing cost you time and cash. PayServe already bills ${site.unitsBilled} units across East Africa. Your invoice run is in safe hands.`} />
+            <Heading eyebrow="Built for volume" title="Made for businesses that send a lot of invoices" intro={`If you send hundreds or thousands of invoices a month, manual invoicing and chasing cost you time and cash. PayServe already bills ${site.unitsBilled} units in Kenya. Your invoice run is in safe hands.`} />
             <TextLink href="/invoicing/industries" className="mt-6">Every business we work with</TextLink>
           </div>
           <div className="flex justify-center"><InvoiceRun /></div>

@@ -4,21 +4,21 @@ import { ProductDetail, ProductPhoto } from "@/components/product-detail";
 import { faqs } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "PayServe OnTime: automatic payment reminders" },
-  description: "Reminders before, on and after every due date, with a Pay now link that opens an M-Pesa prompt. They stop the moment a customer pays.",
-  alternates: { canonical: "/invoicing/ontime" },
+  title: "PayServe Collect: Invoice Reminder Software (SMS, WhatsApp, Email)",
+  description: "Payment reminder software that follows up every invoice by SMS, WhatsApp and email, with an M-Pesa Pay now link, and stops when customers pay.",
+  alternates: { canonical: "/invoicing/collect" },
 };
 
-export default function OnTimePage() {
+export default function CollectPage() {
   return (
     <ProductDetail
-      path="/invoicing/ontime"
-      crumb={<><Link href="/invoicing" className="hover:underline">Products</Link> / PayServe OnTime</>}
+      path="/invoicing/collect"
+      crumb={<><Link href="/invoicing" className="hover:underline">Products</Link> / PayServe Collect</>}
       title={<>Reminders your customers <em className="font-serif italic text-accent-600">actually see.</em></>}
-      intro="PayServe OnTime follows every invoice by SMS, WhatsApp and email, before, on and after the due date, and makes paying a single tap. You stop chasing; it stops the moment they pay."
-      visual={<ProductPhoto src="/images/solutions/ontime-phone.jpg" alt="A PayServe OnTime reminder on WhatsApp with a Pay now button, on a phone in a customer's hand" position="object-[center_30%]" />}
+      intro="PayServe Collect follows every invoice by SMS, WhatsApp and email, before, on and after the due date, and makes paying a single tap. You stop chasing; it stops the moment they pay."
+      visual={<ProductPhoto src="/images/solutions/ontime-phone.jpg" alt="A PayServe Collect reminder on WhatsApp with a Pay now button, on a phone in a customer's hand" position="object-[center_30%]" />}
       demoHref="/book-demo"
-      featuresTitle="Everything OnTime does for you"
+      featuresTitle="Everything Collect does for you"
       stepsTitle="How every invoice gets followed through"
       faqTitle="Questions about reminders"
       features={[
@@ -38,7 +38,7 @@ export default function OnTimePage() {
       related={[
         { title: "Invoicing and Billing", text: "Every invoice issued through KRA eTIMS and sent on time.", href: "/invoicing/billing" },
         { title: "Payments and Collections", text: "Let PayServe collect and match payments, so reminders stop on their own.", href: "/invoicing/collections" },
-        { title: "Rent Collection", text: "OnTime for tenants: rent, service charge and levies.", href: "/real-estate/rent-collection" },
+        { title: "Rent Collection", text: "Collect for tenants: rent, service charge and levies.", href: "/real-estate/rent-collection" },
       ]}
       guide={{ href: "/blog/get-paid-on-time-kenya", label: "Read: 7 habits to get paid on time" }}
       faqs={[
@@ -47,7 +47,7 @@ export default function OnTimePage() {
         faqs.billManager,
         faqs.collect,
       ]}
-      cta={{ title: "Stop chasing. Let OnTime follow up.", text: "Book a demo and we will set up a reminder schedule that fits your customers." }}
+      cta={{ title: "Stop chasing. Let PayServe Collect follow up.", text: "Book a demo and we will set up a reminder schedule that fits your customers." }}
     />
   );
 }

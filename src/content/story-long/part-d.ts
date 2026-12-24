@@ -208,7 +208,7 @@ export const partD: Record<string, StoryLong> = {
           ["What is the property earning?", "PayServe reports collections, arrears and statements per property, and owners can see rent, service charge and arrears in real time."],
           ["Is every payment accounted for?", "M-Pesa and bank payments are matched to the right unit as they arrive."],
           ["Who is behind on payments?", "Payment status per unit shows who to follow up, before arrears build up."],
-          ["Does it reach our books?", "Invoices and payments can post to accounting systems including QuickBooks, Sage, Xero, Zoho Books and Odoo."],
+          ["Does it reach our books?", "Invoices and payments can post to accounting systems including QuickBooks Online, Sage, Zoho Books, SAP and Odoo."],
         ],
       },
       {

@@ -5,14 +5,16 @@ import { BrandMark, CtaBand, Faq, PageHero } from "@/components/sections";
 import { banks, clientLogos, faqs, integrations, type Brand } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Integrations: M-Pesa, banks and accounting",
-  description: "PayServe works with M-Pesa, Kenya's major banks and the accounting and CRM tools you already use. Anything else connects by API or spreadsheet.",
+  title: "M-Pesa, Bank, QuickBooks, Sage and ERP Integrations",
+  description: "PayServe integrates with M-Pesa (Daraja), KCB, Equity, Co-op, NCBA, Absa, KRA eTIMS, QuickBooks Online, Sage, Zoho Books, SAP and Odoo.",
   alternates: { canonical: "/integrations" },
 };
 
-const crmNames = ["Salesforce", "HubSpot", "Zoho CRM", "Dynamics 365 Sales"];
-const accounting = integrations.filter((b) => b.logo && !crmNames.includes(b.name));
-const crm = integrations.filter((b) => crmNames.includes(b.name));
+const erpNames = ["SAP", "Odoo"];
+const mpesa = banks.filter((b) => b.name === "M-Pesa");
+const bankList = banks.filter((b) => b.name !== "M-Pesa");
+const accounting = integrations.filter((b) => b.logo && !erpNames.includes(b.name));
+const erps = integrations.filter((b) => erpNames.includes(b.name));
 
 // Client logos, grouped by the kind of business
 const clientGroups: [string, string[]][] = [
@@ -44,41 +46,50 @@ export default function IntegrationsPage() {
       <PageHero
         crumb="Products · integrations"
         title="Works with the tools you already use."
-        intro="Get paid through M-Pesa and Kenya's major banks, and keep your accounting and CRM up to date. Using something else? We can connect it through our API or a simple spreadsheet upload."
+        intro="Get paid through M-Pesa and Kenya's major banks, and keep your accounting software or ERP up to date. Using something else? We can connect it through our open API or a simple spreadsheet upload."
         actions={<>
           <Button href="/book-demo" variant="accent" className="min-h-14 px-8 text-base">Book a Demo</Button>
-          <Button href="#accounting" variant="outline" className="min-h-14 px-7 text-base">See accounting and CRM</Button>
+          <Button href="#accounting" variant="outline" className="min-h-14 px-7 text-base">See accounting and ERPs</Button>
         </>}
       />
 
-      <Section id="payments">
+      <Section id="mpesa">
         <Heading
-          eyebrow="Payments"
-          title="M-Pesa and Kenya's major banks"
-          intro="Customers pay the way they already do. Every payment is matched to the right account and receipted automatically."
+          eyebrow="M-Pesa"
+          title="M-Pesa, straight to your own Paybill"
+          intro="Customers pay by Paybill, Till or a Pay now prompt. Money goes straight to your own Paybill and is matched to the right invoice in real time."
         />
-        <LogoGrid items={banks} />
+        <LogoGrid items={mpesa} />
       </Section>
 
-      <Section id="accounting" tone="surface">
+      <Section id="banks" tone="surface">
         <Heading
-          eyebrow="Accounting"
+          eyebrow="Banks"
+          title="Kenya's major banks"
+          intro="Transfers, RTGS, EFT and PesaLink payments are matched to the right account and receipted automatically, with no manual reconciliation."
+        />
+        <LogoGrid items={bankList} />
+      </Section>
+
+      <Section id="accounting">
+        <Heading
+          eyebrow="Accounting software"
           title="Your books stay current"
           intro="Invoices and payments post to your accounting system, so your finance team reviews instead of retyping."
         />
         <LogoGrid items={accounting} />
       </Section>
 
-      <Section id="crm">
+      <Section id="erp" tone="surface">
         <Heading
-          eyebrow="CRM"
-          title="Your CRM sees who has paid"
-          intro="Keep customer records and payment status in step, so your team knows who is current before they call."
+          eyebrow="ERPs"
+          title="SAP and Odoo, live today"
+          intro="Invoices and payments post to SAP and Odoo. Other ERPs connect through our open API."
         />
-        <LogoGrid items={crm} />
+        <LogoGrid items={erps} />
       </Section>
 
-      <Section id="clients" tone="surface">
+      <Section id="clients">
         <Heading
           eyebrow="Clients"
           title="Trusted by property businesses across Kenya"
@@ -100,7 +111,7 @@ export default function IntegrationsPage() {
               <span className="h-0.5 w-6 rounded bg-accent" />Anything else
             </p>
             <h2 className="text-3xl font-extrabold sm:text-4xl">Not on the list? We can still connect it.</h2>
-            <p className="mt-4 text-lg leading-relaxed text-white/80">If your bank, accounting system or CRM is not shown above, there are two simple ways to link it to PayServe.</p>
+            <p className="mt-4 text-lg leading-relaxed text-white/80">If your bank, accounting software or ERP is not shown above, there are two simple ways to link it to PayServe.</p>
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -144,7 +155,7 @@ export default function IntegrationsPage() {
 
       <Faq items={[faqs.integrations, faqs.collect, faqs.start]} />
 
-      <CtaBand title="Tell us what you use." text="Book a demo and we will show you how PayServe connects to your bank, your books and your CRM." />
+      <CtaBand title="Tell us what you use." text="Book a demo and we will show you how PayServe connects to your bank and your books." />
     </>
   );
 }

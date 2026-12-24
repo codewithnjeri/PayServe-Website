@@ -16,6 +16,7 @@ type Menu = {
   groups: { title?: string; links: NavLink[] }[];
   feature?: { eyebrow: string; title: string; href: string; cta: string; visual?: "phone" | "checklist"; image?: { src: string; alt: string } };
   footerLinks?: NavLink[];
+  latestProjects?: NavLink[];
 };
 
 const menus: { key: string; label: string; menu: Menu; match: string[]; width: string; compact?: boolean }[] = [
@@ -49,7 +50,20 @@ function MenuPanel({ menu, onNavigate }: { menu: Menu; onNavigate: () => void })
           </div>
         ))}
         {menu.feature && (
-          <Link href={menu.feature.href} onClick={onNavigate} className={cx("bg-hero group relative mt-2 flex flex-col justify-end overflow-hidden rounded-xl p-5 text-white lg:mt-0", menu.feature.image ? "min-h-72" : "min-h-48")}>
+          <div className="flex min-w-0 flex-col gap-3">
+          {menu.latestProjects && (
+            <div>
+              <p className="px-3 pb-2 pt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">Latest projects</p>
+              <ul className="grid grid-cols-2 lg:grid-cols-1">
+                {menu.latestProjects.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} onClick={onNavigate} className="block rounded-xl px-3 py-1.5 text-[15px] font-semibold text-ink hover:bg-navy-50">{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <Link href={menu.feature.href} onClick={onNavigate} className={cx("bg-hero group relative mt-2 flex flex-1 flex-col justify-end overflow-hidden rounded-xl p-5 text-white lg:mt-0", menu.feature.image ? (menu.latestProjects ? "min-h-48" : "min-h-72") : "min-h-48")}>
             {menu.feature.image ? (
               <>
                 <Image src={menu.feature.image.src} alt={menu.feature.image.alt} fill sizes="(min-width: 1024px) 280px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -67,6 +81,7 @@ function MenuPanel({ menu, onNavigate }: { menu: Menu; onNavigate: () => void })
               {menu.feature.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </span>
           </Link>
+          </div>
         )}
       </div>
       {menu.footerLinks && (

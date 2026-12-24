@@ -14,6 +14,8 @@ const map: Record<string, string> = {
   "/about-payserve": "/about",
   "/career": "/about", // TODO: point to a careers page once one exists
   "/contact-us": "/book-demo",
+  "/realestate": "/real-estate",
+  "/invoicing/ontime": "/invoicing/collect", // PayServe OnTime was renamed PayServe Collect (December 2026)
   "/support-resources": "/support-resources/tickets",
   "/support-resources/case-studies": "/projects",
 
